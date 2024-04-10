@@ -14,30 +14,46 @@ class ServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 155 * ratio,
-            height: 160 * ratio,
-            decoration: BoxDecoration(
+    return Padding(
+      padding: AppConstants().setSymPadding(4 * ratio, 4 * ratio),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16 * ratio),
-            ),
-            child: Image.asset(
-              imageAsset,
-              fit: BoxFit.fill,
-            ),
+              color: AppColors.appWhite,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.appBlack.withOpacity(.25),
+                  blurRadius: 2,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 2),
+                ),
+              ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: 160 * ratio,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16 * ratio),
+                  child: Image.network(
+                    imageAsset,
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: AppConstants().setLeftPadding(5 * ratio),
+                child: Text(
+                  title,
+                  style: Fonts().s20w500(ratio),
+                ),
+              ),
+            ],
           ),
-          Padding(
-            padding: AppConstants().setLeftPadding(5 * ratio),
-            child: Text(
-              title,
-              style: Fonts().s20w500(ratio),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

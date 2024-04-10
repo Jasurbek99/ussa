@@ -37,9 +37,16 @@ class AppConstants {
     return EdgeInsets.only(left: paddingWithRatio);
   }
 
-  static const String hostAPI = 'http://milligoshant.com.tm:90';
+  // static const String hostAPI = 'http://milligoshant.com.tm:90';
+  static const String hostAPI = 'http://172.16.19.104';
+
+  static const String bearerToken =
+      'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJRCI6MiwiUGhvbmVOdW1iZXIiOiIrOTkzNjI3MjY1MzUiLCJSb2xlIjoiQURNSU4iLCJUb2tlbiI6ImFjY2VzcyIsImV4cCI6MTcxMjY4MjgxMn0.r6nRHrLNu_7y1RPCT_9mKd2QBcl5702aqtMEQBMRAEE';
 
   static const String isOnboardingDone = 'isOnboardingDone';
+
+  static const String testImageAsset =
+      'https://internt.slu.se/globalassets/mw/stod-serv/campus-och-hus/services.jpg?width=480&height=480&mode=crop&upscale=false';
 
   static const String onboardingText1 =
       'Мы предоставляем профессиональные услуги по выгодной цене';
