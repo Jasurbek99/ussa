@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:services_app/utils/resources.dart';
+
+class AppConstants {
+  double getRatio(BuildContext context) {
+    return MediaQuery.of(context).size.width / 375;
+  }
+
+  EdgeInsets setSymPadding(double verticalPadding, double horizontalPadding) {
+    return EdgeInsets.symmetric(
+      vertical: verticalPadding,
+      horizontal: horizontalPadding,
+    );
+  }
+
+  EdgeInsets setHPadding(double horizontalPadding) {
+    return EdgeInsets.symmetric(horizontal: horizontalPadding);
+  }
+
+  EdgeInsets setVPadding(double verticalPadding) {
+    return EdgeInsets.symmetric(vertical: verticalPadding);
+  }
+
+  EdgeInsets setTopPadding(double paddingWithRatio) {
+    return EdgeInsets.only(top: paddingWithRatio);
+  }
+
+  EdgeInsets setBottomPadding(double paddingWithRatio) {
+    return EdgeInsets.only(bottom: paddingWithRatio);
+  }
+
+  EdgeInsets setRightPadding(double paddingWithRatio) {
+    return EdgeInsets.only(right: paddingWithRatio);
+  }
+
+  EdgeInsets setLeftPadding(double paddingWithRatio) {
+    return EdgeInsets.only(left: paddingWithRatio);
+  }
+
+  static const String hostAPI = 'http://milligoshant.com.tm:90';
+
+  static const String isOnboardingDone = 'isOnboardingDone';
+
+  static const String onboardingText1 =
+      'Мы предоставляем профессиональные услуги по выгодной цене';
+  static const String onboardingText2 =
+      'Наилучшие результаты и ваше удовлетворение — наш главный приоритет';
+  static const String onboardingText3 =
+      'Сделаем потрясающие изменения в вашем доме';
+  static const String dummyText =
+      'Lorem ipsum dolor sit amet. Non dolor placeat in quidem quas quo galisum adipisci in distinctio voluptatum et Quis nisi';
+  static const String subscriptionText =
+      'Bu hyzmatda hepdäniň dowamynda iki gezek, ussa müşderiden gerekli hyzmat barada soraýar we müşderi töleginiň hereket edýän döwründe çagyryş bolan halatynda hyzmat ýerine ýetirilýär.';
+}
