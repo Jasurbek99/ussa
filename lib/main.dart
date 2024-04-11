@@ -1,3 +1,4 @@
+import 'package:services_app/providers/subscription_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 void main() async {
@@ -25,6 +26,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
         ChangeNotifierProvider(create: (_) => RegistrationProvider()),
         ChangeNotifierProvider(create: (_) => ServiceProvider()),
+        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

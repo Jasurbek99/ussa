@@ -1,7 +1,7 @@
 import 'package:services_app/utils/resources.dart';
 
-class SubscriptionTile extends StatelessWidget {
-  const SubscriptionTile({super.key});
+class SubscriptionCard extends StatelessWidget {
+  const SubscriptionCard({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -43,3 +43,4 @@ export 'package:dio/dio.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:services_app/providers/service_provider.dart';
 export 'package:services_app/models/service_model.dart';
+export 'package:services_app/models/subscription_model.dart';

@@ -105,9 +105,9 @@ class _HomePageState extends State<HomePage>
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: provider.services.length,
                           gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
-                            childAspectRatio: 0.85,
+                            childAspectRatio: 0.656 * ratio,
                           ),
                           itemBuilder: (context, index) {
                             return ServiceCard(
@@ -117,7 +117,7 @@ class _HomePageState extends State<HomePage>
                                   : AppConstants.testImageAsset,
                               title: provider.services[index].title,
                               onTap: () {
-                                // openGuestDialog(ratio);
+                                openGuestDialog(ratio);
                                 // var activeKey =
                                 //     Provider.of<PagesKeyProvider>(context, listen: false)
                                 //         .activePageKey;

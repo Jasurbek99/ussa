@@ -8,7 +8,6 @@ class ServiceProvider extends ChangeNotifier {
   getServices() async {
     if (services.isEmpty) {
       try {
-        services = [];
         isServicesGetting = true;
         var headers = {'Authorization': AppConstants.bearerToken};
         var response = await dio.request(
