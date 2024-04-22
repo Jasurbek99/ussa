@@ -1,3 +1,4 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:services_app/utils/resources.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -24,9 +25,21 @@ class BottomNavBar extends StatelessWidget {
       currentIndex: currentIndex,
       onTap: onTap,
       items: [
-        bottomNavBarItem('Baş sahypa', 'assets/icons/home_icon.png', 0),
-        bottomNavBarItem('Sargytlar', 'assets/icons/orders_icon.png', 1),
-        bottomNavBarItem('Hasabym', 'assets/icons/profile_icon.png', 2),
+        bottomNavBarItem(
+          'Baş sahypa',
+          'assets/icons/bottom_nav_bar/home_icon.svg',
+          0,
+        ),
+        bottomNavBarItem(
+          'Sargytlar',
+          'assets/icons/bottom_nav_bar/orders_icon.svg',
+          1,
+        ),
+        bottomNavBarItem(
+          'Hasabym',
+          'assets/icons/bottom_nav_bar/profile_ic.svg',
+          2,
+        ),
       ],
     );
   }
@@ -35,8 +48,9 @@ class BottomNavBar extends StatelessWidget {
       String label, String assetName, int index) {
     return BottomNavigationBarItem(
       label: label,
-      icon: Image.asset(
+      icon: SvgPicture.asset(
         assetName,
+        // ignore: deprecated_member_use
         color: currentIndex == index ? AppColors.activeColor : null,
       ),
     );

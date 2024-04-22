@@ -12,6 +12,7 @@ class AppColors {
   static const Color defaultText = Color(0xff0d1634);
   static const Color onboardingText = Color(0xff41423C);
   static const Color helperText = Color(0xff808080);
-  static const Color greyBorder = Color(0xffeeeeee);
+  static const Color greyBorder = Color(0xffe6e6e6);
   static const Color smsCodeContainer = Color(0xfffafafa);
+  static const Color errorColor = Color(0xfffa3434);
 }

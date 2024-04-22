@@ -1,3 +1,5 @@
+import 'package:services_app/pages/orders/components/time_settings_page.dart';
+import 'package:services_app/pages/subscription/subscription_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class HomePage extends StatefulWidget {
@@ -44,30 +46,12 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  openGuestDialog(double ratio) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: SizedBox(
-          width: 56 * ratio,
-          height: 45 * ratio,
-          child: Image.asset('assets/icons/logo.png'),
-        ),
-        title: Text(
-          'Personal subscription',
-          style: Fonts().s14w700(ratio).copyWith(
-                color: AppColors.activeColor,
-              ),
-        ),
-        content: GuestDialogContent(),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
     final ratio = AppConstants().getRatio(context);
+    var activeKey = context.read<PagesKeyProvider>().activePageKey;
+
     return Consumer<ServiceProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -75,15 +59,6 @@ class _HomePageState extends State<HomePage>
           appBar: AppBar(
             backgroundColor: AppColors.appWhite,
             elevation: 1,
-            actions: [
-              Padding(
-                padding: AppConstants().setRightPadding(10 * ratio),
-                child: CircleAvatar(
-                  radius: 25 * ratio,
-                  child: const Icon(Icons.person),
-                ),
-              )
-            ],
           ),
           body: provider.isServicesGetting
               ? const Center(
@@ -110,6 +85,10 @@ class _HomePageState extends State<HomePage>
                             childAspectRatio: 0.656 * ratio,
                           ),
                           itemBuilder: (context, index) {
+                            var subscriptionProvider =
+                                Provider.of<SubscriptionProvider>(context);
+                            var authProvider =
+                                Provider.of<RegistrationProvider>(context);
                             return ServiceCard(
                               imageAsset: provider.services[index].imagePath !=
                                       null
@@ -117,7 +96,34 @@ class _HomePageState extends State<HomePage>
                                   : AppConstants.testImageAsset,
                               title: provider.services[index].title,
                               onTap: () {
-                                openGuestDialog(ratio);
+                                print(
+                                    subscriptionProvider.isSubscriptionBougth);
+                                if (!subscriptionProvider
+                                    .isSubscriptionBougth) {
+                                  activeKey.currentState!.push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      const SubscriptionPage(),
+                                    ),
+                                  );
+                                } else if (!authProvider.isLoggedIn) {
+                                  activeKey.currentState!.push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      const RegistrationpPage(
+                                        isLogIn: false,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  activeKey.currentState!.push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      const TimeSettingPage(),
+                                    ),
+                                  );
+                                }
+                                // openGuestDialog(ratio);
                                 // var activeKey =
                                 //     Provider.of<PagesKeyProvider>(context, listen: false)
                                 //         .activePageKey;
@@ -130,7 +136,19 @@ class _HomePageState extends State<HomePage>
                               },
                             );
                           },
-                        )
+                        ),
+                        // CustomButton(
+                        //   isFilled: true,
+                        //   label: 'Subscriptions',
+                        //   onTap: () {
+                        //     activeKey.currentState!.push(
+                        //       RouterHelper().getRouteBuilder(
+                        //         context,
+                        //         const SubscriptionPage(),
+                        //       ),
+                        //     );
+                        //   },
+                        // )
                       ],
                     ),
                   ),

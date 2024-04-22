@@ -5,8 +5,11 @@ import 'package:services_app/utils/resources.dart';
 class RegistrationProvider extends ChangeNotifier {
   final Dio dio = Dio();
   late final UserModel newUser;
+  bool isLoggedIn = false;
 
   getUserData(UserModel newUser) async {
+    isLoggedIn = true;
+    notifyListeners();
     try {
       this.newUser = newUser;
       notifyListeners();

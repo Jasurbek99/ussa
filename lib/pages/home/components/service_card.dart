@@ -41,6 +41,8 @@ class ServiceCard extends StatelessWidget {
                   child: Image.network(
                     imageAsset,
                     fit: BoxFit.fill,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const Icon(Icons.no_photography_outlined),
                   ),
                 ),
               ),

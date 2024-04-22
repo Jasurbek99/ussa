@@ -45,7 +45,7 @@ class ProfilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SectionHeader(title: 'Abuna'),
-              const SubscriptionInfoTile(),
+              const SubscriptionInfoWidget(),
               const SectionHeader(title: 'Account'),
               ListView.builder(
                 shrinkWrap: true,

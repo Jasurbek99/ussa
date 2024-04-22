@@ -25,6 +25,22 @@ class Fonts {
     );
   }
 
+  TextStyle s18w500(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 18 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
+  TextStyle s18w600(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w600,
+      fontSize: 18 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
   TextStyle s18w700(double ratio) {
     return TextStyle(
       fontWeight: FontWeight.w700,
@@ -44,6 +60,14 @@ class Fonts {
   TextStyle s12w500(double ratio) {
     return TextStyle(
       fontWeight: FontWeight.w500,
+      fontSize: 12 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
+  TextStyle s12w600(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w600,
       fontSize: 12 * ratio,
       color: AppColors.defaultText,
     );
@@ -82,6 +106,14 @@ class Fonts {
   }
 
   TextStyle s14w500(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 14 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
+  TextStyle s14w600(double ratio) {
     return TextStyle(
       fontWeight: FontWeight.w500,
       fontSize: 14 * ratio,

@@ -1,6 +1,5 @@
 import 'package:services_app/pages/home/home_page.dart';
 import 'package:services_app/pages/orders/components/order_details_card.dart';
-import 'package:services_app/styles/fonts.dart';
 import 'package:services_app/utils/resources.dart';
 
 class ConfirmOrderPage extends StatelessWidget {

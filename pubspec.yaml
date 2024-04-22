@@ -70,7 +70,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/icons/onboarding/
-    - assets/images/subscription_image.svg
+    - assets/icons/bottom_nav_bar/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

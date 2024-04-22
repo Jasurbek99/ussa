@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class TestPage extends StatelessWidget {
   const TestPage({super.key});
@@ -9,8 +10,15 @@ class TestPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Test'),
       ),
-      body: const Center(
-        child: Text('Test Page'),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Row(),
+          SvgPicture.asset(
+            'assets/icons/offline_image.svg',
+          ),
+          const Text('Test Page'),
+        ],
       ),
     );
   }

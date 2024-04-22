@@ -1,3 +1,4 @@
+import 'package:services_app/pages/orders/components/order_details_card.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OrdersPage extends StatefulWidget {
@@ -14,6 +15,7 @@ class _OrdersPageState extends State<OrdersPage>
 
   // final PageController pageController = PageController();
   late final TabController tabController;
+  int index = 0;
 
   @override
   void initState() {
@@ -30,6 +32,9 @@ class _OrdersPageState extends State<OrdersPage>
         title: const Text('Orders'),
         bottom: TabBar(
           controller: tabController,
+          onTap: (value) => setState(() {
+            index = value;
+          }),
           labelStyle: Fonts().s14w500(ratio).copyWith(
                 color: AppColors.activeColor,
               ),
@@ -52,9 +57,20 @@ class _OrdersPageState extends State<OrdersPage>
           ],
         ),
       ),
-      body: const Center(
-        child: Text('Orders Page'),
-      ),
+      body: [
+        const Padding(
+          padding: EdgeInsets.all(8.0),
+          child: Column(
+            children: [OrderDetailsCard()],
+          ),
+        ),
+        const Center(
+          child: Text('Orders Page'),
+        ),
+        const Center(
+          child: Text('Orders Page'),
+        ),
+      ][index],
     );
   }
 }

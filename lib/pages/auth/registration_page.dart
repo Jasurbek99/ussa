@@ -116,10 +116,7 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
                         password: passwordController.text,
                       );
                       provider.getUserData(newUser);
-                      RouterHelper().push(
-                        context,
-                        const SmsConfirmation(),
-                      );
+                      RouterHelper().pop(context);
                     },
                     iconAsset: 'assets/icons/check_circle.png',
                   ),

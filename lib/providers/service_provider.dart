@@ -9,12 +9,10 @@ class ServiceProvider extends ChangeNotifier {
     if (services.isEmpty) {
       try {
         isServicesGetting = true;
-        var headers = {'Authorization': AppConstants.bearerToken};
         var response = await dio.request(
-          '${AppConstants.hostAPI}/api/services',
+          '${AppConstants.hostAPI}/services',
           options: Options(
             method: 'GET',
-            headers: headers,
           ),
         );
         if (response.statusCode == 200) {

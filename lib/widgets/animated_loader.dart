@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter_svg/svg.dart';
 import 'package:services_app/utils/resources.dart';
 
 class AnimatedLoader extends StatefulWidget {
@@ -41,7 +42,7 @@ class _AnimatedLoaderState extends State<AnimatedLoader>
               child: child,
             );
           },
-          child: Image.asset('assets/icons/loading.png'),
+          child: SvgPicture.asset('assets/icons/loading.svg'),
         ),
         Text(
           widget.text,
