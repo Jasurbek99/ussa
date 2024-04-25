@@ -16,7 +16,7 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController firstnameController = TextEditingController();
-  final TextEditingController lastnameController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
 
   @override
   void initState() {
@@ -64,6 +64,7 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
                   helperText: 'PHONE NUMBER',
                   hintText: '+993 ',
                   isPhone: true,
+                  inputType: TextInputType.phone,
                 ),
                 Gap(25 * ratio),
                 CustomTextField(
@@ -71,7 +72,9 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
                   helperText: 'PASSWORD',
                   hintText: '********',
                   isPhone: false,
+                  inputType: TextInputType.visiblePassword,
                 ),
+
                 Gap(25 * ratio),
                 !isLogIn
                     ? CustomTextField(
@@ -79,24 +82,17 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
                         helperText: 'NAME',
                         hintText: 'Arslan',
                         isPhone: false,
+                        inputType: TextInputType.name,
                       )
                     : const SizedBox(),
-                // Gap(25 * ratio),
-                // !isLogIn
-                //     ? CustomTextField(
-                //         controller: lastnameController,
-                //         helperText: 'LAST NAME',
-                //         hintText: 'Myradow',
-                //         isPhone: false,
-                //       )
-                //     : const SizedBox(),
                 Gap(25 * ratio),
                 !isLogIn
                     ? CustomTextField(
-                        controller: lastnameController,
+                        controller: addressController,
                         helperText: 'ADDRESS',
                         hintText: '10yyl Abadanchylyk koche, jay 12, oy 20',
                         isPhone: false,
+                        inputType: TextInputType.streetAddress,
                       )
                     : const SizedBox(),
                 !isLogIn ? Gap(40 * ratio) : const SizedBox(),
@@ -105,43 +101,60 @@ class _RegistrationpPageState extends State<RegistrationpPage> {
                   padding: AppConstants().setTopPadding(55 * ratio),
                   child: CustomButton(
                     isFilled: true,
-                    label: 'Save',
+                    label: 'Dowam et',
                     onTap: () {
                       var newUser = UserModel(
                         id: 1,
                         phoneNumber: phoneController.text,
                         firstName: firstnameController.text,
-                        lastName: lastnameController.text,
+                        lastName: addressController.text,
                         address: '',
                         password: passwordController.text,
                       );
-                      provider.getUserData(newUser);
-                      RouterHelper().pop(context);
+                      !isLogIn
+                          ? provider.registerUser(newUser).then(
+                                (value) => activeKey.currentState!
+                                    .push(RouterHelper().getRouteBuilder(
+                                  context,
+                                  OtpPage(
+                                    phoneNumber: phoneController.text,
+                                  ),
+                                )),
+                              )
+                          : provider
+                              .loginUser(newUser.phoneNumber, newUser.password)
+                              .then((value) {
+                              activeKey.currentState!.pop(context);
+                            });
                     },
                     iconAsset: 'assets/icons/check_circle.png',
                   ),
                 ),
-                Gap(20 * ratio),
-                isLogIn
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Don\'t have an account?',
-                            style: Fonts().s12w400(ratio),
-                          ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text(
-                              'Sign up',
-                              style: Fonts()
-                                  .s12w500(ratio)
-                                  .copyWith(color: AppColors.activeColor),
-                            ),
-                          ),
-                        ],
-                      )
-                    : const SizedBox(),
+                // Gap(5 * ratio),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      isLogIn
+                          ? 'Don\'t have an account?'
+                          : 'Already have an account? Log in',
+                      style: Fonts().s12w400(ratio),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          isLogIn = !isLogIn;
+                        });
+                      },
+                      child: Text(
+                        isLogIn ? 'Sign up' : 'Log in',
+                        style: Fonts()
+                            .s12w500(ratio)
+                            .copyWith(color: AppColors.activeColor),
+                      ),
+                    ),
+                  ],
+                )
               ],
             ),
           ),

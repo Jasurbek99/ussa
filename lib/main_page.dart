@@ -17,12 +17,17 @@ class _MainPageState extends State<MainPage> {
     super.initState();
     _currentIndex = 0;
     _controller = PageController(initialPage: _currentIndex);
+    getUserDetails();
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  getUserDetails() async {
+    Provider.of<UserDetailsProvider>(context, listen: false).getUserDetails();
   }
 
   @override

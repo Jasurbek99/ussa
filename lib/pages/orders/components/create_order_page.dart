@@ -1,84 +1,165 @@
-import 'package:services_app/pages/orders/components/upload_file_page.dart';
+import 'package:services_app/providers/order_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
-class CreateOrderPage extends StatelessWidget {
+class CreateOrderPage extends StatefulWidget {
   const CreateOrderPage({super.key});
+
+  @override
+  State<CreateOrderPage> createState() => _CreateOrderPageState();
+}
+
+class _CreateOrderPageState extends State<CreateOrderPage> {
+  int workDuration = 0;
+  int hour = DateTime.now().hour + 1;
+  int selectedHour = DateTime.now().hour + 1;
+  int? selectedIndex;
+  final ImagePicker picker = ImagePicker();
+  File? pickedFile;
+  List<File> pickedFiles = [];
+  DateTime focusedDay = DateTime.now();
+  DateTime? selectedDay;
+
+  Future<void> getFromGallery() async {
+    final image = await picker.pickImage(source: ImageSource.gallery);
+    setState(() {
+      pickedFile = File(image!.path);
+      pickedFiles.add(pickedFile!);
+    });
+  }
+
+  getFromCamera() async {
+    final XFile? photo = await picker.pickImage(source: ImageSource.camera);
+    setState(() {
+      pickedFile = File(photo!.path);
+      pickedFiles.add(pickedFile!);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
+    final provider = context.read<OrderProvider>();
     return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
+      backgroundColor: AppColors.appWhite,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(55 * ratio),
         child: CustomAppBar(
           activeKey: activeKey,
-          title: 'Select type of your issue',
-          backgorundColor: AppColors.backgroundColor,
+          backgorundColor: AppColors.appWhite,
+          title: 'Order details',
         ),
       ),
-      body: Padding(
-        padding: AppConstants().setSymPadding(45 * ratio, 20 * ratio),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Row(),
-            Text(
-              '1. Kran chalyshmak',
-              style: Fonts().s16w400(ratio),
-            ),
-            Text(
-              '2. Turba chalyshmak',
-              style: Fonts().s16w400(ratio),
-            ),
-            Text(
-              '3. Lampa chalyshmak',
-              style: Fonts().s16w400(ratio),
-            ),
-            Gap(45 * ratio),
-            Text(
-              'THE TITLE OF YOUR ISSUE',
-              style: Fonts().s12w400(ratio),
-            ),
-            Gap(2 * ratio),
-            Container(
-              height: 48 * ratio,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.appWhite,
-                borderRadius: BorderRadius.circular(6),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: AppConstants().setHPadding(20 * ratio),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Select the date',
+                style: Fonts().s15w600(ratio),
               ),
-            ),
-            Text(
-              'You can set the type of your issue manually. Example: (My cooker doesnt work)',
-              style: Fonts().s12w400(ratio),
-            ),
-            Gap(20 * ratio),
-            CustomButton(
-              isFilled: true,
-              label: 'Next',
-              onTap: () {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (context) {
-                    Future.delayed(const Duration(seconds: 2), () {
-                      RouterHelper().pop(context);
-                      activeKey.currentState!
-                          .push(RouterHelper().getRouteBuilder(
-                        context,
-                        const UploadFilePage(),
-                      ));
-                    });
-                    return const AlertDialog(
-                      content: AnimatedLoader(text: 'Please wait...'),
+              Gap(5 * ratio),
+              Container(
+                width: double.infinity,
+                // height: 312 * ratio,
+                decoration: BoxDecoration(
+                  color: const Color(0xffEFF4F9),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Center(
+                  child: CustomCalendar(
+                    focusedDate: focusedDay,
+                    selectedDate: selectedDay,
+                  ),
+                ),
+              ),
+              Gap(20 * ratio),
+              HourSettingWidget(
+                decrement: () {
+                  setState(() {
+                    if (workDuration > 0) {
+                      workDuration--;
+                    }
+                  });
+                },
+                hour: workDuration,
+                increment: () {
+                  setState(() {
+                    if (workDuration < 5) {
+                      workDuration++;
+                    }
+                  });
+                },
+              ),
+              Gap(20 * ratio),
+              Text(
+                'Arriving time',
+                style: Fonts().s15w600(ratio),
+              ),
+              Gap(10 * ratio),
+              SizedBox(
+                height: 38 * ratio,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 10,
+                  itemBuilder: (context, index) {
+                    var h = hour + index;
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedIndex = index;
+                          selectedHour = h;
+                        });
+                      },
+                      child: HourTile(
+                        hour: h,
+                        isSelected: selectedIndex == null
+                            ? false
+                            : selectedIndex == index,
+                      ),
                     );
                   },
-                );
-              },
-            ),
-          ],
+                ),
+              ),
+              Gap(20 * ratio),
+              UploadFileWidget(
+                getFromGallery: getFromGallery,
+                getFromCamera: getFromCamera,
+              ),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: pickedFiles.length,
+                itemBuilder: (context, index) => PickedImageTile(
+                  file: pickedFiles[index],
+                  deleteFile: () {
+                    setState(() {
+                      pickedFiles.removeAt(index);
+                    });
+                  },
+                ),
+              ),
+              Gap(20 * ratio),
+              CustomButton(
+                isFilled: true,
+                label: 'Dowam et',
+                onTap: () {
+                  var newOrder = NewOrderModel(
+                      userId: 1,
+                      address: 'address 1',
+                      services: [1],
+                      date: selectedDay ?? DateTime.now(),
+                      time: selectedHour,
+                      kewWord: 'kewWord');
+                  provider.createOrder(newOrder).then((value) {
+                    activeKey.currentState!.pop(context);
+                  });
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

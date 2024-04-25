@@ -1,5 +1,3 @@
-import 'package:services_app/pages/orders/components/time_settings_page.dart';
-import 'package:services_app/pages/subscription/subscription_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class HomePage extends StatefulWidget {
@@ -51,7 +49,7 @@ class _HomePageState extends State<HomePage>
     super.build(context);
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
-
+    final userProvider = context.read<UserDetailsProvider>();
     return Consumer<ServiceProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -87,8 +85,7 @@ class _HomePageState extends State<HomePage>
                           itemBuilder: (context, index) {
                             var subscriptionProvider =
                                 Provider.of<SubscriptionProvider>(context);
-                            var authProvider =
-                                Provider.of<RegistrationProvider>(context);
+
                             return ServiceCard(
                               imageAsset: provider.services[index].imagePath !=
                                       null
@@ -98,15 +95,16 @@ class _HomePageState extends State<HomePage>
                               onTap: () {
                                 print(
                                     subscriptionProvider.isSubscriptionBougth);
-                                if (!subscriptionProvider
-                                    .isSubscriptionBougth) {
-                                  activeKey.currentState!.push(
-                                    RouterHelper().getRouteBuilder(
-                                      context,
-                                      const SubscriptionPage(),
-                                    ),
-                                  );
-                                } else if (!authProvider.isLoggedIn) {
+                                // if (!subscriptionProvider
+                                //     .isSubscriptionBougth) {
+                                //   activeKey.currentState!.push(
+                                //     RouterHelper().getRouteBuilder(
+                                //       context,
+                                //       const SubscriptionPage(),
+                                //     ),
+                                //   );
+                                // } else
+                                if (userProvider.isLoggedIn == null) {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
@@ -119,7 +117,7 @@ class _HomePageState extends State<HomePage>
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
-                                      const TimeSettingPage(),
+                                      const CreateOrderPage(),
                                     ),
                                   );
                                 }

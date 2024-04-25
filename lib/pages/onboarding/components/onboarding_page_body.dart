@@ -27,7 +27,7 @@ class OnboardingPageBody extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Image.asset(
+                SvgPicture.asset(
                   imageAsset,
                 ),
               ],

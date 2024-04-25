@@ -1,5 +1,3 @@
-import 'package:services_app/pages/orders/components/time_settings_page.dart';
-import 'package:services_app/pages/payment/components/method_tile.dart';
 import 'package:services_app/utils/resources.dart';
 
 class PaymentScreen extends StatefulWidget {
@@ -93,7 +91,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
-                                      const TimeSettingPage(),
+                                      const CreateOrderPage(),
                                     ),
                                   );
                                 });

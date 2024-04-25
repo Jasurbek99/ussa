@@ -1,5 +1,4 @@
 import 'package:services_app/utils/resources.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -13,7 +12,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   int oddIndex = 0;
   int evenIndex = 0;
   List<String> imageAssets = [
-    'assets/icons/logo.png',
+    'assets/icons/logo.svg',
     'assets/icons/onboarding/onboarding_two.png',
     'assets/icons/onboarding/onboarding_four.png',
   ];
@@ -50,8 +49,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           totalPage: onboardingTexts.length,
           onTap: () {
             if (onboardingIndex == onboardingTexts.length - 1) {
-              RouterHelper()
-                  .pushReplacement(context, const RegisterOnboarding());
+              RouterHelper().pushReplacement(context, const MainPage());
             } else {
               setState(() {
                 onboardingIndex += 1;
@@ -67,8 +65,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           totalPage: onboardingTexts.length,
           onTap: () {
             if (onboardingIndex == onboardingTexts.length - 1) {
-              RouterHelper()
-                  .pushReplacement(context, const RegisterOnboarding());
+              RouterHelper().pushReplacement(context, const MainPage());
             } else {
               setState(() {
                 onboardingIndex += 1;
