@@ -1,0 +1,16 @@
+{
+    "title": "Hello",
+    "chooseLang":"Choose Language",
+    "reset_locale": "Reset Language",
+    "homePage": "Home Page",
+    "orders": "Orders",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "myCards": "My Cards",
+    "personalInfo": "Personal Information",
+    "subscriptions": "Subscriptions",
+    "language": "Language",
+    "aboutUs": "About Us",
+    "termsAndConditions": "Terms and Conditions",
+    "logOut": "Log Out"
+}
