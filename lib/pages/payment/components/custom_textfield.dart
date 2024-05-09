@@ -5,9 +5,13 @@ class AddCartTextField extends StatelessWidget {
     super.key,
     required this.hintText,
     required this.controller,
+    required this.keyboardType,
+    this.inputformatters,
   });
   final String hintText;
   final TextEditingController controller;
+  final TextInputType keyboardType;
+  final List<TextInputFormatter>? inputformatters;
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +20,8 @@ class AddCartTextField extends StatelessWidget {
       height: 48 * ratio,
       child: TextFormField(
         controller: controller,
+        keyboardType: keyboardType,
+        inputFormatters: inputformatters,
         decoration: InputDecoration(
           fillColor: AppColors.smsCodeContainer,
           filled: true,

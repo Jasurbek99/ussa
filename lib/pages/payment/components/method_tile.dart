@@ -14,7 +14,7 @@ class MethodTile extends StatelessWidget {
     final ratio = AppConstants().getRatio(context);
     return Container(
       width: 335 * ratio,
-      height: 107 * ratio,
+      height: 110 * ratio,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: AppColors.smsCodeContainer,
@@ -31,23 +31,24 @@ class MethodTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  method.ownerName,
+                  method.holderName,
                   style: Fonts().s14w700(ratio),
                 ),
                 Text(
-                  method.cartPeriod,
+                  method.expiryDate,
                   style: Fonts().s14w600(ratio),
                 ),
               ],
             ),
             Gap(12 * ratio),
             Text(
-              '.... .... ${method.cartNumber.substring(8, 12)}',
+              // method.cardNumber,
+              '${method.cardNumber.substring(0, 4)} .... .... ${method.cardNumber.substring(15, 19)}',
               style: Fonts().s14w600(ratio),
             ),
             Gap(12 * ratio),
             Text(
-              'Altyn Asyr card',
+              'Altyn Asyr',
               style: Fonts().s14w600(ratio),
             ),
           ],

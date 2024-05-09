@@ -25,7 +25,10 @@ class ServiceProvider extends ChangeNotifier {
         }
       } on DioException catch (e) {
         isServicesGetting = false;
-        print('getServices request error ${e.error}');
+        if (e.response != null) {
+          log('get services api status code: ${e.response!.statusCode}');
+          log('get services api error: ${e.response}');
+        }
         notifyListeners();
       }
     }

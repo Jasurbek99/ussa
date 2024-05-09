@@ -25,27 +25,30 @@ class ProfilePageItem extends StatelessWidget {
         ),
         child: Padding(
           padding: AppConstants().setHPadding(20 * ratio),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Padding(
-                    padding: AppConstants().setRightPadding(8 * ratio),
-                    child: Image.asset(iconAsset),
-                  ),
-                  Text(
-                    label,
-                    style: Fonts().s14w500(ratio),
-                  ),
-                ],
-              ),
-              Icon(
-                Icons.arrow_forward_ios,
-                size: 20 * ratio,
-                color: AppColors.darkBlue,
-              ),
-            ],
+          child: InkWell(
+            onTap: onTap,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Padding(
+                      padding: AppConstants().setRightPadding(8 * ratio),
+                      child: SvgPicture.asset(iconAsset),
+                    ),
+                    Text(
+                      label,
+                      style: Fonts().s14w400(ratio),
+                    ),
+                  ],
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 20 * ratio,
+                  color: AppColors.darkBlue,
+                ),
+              ],
+            ),
           ),
         ),
       ),

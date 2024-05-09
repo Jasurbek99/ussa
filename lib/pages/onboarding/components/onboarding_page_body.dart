@@ -1,6 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:services_app/utils/resources.dart';
 
-class OnboardingPageBody extends StatelessWidget {
+class OnboardingPageBody extends StatefulWidget {
   const OnboardingPageBody({
     super.key,
     required this.imageAsset,
@@ -16,6 +17,12 @@ class OnboardingPageBody extends StatelessWidget {
   final Function() onTap;
 
   @override
+  State<OnboardingPageBody> createState() => _OnboardingPageBodyState();
+}
+
+class _OnboardingPageBodyState extends State<OnboardingPageBody> {
+  String? langValue = 'Türkmen';
+  @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     return Padding(
@@ -28,7 +35,7 @@ class OnboardingPageBody extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 SvgPicture.asset(
-                  imageAsset,
+                  widget.imageAsset,
                 ),
               ],
             ),
@@ -37,7 +44,7 @@ class OnboardingPageBody extends StatelessWidget {
           SizedBox(
             height: 110 * ratio,
             child: Text(
-              text,
+              widget.text,
               textAlign: TextAlign.center,
               style: Fonts()
                   .s18w400(ratio)
@@ -50,36 +57,78 @@ class OnboardingPageBody extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                pageIndex == 0
+                widget.pageIndex == 0
                     ? Padding(
                         padding: AppConstants().setBottomPadding(50 * ratio),
-                        child: Container(
-                          decoration: BoxDecoration(border: Border.all()),
-                          width: 102 * ratio,
+                        child: SizedBox(
+                          // decoration: BoxDecoration(border: Border.all()),
+                          width: 93 * ratio,
                           height: 30 * ratio,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Padding(
-                                padding:
-                                    AppConstants().setLeftPadding(2 * ratio),
-                                child: const Text('Turkmen'),
+                          child: DropdownButton<String>(
+                            value: langValue,
+                            onChanged: (value) {
+                              setState(() {
+                                langValue = value;
+                                if (langValue == 'Türkmen') {
+                                  context
+                                      .setLocale(context.supportedLocales[2]);
+                                }
+                                if (langValue == 'Russian') {
+                                  context
+                                      .setLocale(context.supportedLocales[1]);
+                                }
+                              });
+                            },
+                            icon: const Icon(
+                              Icons.keyboard_arrow_down,
+                              color: AppColors.activeColor,
+                            ),
+                            underline: const SizedBox(),
+                            isExpanded: true,
+                            items: [
+                              DropdownMenuItem(
+                                value: 'Türkmen',
+                                child: Text(
+                                  'Türkmen',
+                                  style: Fonts()
+                                      .s16w400(ratio)
+                                      .copyWith(color: AppColors.activeColor),
+                                ),
                               ),
-                              const Icon(Icons.keyboard_arrow_down)
+                              DropdownMenuItem(
+                                value: 'Russian',
+                                child: Text(
+                                  'Russian',
+                                  style: Fonts()
+                                      .s16w400(ratio)
+                                      .copyWith(color: AppColors.activeColor),
+                                ),
+                              ),
                             ],
                           ),
+                          // Row(
+                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //   children: [
+                          //     Padding(
+                          //       padding:
+                          //           AppConstants().setLeftPadding(2 * ratio),
+                          //       child: const Text('Turkmen'),
+                          //     ),
+                          //     const Icon(Icons.keyboard_arrow_down)
+                          //   ],
+                          // ),
                         ),
                       )
                     : const SizedBox(),
                 PageIndicator(
-                  currentIndex: pageIndex,
-                  totalPages: totalPage,
+                  currentIndex: widget.pageIndex,
+                  totalPages: widget.totalPage,
                 ),
                 Gap(60 * ratio),
                 CustomButton(
                   isFilled: true,
                   label: 'Dowam et',
-                  onTap: onTap,
+                  onTap: widget.onTap,
                 ),
               ],
             ),

@@ -1,7 +1,11 @@
 import 'package:services_app/utils/resources.dart';
 
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key});
+  const PaymentScreen({
+    super.key,
+    required this.subscriptionId,
+  });
+  final int subscriptionId;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -78,7 +82,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           if (selectedCartIndex != null) {
                             Provider.of<SubscriptionProvider>(context,
                                     listen: false)
-                                .buySubscription();
+                                .buySubscription(
+                              widget.subscriptionId,
+                              provider.methods[selectedCartIndex!],
+                            );
                             showDialog(
                               context: context,
                               barrierDismissible: false,

@@ -10,12 +10,14 @@ class AddPaymentMethodScreen extends StatefulWidget {
 class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
   final TextEditingController numberController = TextEditingController();
   final TextEditingController periodController = TextEditingController();
+  final TextEditingController cvcController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
   String? errorMessage;
 
   clearControllers() {
     numberController.clear();
     periodController.clear();
+    cvcController.clear();
     nameController.clear();
   }
 
@@ -37,8 +39,10 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
       child: Scaffold(
         backgroundColor: AppColors.appWhite,
         appBar: AppBar(
+          backgroundColor: AppColors.appWhite,
+          elevation: 0,
           title: Text(
-            'Kart gosmak',
+            LocaleKeys.toAddCard.tr(),
             style: Fonts().s18w600(ratio),
           ),
         ),
@@ -55,8 +59,14 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                   style: Fonts().s12w400(ratio),
                 ),
                 AddCartTextField(
-                  hintText: 'xxxx xxxx xxxx',
+                  hintText: 'xxxx xxxx xxxx xxxx',
                   controller: numberController,
+                  keyboardType: TextInputType.number,
+                  inputformatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(16),
+                    CardNumberInputFormatter(),
+                  ],
                 ),
                 Gap(20 * ratio),
                 Text(
@@ -66,6 +76,25 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                 AddCartTextField(
                   hintText: '09/24',
                   controller: periodController,
+                  keyboardType: TextInputType.number,
+                  inputformatters: [
+                    LengthLimitingTextInputFormatter(5),
+                    CardDateInputFormatter(),
+                  ],
+                ),
+                Gap(20 * ratio),
+                Text(
+                  'CVC',
+                  style: Fonts().s12w400(ratio),
+                ),
+                AddCartTextField(
+                  hintText: '911',
+                  controller: cvcController,
+                  keyboardType: TextInputType.number,
+                  inputformatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(3),
+                  ],
                 ),
                 Gap(20 * ratio),
                 Text(
@@ -75,6 +104,10 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                 AddCartTextField(
                   hintText: 'Mekan Durdyyew',
                   controller: nameController,
+                  keyboardType: TextInputType.name,
+                  inputformatters: [
+                    UppercaseInputFormatter(),
+                  ],
                 ),
                 Text(
                   errorMessage ?? '',
@@ -85,24 +118,17 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                 Gap(100 * ratio),
                 CustomButton(
                   isFilled: true,
-                  label: 'Kart gos',
+                  label: LocaleKeys.addCard.tr(),
                   onTap: () {
-                    if (numberController.text.trim().length == 12 &&
-                        periodController.text.contains('/') &&
-                        nameController.text.trim().length >= 10) {
-                      final PaymentMethodModel method = PaymentMethodModel(
-                        cartNumber: numberController.text,
-                        cartPeriod: periodController.text,
-                        ownerName: nameController.text,
-                      );
-                      provider.addPaymentMethod(method);
-                      clearControllers();
-                      activeKey.currentState!.pop(context);
-                    } else {
-                      setState(() {
-                        errorMessage = 'Maglumatlary dogry girizin!';
-                      });
-                    }
+                    final PaymentMethodModel method = PaymentMethodModel(
+                      cardNumber: numberController.text,
+                      expiryDate: periodController.text,
+                      cvcNumber: cvcController.text,
+                      holderName: nameController.text,
+                    );
+                    provider.savePaymentCardDetails(method);
+                    clearControllers();
+                    activeKey.currentState!.pop(context);
                   },
                 ),
                 Gap(20 * ratio)

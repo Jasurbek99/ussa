@@ -24,7 +24,7 @@ class HourTile extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            '$hour:00',
+            hour < 10 ? "0$hour:00" : '$hour:00',
             style: Fonts().s13w500(ratio).copyWith(
                   color: isSelected ? AppColors.appWhite : Colors.blue,
                 ),

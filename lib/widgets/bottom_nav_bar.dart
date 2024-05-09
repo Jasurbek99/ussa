@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:services_app/generated/locale_keys.g.dart';
 import 'package:services_app/utils/resources.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -26,17 +28,17 @@ class BottomNavBar extends StatelessWidget {
       onTap: onTap,
       items: [
         bottomNavBarItem(
-          'Baş sahypa',
+          LocaleKeys.homePage.tr(),
           'assets/icons/bottom_nav_bar/home_icon.svg',
           0,
         ),
         bottomNavBarItem(
-          'Sargytlar',
+          LocaleKeys.orders.tr(),
           'assets/icons/bottom_nav_bar/orders_icon.svg',
           1,
         ),
         bottomNavBarItem(
-          'Hasabym',
+          LocaleKeys.profile.tr(),
           'assets/icons/bottom_nav_bar/profile_ic.svg',
           2,
         ),

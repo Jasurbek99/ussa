@@ -20,7 +20,7 @@ class _OtpVerificationState extends State<OtpVerification> {
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    final provider = context.read<RegistrationProvider>();
+    final provider = context.read<AuthProvider>();
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Container(
       height: 500,

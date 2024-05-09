@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionPage extends StatefulWidget {
@@ -30,6 +31,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
+    var locale = context.locale;
     return Consumer<SubscriptionProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -69,36 +71,25 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     : ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: 3,
+                        itemCount: provider.subscriptions.length,
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
-                          var subscription = provider.subscriptions[0];
+                          var subscription = provider.subscriptions[index];
                           return GestureDetector(
                             onTap: () {
-                              showDialog(
-                                context: context,
-                                barrierDismissible: false,
-                                builder: (context) {
-                                  Future.delayed(
-                                      const Duration(milliseconds: 500), () {
-                                    RouterHelper().pop(context);
-                                    activeKey.currentState!.push(
-                                      RouterHelper().getRouteBuilder(
-                                        context,
-                                        const PaymentScreen(),
-                                      ),
-                                    );
-                                  });
-                                  return const AlertDialog(
-                                    content:
-                                        AnimatedLoader(text: 'Please wait...'),
-                                  );
-                                },
+                              activeKey.currentState!.push(
+                                RouterHelper().getRouteBuilder(
+                                  context,
+                                  PaymentScreen(
+                                    subscriptionId: subscription.id,
+                                  ),
+                                ),
                               );
                             },
                             child: SubscriptionCard(
-                              title: subscription.title,
-                              description: subscription.description,
+                              title: subscription.title[locale.languageCode],
+                              description:
+                                  subscription.description[locale.languageCode],
                               price: subscription.price.toDouble(),
                             ),
                           );

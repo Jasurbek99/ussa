@@ -1,4 +1,4 @@
-package com.example.services_app
+package com.ussa.services_app
 
 import io.flutter.embedding.android.FlutterActivity
 

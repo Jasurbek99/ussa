@@ -49,14 +49,14 @@ class _HomePageState extends State<HomePage>
     super.build(context);
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
-    final userProvider = context.read<UserDetailsProvider>();
+    final authProvider = context.read<AuthProvider>();
     return Consumer<ServiceProvider>(
       builder: (context, provider, child) {
         return Scaffold(
           backgroundColor: AppColors.appWhite,
           appBar: AppBar(
             backgroundColor: AppColors.appWhite,
-            elevation: 1,
+            elevation: 0,
           ),
           body: provider.isServicesGetting
               ? const Center(
@@ -95,22 +95,21 @@ class _HomePageState extends State<HomePage>
                               onTap: () {
                                 print(
                                     subscriptionProvider.isSubscriptionBougth);
-                                // if (!subscriptionProvider
-                                //     .isSubscriptionBougth) {
-                                //   activeKey.currentState!.push(
-                                //     RouterHelper().getRouteBuilder(
-                                //       context,
-                                //       const SubscriptionPage(),
-                                //     ),
-                                //   );
-                                // } else
-                                if (userProvider.isLoggedIn == null) {
+                                if (authProvider.isLoggedIn == null) {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
-                                      const RegistrationpPage(
+                                      const AuthPage(
                                         isLogIn: false,
                                       ),
+                                    ),
+                                  );
+                                } else if (!subscriptionProvider
+                                    .isSubscriptionBougth) {
+                                  activeKey.currentState!.push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      const SubscriptionPage(),
                                     ),
                                   );
                                 } else {

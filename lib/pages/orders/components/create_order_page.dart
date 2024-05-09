@@ -1,4 +1,3 @@
-import 'package:services_app/providers/order_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 class CreateOrderPage extends StatefulWidget {
@@ -70,8 +69,11 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                 ),
                 child: Center(
                   child: CustomCalendar(
-                    focusedDate: focusedDay,
-                    selectedDate: selectedDay,
+                    onDateSelected: (selected) {
+                      setState(() {
+                        selectedDay = selected;
+                      });
+                    },
                   ),
                 ),
               ),
@@ -103,9 +105,12 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                 height: 38 * ratio,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: 10,
+                  itemCount: 24,
                   itemBuilder: (context, index) {
                     var h = hour + index;
+                    if (h > 23) {
+                      h = h % 24;
+                    }
                     return GestureDetector(
                       onTap: () {
                         setState(() {
@@ -146,16 +151,21 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                 isFilled: true,
                 label: 'Dowam et',
                 onTap: () {
+                  var formattedDate = DateFormat("yyyy-MM-dd")
+                      .format(selectedDay ?? DateTime.now());
                   var newOrder = NewOrderModel(
                       userId: 1,
                       address: 'address 1',
                       services: [1],
-                      date: selectedDay ?? DateTime.now(),
+                      formattedDate: formattedDate,
                       time: selectedHour,
-                      kewWord: 'kewWord');
-                  provider.createOrder(newOrder).then((value) {
+                      keyWord: 'keyWord');
+                  provider.createOrder(newOrder, pickedFiles).then((value) {
                     activeKey.currentState!.pop(context);
                   });
+                  // provider.saveFiles(19, pickedFiles).then((value) {
+                  //   activeKey.currentState!.pop(context);
+                  // });
                 },
               ),
             ],

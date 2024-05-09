@@ -2,16 +2,16 @@ class NewOrderModel {
   final int userId;
   final String address;
   final List<int> services;
-  final DateTime date;
+  final String formattedDate; // "yyyy-MM-dd"
   final int time;
-  final String kewWord;
+  final String keyWord;
 
   NewOrderModel({
     required this.userId,
     required this.address,
     required this.services,
-    required this.date,
+    required this.formattedDate,
     required this.time,
-    required this.kewWord,
+    required this.keyWord,
   });
 }

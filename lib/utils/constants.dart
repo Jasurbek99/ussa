@@ -48,6 +48,10 @@ class AppConstants {
   static const String testImageAsset =
       'https://internt.slu.se/globalassets/mw/stod-serv/campus-och-hus/services.jpg?width=480&height=480&mode=crop&upscale=false';
 
+  static const String accessTokenKey = 'ACCESS_TOKEN';
+
+  static const String refreshTokenKey = 'REFRESH_TOKEN';
+
   static const String onboardingText1 =
       'Мы предоставляем профессиональные услуги по выгодной цене';
   static const String onboardingText2 =

@@ -1,7 +1,7 @@
 class SubscriptionModel {
   final int id;
-  final String title;
-  final String description;
+  final Map<String, dynamic> title;
+  final Map<String, dynamic> description;
   final DateTime startAt;
   final int days;
   final int count;
@@ -20,8 +20,8 @@ class SubscriptionModel {
   factory SubscriptionModel.fromJson(Map<String, dynamic> json) {
     return SubscriptionModel(
       id: json['id'],
-      title: json['title']['tk'],
-      description: json['description']['tk'],
+      title: json['title'],
+      description: json['description'],
       startAt: DateTime.parse(json['start_at']),
       days: json['days'],
       count: json['count'],

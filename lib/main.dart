@@ -1,13 +1,22 @@
-import 'package:services_app/providers/order_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
-    MyApp(
-      isOnboardingDone: isOnboardingDone,
+    EasyLocalization(
+      supportedLocales: const [
+        Locale('en', 'US'),
+        Locale('ru', 'RU'),
+        Locale('tk'),
+      ],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('tk'),
+      child: MyApp(
+        isOnboardingDone: isOnboardingDone,
+      ),
     ),
   );
 }
@@ -24,7 +33,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
-        ChangeNotifierProvider(create: (_) => RegistrationProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ServiceProvider()),
         ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
         ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
@@ -32,6 +41,11 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => OrderProvider()),
       ],
       child: MaterialApp(
+        title: 'Ussa',
+        localizationsDelegates: context.localizationDelegates
+          ..addAll(TkDelegates.delegates),
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
@@ -40,9 +54,11 @@ class MyApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
-        home: isOnboardingDone == null
-            ? const OnboardingPage()
-            : const MainPage(),
+        home:
+            // const OnboardingPage()
+            isOnboardingDone == null
+                ? const OnboardingPage()
+                : const MainPage(),
       ),
     );
   }

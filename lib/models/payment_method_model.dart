@@ -1,11 +1,31 @@
 class PaymentMethodModel {
-  final String cartNumber;
-  final String cartPeriod;
-  final String ownerName;
+  final String cardNumber;
+  final String expiryDate;
+  final String cvcNumber;
+  final String holderName;
 
   PaymentMethodModel({
-    required this.cartNumber,
-    required this.cartPeriod,
-    required this.ownerName,
+    required this.cardNumber,
+    required this.expiryDate,
+    required this.cvcNumber,
+    required this.holderName,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'cardNumber': cardNumber,
+      'expiryDate': expiryDate,
+      'cvcNumber': cvcNumber,
+      'holderName': holderName,
+    };
+  }
+
+  factory PaymentMethodModel.fromJson(Map<String, dynamic> json) {
+    return PaymentMethodModel(
+      cardNumber: json['cardNumber'],
+      expiryDate: json['expiryDate'],
+      cvcNumber: json['cvcNumber'],
+      holderName: json['holderName'],
+    );
+  }
 }

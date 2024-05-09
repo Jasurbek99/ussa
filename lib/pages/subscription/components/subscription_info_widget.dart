@@ -1,7 +1,11 @@
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionInfoWidget extends StatelessWidget {
-  const SubscriptionInfoWidget({super.key});
+  const SubscriptionInfoWidget({
+    super.key,
+    required this.isSubscribed,
+  });
+  final bool isSubscribed;
 
   @override
   Widget build(BuildContext context) {
@@ -10,6 +14,7 @@ class SubscriptionInfoWidget extends StatelessWidget {
       padding: AppConstants().setBottomPadding(10 * ratio),
       child: Container(
         decoration: BoxDecoration(
+          color: AppColors.activeColor.withOpacity(.7),
           border: Border.all(color: AppColors.inactiveColor),
           borderRadius: BorderRadius.circular(6 * ratio),
         ),
@@ -25,20 +30,26 @@ class SubscriptionInfoWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Galan mohlet',
-                    style: Fonts().s14w500(ratio),
+                    isSubscribed ? 'Galan mohlet' : 'Abuna yok',
+                    style: Fonts()
+                        .s14w500(ratio)
+                        .copyWith(color: AppColors.appWhite),
                   ),
                   Text(
-                    '7 gun 12 sagat',
-                    style: Fonts().s14w400(ratio),
+                    isSubscribed ? '7 gun 12 sagat' : 'Hyzmaty birikdirin',
+                    style: Fonts()
+                        .s14w400(ratio)
+                        .copyWith(color: AppColors.appWhite),
                   ),
                 ],
               ),
-              Icon(
-                Icons.arrow_forward_ios,
-                size: 20 * ratio,
-                color: AppColors.darkBlue,
-              ),
+              isSubscribed
+                  ? const SizedBox()
+                  : Icon(
+                      Icons.arrow_forward_ios,
+                      size: 20 * ratio,
+                      color: AppColors.appWhite,
+                    ),
             ],
           ),
         ),
