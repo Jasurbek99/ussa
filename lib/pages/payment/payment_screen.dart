@@ -1,3 +1,4 @@
+import 'package:services_app/pages/payment/confirm_payment_screen.dart';
 import 'package:services_app/utils/resources.dart';
 
 class PaymentScreen extends StatefulWidget {
@@ -13,6 +14,17 @@ class PaymentScreen extends StatefulWidget {
 
 class _PaymentScreenState extends State<PaymentScreen> {
   int? selectedCartIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    getData();
+  }
+
+  getData() async {
+    Provider.of<PaymentMethodProvider>(context, listen: false).getMethods();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
@@ -80,27 +92,31 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         label: 'Dowam et',
                         onTap: () {
                           if (selectedCartIndex != null) {
-                            Provider.of<SubscriptionProvider>(context,
-                                    listen: false)
-                                .buySubscription(
-                              widget.subscriptionId,
-                              provider.methods[selectedCartIndex!],
-                            );
                             showDialog(
                               context: context,
                               barrierDismissible: false,
                               builder: (context) {
-                                Future.delayed(
-                                    const Duration(milliseconds: 500), () {
+                                Provider.of<SubscriptionProvider>(context,
+                                        listen: false)
+                                    .buySubscription(
+                                  widget.subscriptionId,
+                                  provider.methods[selectedCartIndex!],
+                                )
+                                    .then((response) {
                                   RouterHelper().pop(context);
-                                  activeKey.currentState!.pop(context);
-                                  activeKey.currentState!.pop(context);
-                                  activeKey.currentState!.push(
-                                    RouterHelper().getRouteBuilder(
-                                      context,
-                                      const CreateOrderPage(),
-                                    ),
-                                  );
+                                  if (response != null) {
+                                    if (response.statusCode == 200) {
+                                      activeKey.currentState!.pushReplacement(
+                                        RouterHelper().getRouteBuilder(
+                                          context,
+                                          ConfirmPaymentScreen(
+                                            subscriptionId: 1,
+                                            mdId: response.data['md_order'],
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  }
                                 });
                                 return const AlertDialog(
                                   content:

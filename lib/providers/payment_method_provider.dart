@@ -3,6 +3,17 @@ import 'package:services_app/utils/resources.dart';
 class PaymentMethodProvider extends ChangeNotifier {
   List<PaymentMethodModel> methods = [];
 
+  getMethods() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    /// Fetch existing card list from shared preferences
+    List<String> cardListJson = prefs.getStringList('cardList') ?? [];
+    methods = cardListJson
+        .map((e) => PaymentMethodModel.fromJson(jsonDecode(e)))
+        .toList();
+    notifyListeners();
+  }
+
   Future<void> savePaymentCardDetails(PaymentMethodModel method) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 

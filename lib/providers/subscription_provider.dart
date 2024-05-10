@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionProvider extends ChangeNotifier {
@@ -29,13 +31,14 @@ class SubscriptionProvider extends ChangeNotifier {
         }
       } on DioException catch (e) {
         isDataGetting = false;
-        print('getSubscription() error: ${e.error}');
+        log('getSubscription() error: ${e.error}');
         notifyListeners();
       }
     }
   }
 
-  buySubscription(int subscriptionId, PaymentMethodModel method) async {
+  Future<Response?> buySubscription(
+      int subscriptionId, PaymentMethodModel method) async {
     try {
       var prefs = await SharedPreferences.getInstance();
       var token = prefs.getString(AppConstants.accessTokenKey);
@@ -61,6 +64,7 @@ class SubscriptionProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         log('subscription has been bought');
         prefs.setBool('isSubscribed', true);
+        return response;
       }
     } on DioException catch (e) {
       if (e.response != null) {
@@ -71,7 +75,45 @@ class SubscriptionProvider extends ChangeNotifier {
           buySubscription(subscriptionId, method);
         }
       }
+      return e.response;
     }
+    return null;
+  }
+
+  Future<Response?> verifySubscription(
+      int subscriptionId, String mdId, int otp) async {
+    try {
+      var prefs = await SharedPreferences.getInstance();
+      var token = prefs.getString(AppConstants.accessTokenKey);
+      var headers = {'Authorization': 'Bearer $token'};
+      var data =
+          json.encode({"subscription_id": 1, "md_order": mdId, "otp": "$otp"});
+      var dio = Dio();
+      var response = await dio.request(
+        '${AppConstants.hostAPI}/users/confirm-buy-sub',
+        options: Options(
+          method: 'POST',
+          headers: headers,
+        ),
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        log('subscription verified');
+        return response;
+      }
+    } on DioException catch (e) {
+      if (e.response != null) {
+        log('verify subscription api status code: ${e.response!.statusCode}');
+        log('verify subscription api error: ${e.response}');
+        if (e.response!.statusCode == 401) {
+          RefreshToken().refreshToken();
+          verifySubscription(subscriptionId, mdId, otp);
+        }
+      }
+      return e.response;
+    }
+    return null;
   }
 
   String convertToYYYYMMFormat(String inputDate) {

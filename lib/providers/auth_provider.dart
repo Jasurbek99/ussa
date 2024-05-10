@@ -94,9 +94,10 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  int allTxtController() {
-    var allTexts =
-        "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}${sixthTxt.text}";
+  int allTxtController(bool isAuth) {
+    var allTexts = isAuth
+        ? "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}${sixthTxt.text}"
+        : "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}";
     var integers = int.tryParse(allTexts);
     if (integers == null) {
       return 0;

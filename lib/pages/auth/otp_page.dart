@@ -30,7 +30,7 @@ class _OtpPageState extends State<OtpPage> {
       ),
       body: OtpVerification(
         phoenNumber: widget.phoneNumber,
-        isLogin: false,
+        isAuth: true,
       ),
     );
   }

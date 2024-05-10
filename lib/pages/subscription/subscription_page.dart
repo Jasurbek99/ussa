@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionPage extends StatefulWidget {
