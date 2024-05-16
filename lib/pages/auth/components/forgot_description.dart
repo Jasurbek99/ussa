@@ -1,7 +1,7 @@
 import 'package:services_app/utils/resources.dart';
 
-class LoginDescription extends StatelessWidget {
-  const LoginDescription({super.key});
+class ForgotDescription extends StatelessWidget {
+  const ForgotDescription({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +12,7 @@ class LoginDescription extends StatelessWidget {
         Gap(10 * ratio),
         Expanded(
           child: Text(
-            'You can log in confirming with the code we sent to your phone number',
+            LocaleKeys.forgotPasswordMsg.tr(),
             style: Fonts().s12w400(ratio),
           ),
         ),

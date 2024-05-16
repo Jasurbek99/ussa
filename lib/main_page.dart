@@ -28,6 +28,7 @@ class _MainPageState extends State<MainPage> {
 
   getUserDetails() async {
     Provider.of<AuthProvider>(context, listen: false).getUserDetails();
+    Provider.of<SubscriptionProvider>(context, listen: false).getUserData();
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:services_app/models/self_model.dart';
 import 'package:services_app/utils/resources.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -12,6 +13,7 @@ class AuthProvider extends ChangeNotifier {
   String messageID = '';
   bool? isLoggedIn = false;
   bool? isSubscribed = false;
+  SelfModel? selfDetails;
 
   // List<TextEditingController> otpControllers = [];
   TextEditingController firstTxt = TextEditingController();
@@ -27,7 +29,45 @@ class AuthProvider extends ChangeNotifier {
     isSubscribed = prefs.getBool('isSubscribed');
     accessToken = prefs.getString(AppConstants.accessTokenKey);
     refreshToken = prefs.getString(AppConstants.refreshTokenKey);
+    if (accessToken != null) {
+      getSelfData(accessToken!);
+    }
     notifyListeners();
+  }
+
+  getSelfData(String token) async {
+    try {
+      var headers = {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token'
+      };
+      var response = await dio.request(
+        '${AppConstants.hostAPI}/auth/user/me',
+        options: Options(
+          method: 'GET',
+          headers: headers,
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        selfDetails = SelfModel.fromJson(response.data);
+        if (selfDetails!.subscription != null) {
+          isSubscribed = true;
+        }
+        log('self data got');
+        notifyListeners();
+      }
+    } on DioException catch (e) {
+      if (e.response != null) {
+        log('get self data api status code: ${e.response!.statusCode}');
+        log('get self data api error: ${e.response}');
+        if (e.response!.statusCode == 403) {
+          RefreshToken().refreshToken().then((value) {
+            getUserDetails();
+          });
+        }
+      }
+    }
   }
 
   Future<void> registerUser(UserModel newUser) async {
@@ -100,8 +140,20 @@ class AuthProvider extends ChangeNotifier {
         : "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}";
     var integers = int.tryParse(allTexts);
     if (integers == null) {
+      firstTxt.dispose();
+      secondTxt.dispose();
+      thirdTxt.dispose();
+      fourthTxt.dispose();
+      fifthTxt.dispose();
+      sixthTxt.dispose();
       return 0;
     } else {
+      firstTxt.dispose();
+      secondTxt.dispose();
+      thirdTxt.dispose();
+      fourthTxt.dispose();
+      fifthTxt.dispose();
+      sixthTxt.dispose();
       return integers;
     }
   }

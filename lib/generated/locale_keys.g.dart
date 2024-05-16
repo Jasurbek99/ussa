@@ -19,7 +19,6 @@ abstract class LocaleKeys {
   static const chooseService = 'chooseService';
   static const typesOfServices = 'typesOfServices';
   static const nextPage = 'nextPage';
-  static const message = 'message';
   static const yes = 'yes';
   static const no = 'no';
   static const signUp = 'signUp';
@@ -51,4 +50,20 @@ abstract class LocaleKeys {
   static const myAccount = 'myAccount';
   static const turkmen = 'turkmen';
   static const russian = 'russian';
+  static const duration = 'duration';
+  static const logIn = 'logIn';
+  static const toLogIn = 'toLogIn';
+  static const toContinue = 'toContinue';
+
+  static const authErrorMsg = "authErrorMsg";
+  static const confirmOrderMsg = "confirmOrderMsg";
+  static const forgotPasswordMsg = "forgotPasswordMsg";
+  static const pressAgainMesg = "pressAgainMesg";
+  static const timePerWeek = "timePerWeek";
+
+  static const onProcess = "onProcess";
+  static const dontHaveAccount = "dontHaveAccount";
+  static const haveAccount = "haveAccount";
+  static const forgotPassword = "forgotPassword";
+  static const agreeWith = "agreeWith";
 }

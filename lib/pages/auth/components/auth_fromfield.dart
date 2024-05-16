@@ -30,7 +30,7 @@ class AuthFormfield extends StatelessWidget {
       children: [
         CustomTextField(
           controller: phoneController,
-          helperText: 'PHONE NUMBER',
+          helperText: LocaleKeys.phoneNumber.tr().toUpperCase(),
           hintText: '+993 ',
           isPhone: true,
           inputType: TextInputType.phone,
@@ -39,7 +39,7 @@ class AuthFormfield extends StatelessWidget {
         !isPasswordForgotten
             ? CustomTextField(
                 controller: passwordController,
-                helperText: 'PASSWORD',
+                helperText: LocaleKeys.password.tr().toUpperCase(),
                 hintText: '********',
                 isPhone: false,
                 inputType: TextInputType.visiblePassword,
@@ -49,7 +49,7 @@ class AuthFormfield extends StatelessWidget {
             ? TextButton(
                 onPressed: passwordForgotButtonTap,
                 child: Text(
-                  'Forgot Password?',
+                  LocaleKeys.forgotPassword.tr(),
                   style: Fonts()
                       .s12w500(ratio)
                       .copyWith(color: AppColors.activeColor),
@@ -68,7 +68,7 @@ class AuthFormfield extends StatelessWidget {
         !isLogIn
             ? CustomTextField(
                 controller: firstnameController,
-                helperText: 'NAME',
+                helperText: LocaleKeys.fullName.tr().toUpperCase(),
                 hintText: 'Arslan',
                 isPhone: false,
                 inputType: TextInputType.name,
@@ -78,14 +78,15 @@ class AuthFormfield extends StatelessWidget {
         !isLogIn
             ? CustomTextField(
                 controller: addressController,
-                helperText: 'ADDRESS',
+                helperText: LocaleKeys.address.tr().toUpperCase(),
                 hintText: '10yyl Abadanchylyk koche, jay 12, oy 20',
                 isPhone: false,
                 inputType: TextInputType.streetAddress,
               )
             : const SizedBox(),
         !isLogIn ? Gap(40 * ratio) : const SizedBox(),
-        !isLogIn ? const TermsCheckbox() : const LoginDescription(),
+        !isLogIn ? const TermsCheckbox() : const SizedBox(),
+        isPasswordForgotten ? const ForgotDescription() : const SizedBox()
       ],
     );
   }

@@ -26,6 +26,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
@@ -34,9 +39,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
       builder: (context, provider, child) => Scaffold(
         backgroundColor: AppColors.appWhite,
         appBar: AppBar(
+          backgroundColor: AppColors.appWhite,
+          title: Text(LocaleKeys.myCards.tr()),
           actions: [
             IconButton(
+                onPressed: () {
+                  setState(() {
+                    provider.methods.clear();
+                  });
+                },
+                icon: const Icon(Icons.delete)),
+            IconButton(
               onPressed: () {
+                log('add payment tapped');
+                // log(activeKey.currentState.toString());
                 activeKey.currentState!.push(
                   RouterHelper().getRouteBuilder(
                     context,
@@ -55,12 +71,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   const Row(),
                   SvgPicture.asset(
                     'assets/icons/offline_image.svg',
-                    width: 340 * ratio,
-                    height: 250 * ratio,
+                    width: 300 * ratio,
+                    height: 210 * ratio,
                   ),
                   Gap(10 * ratio),
                   Text(
-                    'Kart ýok',
+                    LocaleKeys.noCard.tr(),
                     style: Fonts().s18w500(ratio),
                   ),
                 ],
@@ -89,7 +105,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       padding: AppConstants().setBottomPadding(30 * ratio),
                       child: CustomButton(
                         isFilled: true,
-                        label: 'Dowam et',
+                        label: LocaleKeys.toContinue.tr(),
                         onTap: () {
                           if (selectedCartIndex != null) {
                             showDialog(
@@ -110,7 +126,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                         RouterHelper().getRouteBuilder(
                                           context,
                                           ConfirmPaymentScreen(
-                                            subscriptionId: 1,
+                                            subscriptionId:
+                                                widget.subscriptionId,
                                             mdId: response.data['md_order'],
                                           ),
                                         ),
@@ -118,14 +135,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                     }
                                   }
                                 });
-                                return const AlertDialog(
-                                  content:
-                                      AnimatedLoader(text: 'Please wait...'),
+                                return AlertDialog(
+                                  content: AnimatedLoader(
+                                      text: LocaleKeys.onProcess.tr()),
                                 );
                               },
                             );
                           }
                         },
+                        canTap: !(selectedCartIndex == null),
                       ),
                     ),
                   ],

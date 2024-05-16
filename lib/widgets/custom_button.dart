@@ -6,24 +6,27 @@ class CustomButton extends StatelessWidget {
     required this.isFilled,
     required this.label,
     required this.onTap,
+    required this.canTap,
     this.iconAsset,
   });
   final bool isFilled;
   final String label;
   final Function() onTap;
+  final bool canTap;
   final String? iconAsset;
 
   @override
   Widget build(BuildContext context) {
     var ratio = AppConstants().getRatio(context);
     return GestureDetector(
-      onTap: onTap,
+      onTap: canTap ? onTap : () {},
       child: isFilled
           ? Container(
               width: 334 * ratio,
               height: 50 * ratio,
               decoration: BoxDecoration(
-                color: AppColors.activeColor,
+                color:
+                    !canTap ? AppColors.inactiveColor : AppColors.activeColor,
                 borderRadius: BorderRadius.circular(10 * ratio),
               ),
               child: Row(
@@ -49,9 +52,9 @@ class CustomButton extends StatelessWidget {
               width: 334 * ratio,
               height: 50 * ratio,
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.activeColor),
-                borderRadius: BorderRadius.circular(10 * ratio),
-              ),
+                  border: Border.all(color: AppColors.activeColor),
+                  borderRadius: BorderRadius.circular(10 * ratio),
+                  color: !canTap ? AppColors.inactiveColor : null),
               child: Center(
                 child: Text(
                   label,

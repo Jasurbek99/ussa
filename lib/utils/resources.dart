@@ -20,7 +20,7 @@ export 'package:services_app/pages/subscription/components/subscription_info_wid
 export 'package:services_app/widgets/section_header.dart';
 export 'package:services_app/pages/onboarding/components/onboarding_page_body.dart';
 export 'package:services_app/pages/auth/register_onboarding.dart';
-export 'package:services_app/pages/auth/components/login_description.dart';
+export 'package:services_app/pages/auth/components/forgot_description.dart';
 export 'package:services_app/pages/auth/components/custom_textfield.dart';
 export 'package:services_app/pages/auth/components/terms_checkbox.dart';
 export 'package:services_app/pages/home/components/service_card.dart';

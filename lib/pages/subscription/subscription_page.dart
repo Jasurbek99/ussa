@@ -30,7 +30,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
-    var locale = context.locale;
+    var langCode = context.locale.languageCode == 'tr'
+        ? 'tk'
+        : context.locale.languageCode;
     return Consumer<SubscriptionProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -54,7 +56,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Subscriptions',
+                        LocaleKeys.subscriptions.tr(),
                         style: Fonts().s20w500(ratio),
                       ),
                       Text(
@@ -66,7 +68,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 ),
                 Gap(10 * ratio),
                 provider.isDataGetting
-                    ? const AnimatedLoader(text: 'Please wait...')
+                    ? AnimatedLoader(text: LocaleKeys.onProcess.tr())
                     : ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -86,9 +88,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                               );
                             },
                             child: SubscriptionCard(
-                              title: subscription.title[locale.languageCode],
-                              description:
-                                  subscription.description[locale.languageCode],
+                              title: subscription.title[langCode],
+                              description: subscription.description[langCode],
                               price: subscription.price.toDouble(),
                             ),
                           );

@@ -12,5 +12,6 @@
     "language": "Language",
     "aboutUs": "About Us",
     "termsAndConditions": "Terms and Conditions",
-    "logOut": "Log Out"
+    "logOut": "Log Out",
+    "forgotPasswordMsg":"You can log in confirming with the code we sent to your phone number"
 }

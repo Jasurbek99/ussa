@@ -1,5 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:services_app/generated/locale_keys.g.dart';
+import 'package:services_app/pages/profile/components/about_us_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -29,12 +28,24 @@ class _ProfilePageState extends State<ProfilePage> {
     LocaleKeys.language.tr(),
     LocaleKeys.aboutUs.tr(),
     LocaleKeys.termsAndConditions.tr(),
-    LocaleKeys.logOut.tr(),
+    LocaleKeys.toLogOut.tr(),
+  ];
+
+  final List<Widget> pages = [
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
+    const AboutUsPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
+    var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.appWhite,
@@ -65,61 +76,16 @@ class _ProfilePageState extends State<ProfilePage> {
                     label: itemLabels[index],
                     onTap: index == 4
                         ? () {
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  title: Text(LocaleKeys.chooseLang.tr()),
-                                  content: SingleChildScrollView(
-                                    child: ListBody(
-                                      children: <Widget>[
-                                        GestureDetector(
-                                          onTap: () async {
-                                            // Change language to English
-                                            await context
-                                                .setLocale(
-                                                    context.supportedLocales[0])
-                                                .then((value) {
-                                              setState(() {
-                                                Navigator.pop(context);
-                                              });
-                                            });
-
-                                            // Call function to set English as the language
-                                            // For simplicity, it's not implemented here
-                                            // You would usually have a function to change the app's language
-                                          },
-                                          child: const Text('English'),
-                                        ),
-                                        const Padding(
-                                          padding: EdgeInsets.all(8.0),
-                                        ),
-                                        GestureDetector(
-                                          onTap: () async {
-                                            // Change language to Turkmen
-                                            await context
-                                                .setLocale(
-                                                    context.supportedLocales[2])
-                                                .then((value) {
-                                              Navigator.pop(context);
-                                              setState(() {});
-                                            });
-
-                                            // Call function to set Spanish as the language
-                                            // For simplicity, it's not implemented here
-                                            // You would usually have a function to change the app's language
-                                          },
-                                          child: const Text('Turkmen'),
-                                        ),
-                                        // Add more languages as needed
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            );
+                            langDialog(context);
                           }
-                        : null,
+                        : () {
+                            activeKey.currentState!.push(
+                              RouterHelper().getRouteBuilder(
+                                context,
+                                pages[index],
+                              ),
+                            );
+                          },
                   );
                 },
               ),
@@ -139,6 +105,60 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<dynamic> langDialog(BuildContext context) {
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(LocaleKeys.chooseLang.tr()),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                GestureDetector(
+                  onTap: () async {
+                    // Change language to English
+                    await context
+                        .setLocale(context.supportedLocales[1])
+                        .then((value) {
+                      setState(() {
+                        Navigator.pop(context);
+                      });
+                    });
+
+                    // Call function to set English as the language
+                    // For simplicity, it's not implemented here
+                    // You would usually have a function to change the app's language
+                  },
+                  child: Text(LocaleKeys.russian.tr()),
+                ),
+                const Padding(
+                  padding: EdgeInsets.all(8.0),
+                ),
+                GestureDetector(
+                  onTap: () async {
+                    // Change language to Turkmen
+                    await context
+                        .setLocale(context.supportedLocales[2])
+                        .then((value) {
+                      Navigator.pop(context);
+                      setState(() {});
+                    });
+
+                    // Call function to set Spanish as the language
+                    // For simplicity, it's not implemented here
+                    // You would usually have a function to change the app's language
+                  },
+                  child: const Text('Turkmen'),
+                ),
+                // Add more languages as needed
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

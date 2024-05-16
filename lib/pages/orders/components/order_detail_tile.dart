@@ -21,7 +21,7 @@ class OrderDetailTile extends StatelessWidget {
         ),
         Text(
           desc,
-          style: Fonts().s15w400(ratio),
+          style: Fonts().s15w600(ratio),
         ),
       ],
     );

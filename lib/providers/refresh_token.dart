@@ -17,11 +17,11 @@ class RefreshToken {
     );
 
     if (response.statusCode == 200) {
-      print(json.encode(response.data));
+      log(json.encode(response.data).toString());
       var accessToken = response.data['access_token'];
       prefs.setString(AppConstants.accessTokenKey, accessToken);
     } else {
-      print(response.statusMessage);
+      log(response.statusMessage.toString());
     }
   }
 }

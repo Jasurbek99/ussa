@@ -57,7 +57,9 @@ class _AuthPageState extends State<AuthPage> {
                       .setTopPadding(45 * ratio)
                       .copyWith(bottom: 65 * ratio),
                   child: Text(
-                    isLogIn ? 'Log In' : 'Sign Up',
+                    isLogIn
+                        ? LocaleKeys.toLogIn.tr()
+                        : LocaleKeys.toSignUp.tr(),
                     style: Fonts().s40w500(ratio),
                   ),
                 ),
@@ -79,7 +81,7 @@ class _AuthPageState extends State<AuthPage> {
                   padding: AppConstants().setTopPadding(55 * ratio),
                   child: CustomButton(
                     isFilled: true,
-                    label: 'Dowam et',
+                    label: LocaleKeys.toContinue.tr(),
                     onTap: () {
                       var newUser = UserModel(
                           id: 1,
@@ -106,7 +108,7 @@ class _AuthPageState extends State<AuthPage> {
                                   if (response!.statusCode == 400) {
                                     setState(() {
                                       errorMessage =
-                                          'Phone number or password is incorrect';
+                                          LocaleKeys.authErrorMsg.tr();
                                     });
                                   } else if (response.statusCode == 200) {
                                     activeKey.currentState!.pop(context);
@@ -123,6 +125,7 @@ class _AuthPageState extends State<AuthPage> {
                                   );
                                 });
                     },
+                    canTap: true,
                     iconAsset: 'assets/icons/check_circle.png',
                   ),
                 ),
@@ -133,8 +136,8 @@ class _AuthPageState extends State<AuthPage> {
                     !isPasswordForgotten
                         ? Text(
                             isLogIn
-                                ? 'Don\'t have an account?'
-                                : 'Already have an account?',
+                                ? LocaleKeys.dontHaveAccount.tr()
+                                : LocaleKeys.haveAccount.tr(),
                             style: Fonts().s12w400(ratio),
                           )
                         : const SizedBox(),
@@ -146,7 +149,9 @@ class _AuthPageState extends State<AuthPage> {
                         });
                       },
                       child: Text(
-                        isLogIn ? 'Sign up' : 'Log in',
+                        isLogIn
+                            ? LocaleKeys.signUp.tr()
+                            : LocaleKeys.logIn.tr(),
                         style: Fonts()
                             .s12w500(ratio)
                             .copyWith(color: AppColors.activeColor),
@@ -167,7 +172,7 @@ class _AuthPageState extends State<AuthPage> {
                               });
                             },
                             child: Text(
-                              'Log in',
+                              LocaleKeys.logIn.tr(),
                               style: Fonts()
                                   .s12w500(ratio)
                                   .copyWith(color: AppColors.activeColor),

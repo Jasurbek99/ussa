@@ -2,7 +2,7 @@
     "title": "Salam!",
     "chooseLang": "Dil saýlaň",
     "reset_locale": "Dil sazlamalaryny aýyr",
-    "home_page": "Baş sahypa",
+    "homePage": "Baş sahypa",
     "orders": "Sargytlarym",
     "profile": "Hasabym",
     "notifications": "Bildirişler",
@@ -48,8 +48,19 @@
     "myAccount": "Hasabym",
     "turkmen": "Türkmen",
     "russian": "Rusça",
-    "message": {
-      "confirmedOrder":
-          "Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis"
-    }
+    "duration":"Dowamlylygy",
+    "toContinue":"Dowam et",
+    
+    "authErrorMsg":"Telefon belgi ýa-da açar söz nädogry!",
+    "confirmOrderMsg":"Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis!",
+    "forgotPasswordMsg":"Nomeriňize ugradyljak sms kod arkaly içeri girip, täze açar söz gurnap bilersiňiz!",
+    "pressAgainMesg":"Çykmak üçin ýene bir gezek basyň!",
+    "timePerWeek":"Hepdede {} gezek",
+
+    "onProcess":"Amal ýerine ýetirilýär...",
+    "dontHaveAccount": "Hasabyň ýokmy?",
+    "haveAccount":"Öň hasabyň barmy?",
+    "forgotPassword":"Açar sözi unutdym.",
+    "agreeWith" : "@:termsAndConditions bilen ylalaşýaryn"
+
 }

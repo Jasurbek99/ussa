@@ -1,11 +1,19 @@
+import 'package:services_app/models/order_model.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OrderDetailsCard extends StatelessWidget {
-  const OrderDetailsCard({super.key});
+  const OrderDetailsCard({
+    super.key,
+    required this.order,
+  });
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
+    var langCode = context.locale.languageCode == 'tr'
+        ? 'tk'
+        : context.locale.languageCode;
     return Container(
       width: double.infinity,
       height: 265 * ratio,
@@ -25,22 +33,33 @@ class OrderDetailsCard extends StatelessWidget {
                 child: Icon(Icons.person),
               ),
               title: Text(
-                'Irina Kurbanovna',
+                order.worker == null ? '' : order.worker!['fullname'],
                 style: Fonts().s16w600(ratio),
               ),
               subtitle: Text(
-                'Order confirmed',
+                'Order confirmed by',
                 style: Fonts().s12w400(ratio),
               ),
             ),
-            const OrderDetailTile(title: 'Service', desc: 'Lights'),
+            OrderDetailTile(
+              title: LocaleKeys.service.tr(),
+              desc: order.services[0].title[langCode],
+            ),
             Gap(26 * ratio),
-            const OrderDetailTile(title: 'Category', desc: 'Electric'),
+            OrderDetailTile(
+              title: LocaleKeys.category.tr(),
+              desc: order.services[0].title[langCode],
+            ),
             Gap(26 * ratio),
-            const OrderDetailTile(
-                title: 'Date&Time', desc: 'Mart 12, 2024 | 10:00'),
+            OrderDetailTile(
+              title: LocaleKeys.dateAndTime.tr(),
+              desc:
+                  '${DateFormat("dd MMMM, yyyy", 'ru_RU').format(order.date)} | ${order.time.substring(0, 5)}',
+            ),
             Gap(26 * ratio),
-            const OrderDetailTile(title: 'Duration', desc: '2 hour(s)'),
+            OrderDetailTile(
+                title: LocaleKeys.duration.tr(),
+                desc: order.timeDuration ?? '-'),
           ],
         ),
       ),

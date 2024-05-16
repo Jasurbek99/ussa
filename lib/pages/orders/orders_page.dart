@@ -1,4 +1,6 @@
-import 'package:services_app/pages/orders/components/order_details_card.dart';
+import 'package:services_app/pages/orders/components/completed_orders_page.dart';
+import 'package:services_app/pages/orders/components/declined_orders_page.dart';
+import 'package:services_app/pages/orders/components/upcoming_orders_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OrdersPage extends StatefulWidget {
@@ -21,6 +23,11 @@ class _OrdersPageState extends State<OrdersPage>
   void initState() {
     super.initState();
     tabController = TabController(length: 3, vsync: this);
+    getOrders();
+  }
+
+  getOrders() async {
+    Provider.of<OrderProvider>(context, listen: false).getOrders();
   }
 
   @override
@@ -29,7 +36,7 @@ class _OrdersPageState extends State<OrdersPage>
     final ratio = AppConstants().getRatio(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Orders'),
+        title: Text(LocaleKeys.orders.tr()),
         bottom: TabBar(
           controller: tabController,
           onTap: (value) => setState(() {
@@ -44,32 +51,23 @@ class _OrdersPageState extends State<OrdersPage>
           indicatorSize: TabBarIndicatorSize.label,
           indicatorWeight: 3,
           indicatorColor: AppColors.activeColor,
-          tabs: const [
+          tabs: [
             Tab(
-              text: 'Upcoming',
+              text: LocaleKeys.upcoming.tr(),
             ),
             Tab(
-              text: 'Done',
+              text: LocaleKeys.completed.tr(),
             ),
             Tab(
-              text: 'Declined',
+              text: LocaleKeys.declined.tr(),
             ),
           ],
         ),
       ),
       body: [
-        const Padding(
-          padding: EdgeInsets.all(8.0),
-          child: Column(
-            children: [OrderDetailsCard()],
-          ),
-        ),
-        const Center(
-          child: Text('Orders Page'),
-        ),
-        const Center(
-          child: Text('Orders Page'),
-        ),
+        const UpcomingOrdersPage(),
+        const CompletedOrdersPage(),
+        const DeclinedOrdersPage(),
       ][index],
     );
   }

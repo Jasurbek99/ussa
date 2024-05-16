@@ -13,18 +13,6 @@ class _HomePageState extends State<HomePage>
   bool get wantKeepAlive => true;
 
   final PageController pageController = PageController();
-  // final List<String> serviceImageAssets = [
-  //   'assets/images/water_service.png',
-  //   'assets/images/wall_service.png',
-  //   'assets/images/electric_service.png',
-  //   'assets/images/wood_service.png',
-  // ];
-  // final List<String> serviceLabels = [
-  //   'Water',
-  //   'Wall',
-  //   'Electric',
-  //   'Wood',
-  // ];
 
   @override
   void initState() {
@@ -50,6 +38,9 @@ class _HomePageState extends State<HomePage>
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     final authProvider = context.read<AuthProvider>();
+    var langCode = context.locale.languageCode == 'tr'
+        ? 'tk'
+        : context.locale.languageCode;
     return Consumer<ServiceProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -59,8 +50,8 @@ class _HomePageState extends State<HomePage>
             elevation: 0,
           ),
           body: provider.isServicesGetting
-              ? const Center(
-                  child: AnimatedLoader(text: 'Please wait...'),
+              ? Center(
+                  child: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
                 )
               : SingleChildScrollView(
                   child: Padding(
@@ -68,9 +59,9 @@ class _HomePageState extends State<HomePage>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Gap(40 * ratio),
+                        // Gap(20 * ratio),
                         Text(
-                          'Select the service you need',
+                          LocaleKeys.chooseService.tr(),
                           style: Fonts().s20w600(ratio),
                         ),
                         GridView.builder(
@@ -83,18 +74,13 @@ class _HomePageState extends State<HomePage>
                             childAspectRatio: 0.656 * ratio,
                           ),
                           itemBuilder: (context, index) {
-                            var subscriptionProvider =
-                                Provider.of<SubscriptionProvider>(context);
-
+                            var service = provider.services[index];
                             return ServiceCard(
-                              imageAsset: provider.services[index].imagePath !=
-                                      null
-                                  ? '${AppConstants.hostAPI}/${provider.services[index].imagePath}'
+                              imageAsset: service.imagePath != null
+                                  ? '${AppConstants.hostAPI}/${service.imagePath}'
                                   : AppConstants.testImageAsset,
-                              title: provider.services[index].title,
+                              title: service.title[langCode],
                               onTap: () {
-                                print(
-                                    subscriptionProvider.isSubscriptionBougth);
                                 if (authProvider.isLoggedIn == null) {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
@@ -104,8 +90,7 @@ class _HomePageState extends State<HomePage>
                                       ),
                                     ),
                                   );
-                                } else if (!subscriptionProvider
-                                    .isSubscriptionBougth) {
+                                } else if (authProvider.isSubscribed != true) {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
@@ -116,36 +101,16 @@ class _HomePageState extends State<HomePage>
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
-                                      const CreateOrderPage(),
+                                      CreateOrderPage(
+                                        serviceId: service.id,
+                                      ),
                                     ),
                                   );
                                 }
-                                // openGuestDialog(ratio);
-                                // var activeKey =
-                                //     Provider.of<PagesKeyProvider>(context, listen: false)
-                                //         .activePageKey;
-                                // activeKey.currentState!.push(
-                                //   RouterHelper().getRouteBuilder(
-                                //     context,
-                                //     const TestPage(),
-                                //   ),
-                                // );
                               },
                             );
                           },
                         ),
-                        // CustomButton(
-                        //   isFilled: true,
-                        //   label: 'Subscriptions',
-                        //   onTap: () {
-                        //     activeKey.currentState!.push(
-                        //       RouterHelper().getRouteBuilder(
-                        //         context,
-                        //         const SubscriptionPage(),
-                        //       ),
-                        //     );
-                        //   },
-                        // )
                       ],
                     ),
                   ),

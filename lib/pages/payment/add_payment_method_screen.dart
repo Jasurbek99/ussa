@@ -13,6 +13,29 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
   final TextEditingController cvcController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
   String? errorMessage;
+  bool _isButtonEnabled = false;
+  bool _isCardNumberValid = false;
+  bool _isExpiryDateValid = false;
+  bool _isCvvValid = false;
+  bool _isCardHolderNameValid = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  void _validateForm() {
+    setState(() {
+      _isButtonEnabled = _isCardNumberValid &&
+          _isExpiryDateValid &&
+          _isCvvValid &&
+          _isCardHolderNameValid;
+      if (_isButtonEnabled) {
+        errorMessage = null;
+      }
+    });
+    log(_isButtonEnabled.toString());
+  }
 
   clearControllers() {
     numberController.clear();
@@ -52,62 +75,165 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Gap(100 * ratio),
-                const Row(),
-                Text(
-                  'KART BELGISI',
-                  style: Fonts().s12w400(ratio),
-                ),
-                AddCartTextField(
-                  hintText: 'xxxx xxxx xxxx xxxx',
-                  controller: numberController,
-                  keyboardType: TextInputType.number,
-                  inputformatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(16),
-                    CardNumberInputFormatter(),
-                  ],
-                ),
-                Gap(20 * ratio),
-                Text(
-                  'KARTYN MOHLETI',
-                  style: Fonts().s12w400(ratio),
-                ),
-                AddCartTextField(
-                  hintText: '09/24',
-                  controller: periodController,
-                  keyboardType: TextInputType.number,
-                  inputformatters: [
-                    LengthLimitingTextInputFormatter(5),
-                    CardDateInputFormatter(),
-                  ],
-                ),
-                Gap(20 * ratio),
-                Text(
-                  'CVC',
-                  style: Fonts().s12w400(ratio),
-                ),
-                AddCartTextField(
-                  hintText: '911',
-                  controller: cvcController,
-                  keyboardType: TextInputType.number,
-                  inputformatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(3),
-                  ],
-                ),
-                Gap(20 * ratio),
-                Text(
-                  'ADY WE FAMILIYASY',
-                  style: Fonts().s12w400(ratio),
-                ),
-                AddCartTextField(
-                  hintText: 'Mekan Durdyyew',
-                  controller: nameController,
-                  keyboardType: TextInputType.name,
-                  inputformatters: [
-                    UppercaseInputFormatter(),
-                  ],
+                Form(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Gap(100 * ratio),
+                      const Row(),
+                      Text(
+                        'KART BELGISI',
+                        style: Fonts().s12w400(ratio),
+                      ),
+                      AddCartTextField(
+                        hintText: 'xxxx xxxx xxxx xxxx',
+                        controller: numberController,
+                        textInputAction: TextInputAction.next,
+                        keyboardType: TextInputType.number,
+                        inputformatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(16),
+                          CardNumberInputFormatter(),
+                        ],
+                        onChanged: (value) {
+                          if (value.isNotEmpty &&
+                              value.replaceAll(' ', '').length == 16 &&
+                              RegExp(r'^[0-9]+$')
+                                  .hasMatch(value.replaceAll(' ', ''))) {
+                            setState(() {
+                              _isCardNumberValid = true;
+                              _validateForm();
+                            });
+                          }
+                        },
+                        onFieldSubmitted: (value) {
+                          if (value.isNotEmpty &&
+                              value.replaceAll(' ', '').length == 16 &&
+                              RegExp(r'^[0-9]+$')
+                                  .hasMatch(value.replaceAll(' ', ''))) {
+                            setState(() {
+                              _isCardNumberValid = true;
+                              _validateForm();
+                            });
+                          } else {
+                            setState(() {
+                              errorMessage =
+                                  "Please give correct information for the card!";
+                            });
+                          }
+                        },
+                      ),
+                      Gap(20 * ratio),
+                      Text(
+                        'KARTYN MOHLETI',
+                        style: Fonts().s12w400(ratio),
+                      ),
+                      AddCartTextField(
+                        hintText: 'MM/YY',
+                        controller: periodController,
+                        textInputAction: TextInputAction.next,
+                        keyboardType: TextInputType.number,
+                        inputformatters: [
+                          LengthLimitingTextInputFormatter(5),
+                          CardDateInputFormatter(),
+                        ],
+                        onChanged: (value) {
+                          if (value.isNotEmpty &&
+                              RegExp(r'^\d{2}/\d{2}$').hasMatch(value)) {
+                            setState(() {
+                              _isExpiryDateValid = true;
+                              _validateForm();
+                            });
+                          }
+                        },
+                        onFieldSubmitted: (value) {
+                          if (value.isNotEmpty &&
+                              RegExp(r'^\d{2}/\d{2}$').hasMatch(value)) {
+                            setState(() {
+                              _isExpiryDateValid = true;
+                              _validateForm();
+                            });
+                          } else {
+                            setState(() {
+                              errorMessage =
+                                  "Please give correct information for the card!";
+                            });
+                          }
+                        },
+                      ),
+                      Gap(20 * ratio),
+                      Text(
+                        'CVC',
+                        style: Fonts().s12w400(ratio),
+                      ),
+                      AddCartTextField(
+                        hintText: '911',
+                        controller: cvcController,
+                        textInputAction: TextInputAction.next,
+                        keyboardType: TextInputType.number,
+                        inputformatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        onChanged: (value) {
+                          if (value.trim().length == 3) {
+                            setState(() {
+                              _isCvvValid = true;
+                              _validateForm();
+                            });
+                          }
+                        },
+                        onFieldSubmitted: (value) {
+                          if (value.trim().length == 3) {
+                            setState(() {
+                              _isCvvValid = true;
+                              _validateForm();
+                            });
+                          } else {
+                            setState(() {
+                              errorMessage =
+                                  "Please give correct information for the card!";
+                            });
+                          }
+                        },
+                      ),
+                      Gap(20 * ratio),
+                      Text(
+                        'ADY WE FAMILIYASY',
+                        style: Fonts().s12w400(ratio),
+                      ),
+                      AddCartTextField(
+                        hintText: 'Mekan Durdyyew',
+                        controller: nameController,
+                        textInputAction: TextInputAction.done,
+                        keyboardType: TextInputType.name,
+                        inputformatters: [
+                          UppercaseInputFormatter(),
+                        ],
+                        onChanged: (value) {
+                          if (value.isNotEmpty && value.trim().length > 9) {
+                            setState(() {
+                              _isCardHolderNameValid = true;
+                              _validateForm();
+                            });
+                          }
+                        },
+                        onFieldSubmitted: (value) {
+                          if (value.isNotEmpty && value.trim().length > 9) {
+                            setState(() {
+                              _isCardHolderNameValid = true;
+                              _validateForm();
+                            });
+                          } else {
+                            setState(() {
+                              errorMessage =
+                                  "Please give correct information for the card!";
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  ),
                 ),
                 Text(
                   errorMessage ?? '',
@@ -130,6 +256,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                     clearControllers();
                     activeKey.currentState!.pop(context);
                   },
+                  canTap: _isButtonEnabled,
                 ),
                 Gap(20 * ratio)
               ],

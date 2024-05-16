@@ -56,7 +56,7 @@ class _OtpVerificationState extends State<OtpVerification> {
           ),
           CustomButton(
             isFilled: true,
-            label: 'Dowam et',
+            label: LocaleKeys.toContinue.tr(),
             onTap: () {
               int otp = provider.allTxtController(widget.isAuth);
               if (otp != 0) {
@@ -82,6 +82,7 @@ class _OtpVerificationState extends State<OtpVerification> {
                 }
               }
             },
+            canTap: true,
           ),
         ],
       ),

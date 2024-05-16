@@ -35,7 +35,7 @@ class _TermsCheckboxState extends State<TermsCheckbox> {
         Gap(10 * ratio),
         Expanded(
           child: Text(
-            'I agree with Terms and conditions',
+            LocaleKeys.agreeWith.tr(),
             style: Fonts().s12w500(ratio),
           ),
         ),

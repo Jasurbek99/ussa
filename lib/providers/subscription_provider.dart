@@ -1,13 +1,16 @@
-import 'dart:async';
-
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionProvider extends ChangeNotifier {
   final Dio dio = Dio();
   List<SubscriptionModel> subscriptions = [];
   bool isDataGetting = false;
-  bool isSubscriptionBougth = false;
+  bool? isSubscribed = false;
   bool isBuyingSubscription = false;
+
+  getUserData() async {
+    var prefs = await SharedPreferences.getInstance();
+    isSubscribed = prefs.getBool(AppConstants.isSubscribedKey);
+  }
 
   getSubscriptions() async {
     if (subscriptions.isEmpty) {
@@ -62,15 +65,13 @@ class SubscriptionProvider extends ChangeNotifier {
       );
 
       if (response.statusCode == 200) {
-        log('subscription has been bought');
-        prefs.setBool('isSubscribed', true);
         return response;
       }
     } on DioException catch (e) {
       if (e.response != null) {
         log('buy subscription api status code: ${e.response!.statusCode}');
         log('buy subscription api error: ${e.response}');
-        if (e.response!.statusCode == 401) {
+        if (e.response!.statusCode == 403) {
           RefreshToken().refreshToken();
           buySubscription(subscriptionId, method);
         }
@@ -100,13 +101,16 @@ class SubscriptionProvider extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         log('subscription verified');
+        isSubscribed = true;
+
+        prefs.setBool(AppConstants.isSubscribedKey, true);
         return response;
       }
     } on DioException catch (e) {
       if (e.response != null) {
         log('verify subscription api status code: ${e.response!.statusCode}');
         log('verify subscription api error: ${e.response}');
-        if (e.response!.statusCode == 401) {
+        if (e.response!.statusCode == 403) {
           RefreshToken().refreshToken();
           verifySubscription(subscriptionId, mdId, otp);
         }

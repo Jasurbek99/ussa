@@ -17,31 +17,36 @@ class CustomCalendarState extends State<CustomCalendar> {
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    return TableCalendar(
-      locale: 'ru_RU',
-      startingDayOfWeek: StartingDayOfWeek.monday,
-      firstDay: DateTime.utc(2020, 1, 1),
-      lastDay: DateTime.utc(2030, 12, 31),
-      focusedDay: focusedDate,
-      calendarFormat: CalendarFormat.week,
-      availableCalendarFormats: const {CalendarFormat.week: 'Week'},
-      calendarStyle: CalendarStyle(
-        defaultTextStyle: Fonts().s13w500(ratio),
-      ),
-      headerStyle: HeaderStyle(
-          titleTextStyle: Fonts().s18w700(ratio), titleCentered: true),
-      selectedDayPredicate: (day) {
-        return isSameDay(selectedDate, day);
-      },
-      onDaySelected: (selectedDay, focusedDay) {
-        widget.onDateSelected!(selectedDay);
-        setState(() {
-          selectedDate = selectedDay;
-          focusedDate = focusedDay; // update `focusedDate` here as well
-        });
-      },
-      onPageChanged: (focusedDay) {
-        focusedDate = focusedDay;
+    return Builder(
+      builder: (context) {
+        Locale calendarLocale = const Locale('ru', "RU");
+        return TableCalendar(
+          locale: calendarLocale.languageCode,
+          startingDayOfWeek: StartingDayOfWeek.monday,
+          firstDay: DateTime.utc(2020, 1, 1),
+          lastDay: DateTime.utc(2030, 12, 31),
+          focusedDay: focusedDate,
+          calendarFormat: CalendarFormat.week,
+          availableCalendarFormats: const {CalendarFormat.week: 'Week'},
+          calendarStyle: CalendarStyle(
+            defaultTextStyle: Fonts().s13w500(ratio),
+          ),
+          headerStyle: HeaderStyle(
+              titleTextStyle: Fonts().s18w700(ratio), titleCentered: true),
+          selectedDayPredicate: (day) {
+            return isSameDay(selectedDate, day);
+          },
+          onDaySelected: (selectedDay, focusedDay) {
+            widget.onDateSelected!(selectedDay);
+            setState(() {
+              selectedDate = selectedDay;
+              focusedDate = focusedDay; // update `focusedDate` here as well
+            });
+          },
+          onPageChanged: (focusedDay) {
+            focusedDate = focusedDay;
+          },
+        );
       },
     );
   }

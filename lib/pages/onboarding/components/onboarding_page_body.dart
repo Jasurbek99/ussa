@@ -127,8 +127,9 @@ class _OnboardingPageBodyState extends State<OnboardingPageBody> {
                 Gap(60 * ratio),
                 CustomButton(
                   isFilled: true,
-                  label: 'Dowam et',
+                  label: LocaleKeys.toContinue.tr(),
                   onTap: widget.onTap,
+                  canTap: true,
                 ),
               ],
             ),

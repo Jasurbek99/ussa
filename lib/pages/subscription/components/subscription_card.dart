@@ -57,7 +57,7 @@ class SubscriptionCard extends StatelessWidget {
                               .copyWith(color: AppColors.activeColor),
                         ),
                         Text(
-                          'Hepdede 2 gezek',
+                          LocaleKeys.timePerWeek.tr(args: ['2']),
                           style: Fonts()
                               .s12w600(ratio)
                               .copyWith(color: AppColors.activeColor),
@@ -71,13 +71,6 @@ class SubscriptionCard extends StatelessWidget {
                   ],
                 ),
                 const Divider(),
-                // Text(
-                //   title,
-                //   style: const TextStyle(
-                //     fontSize: 20,
-                //     fontWeight: FontWeight.bold,
-                //   ),
-                // ),
                 const SizedBox(height: 8),
                 const Text(
                   AppConstants.dummyText,

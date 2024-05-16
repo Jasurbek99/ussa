@@ -1,4 +1,3 @@
-import 'package:services_app/pages/subscription/subscription_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class GuestDialogContent extends StatelessWidget {
@@ -63,6 +62,7 @@ class GuestDialogContent extends StatelessWidget {
                       ),
                     );
                   },
+                  canTap: true,
                 ),
               ),
             ],

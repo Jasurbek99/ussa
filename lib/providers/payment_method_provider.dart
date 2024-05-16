@@ -32,6 +32,7 @@ class PaymentMethodProvider extends ChangeNotifier {
         holderName: method.holderName,
       ),
     );
+    notifyListeners();
 
     /// Save the updated card list back to shared preferences
     prefs.setStringList(

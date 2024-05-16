@@ -52,6 +52,8 @@ class AppConstants {
 
   static const String refreshTokenKey = 'REFRESH_TOKEN';
 
+  static const String isSubscribedKey = 'isSubscribed';
+
   static const String onboardingText1 =
       'Мы предоставляем профессиональные услуги по выгодной цене';
   static const String onboardingText2 =

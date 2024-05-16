@@ -1,7 +1,12 @@
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:services_app/utils/resources.dart';
 
 class CreateOrderPage extends StatefulWidget {
-  const CreateOrderPage({super.key});
+  const CreateOrderPage({
+    super.key,
+    required this.serviceId,
+  });
+  final int serviceId;
 
   @override
   State<CreateOrderPage> createState() => _CreateOrderPageState();
@@ -35,6 +40,12 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
   }
 
   @override
+  void initState() {
+    initializeDateFormatting();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
@@ -49,129 +60,143 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
           title: 'Order details',
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: AppConstants().setHPadding(20 * ratio),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Select the date',
-                style: Fonts().s15w600(ratio),
-              ),
-              Gap(5 * ratio),
-              Container(
-                width: double.infinity,
-                // height: 312 * ratio,
-                decoration: BoxDecoration(
-                  color: const Color(0xffEFF4F9),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Center(
-                  child: CustomCalendar(
-                    onDateSelected: (selected) {
-                      setState(() {
-                        selectedDay = selected;
-                      });
-                    },
-                  ),
-                ),
-              ),
-              Gap(20 * ratio),
-              HourSettingWidget(
-                decrement: () {
-                  setState(() {
-                    if (workDuration > 0) {
-                      workDuration--;
-                    }
-                  });
-                },
-                hour: workDuration,
-                increment: () {
-                  setState(() {
-                    if (workDuration < 5) {
-                      workDuration++;
-                    }
-                  });
-                },
-              ),
-              Gap(20 * ratio),
-              Text(
-                'Arriving time',
-                style: Fonts().s15w600(ratio),
-              ),
-              Gap(10 * ratio),
-              SizedBox(
-                height: 38 * ratio,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 24,
-                  itemBuilder: (context, index) {
-                    var h = hour + index;
-                    if (h > 23) {
-                      h = h % 24;
-                    }
-                    return GestureDetector(
-                      onTap: () {
+      body: provider.isOnProcess
+          ? Center(
+              child: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
+            )
+          : SingleChildScrollView(
+              child: Padding(
+                padding: AppConstants().setHPadding(20 * ratio),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Select the date',
+                      style: Fonts().s15w600(ratio),
+                    ),
+                    Gap(5 * ratio),
+                    Container(
+                      width: double.infinity,
+                      // height: 312 * ratio,
+                      decoration: BoxDecoration(
+                        color: const Color(0xffEFF4F9),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Center(
+                        child: CustomCalendar(
+                          onDateSelected: (selected) {
+                            setState(() {
+                              selectedDay = selected;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                    Gap(20 * ratio),
+                    HourSettingWidget(
+                      decrement: () {
                         setState(() {
-                          selectedIndex = index;
-                          selectedHour = h;
+                          if (workDuration > 0) {
+                            workDuration--;
+                          }
                         });
                       },
-                      child: HourTile(
-                        hour: h,
-                        isSelected: selectedIndex == null
-                            ? false
-                            : selectedIndex == index,
+                      hour: workDuration,
+                      increment: () {
+                        setState(() {
+                          if (workDuration < 5) {
+                            workDuration++;
+                          }
+                        });
+                      },
+                    ),
+                    Gap(20 * ratio),
+                    Text(
+                      'Arriving time',
+                      style: Fonts().s15w600(ratio),
+                    ),
+                    Gap(10 * ratio),
+                    SizedBox(
+                      height: 38 * ratio,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 24,
+                        itemBuilder: (context, index) {
+                          var h = hour + index;
+                          if (h > 23) {
+                            h = h % 24;
+                          }
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                selectedIndex = index;
+                                selectedHour = h;
+                              });
+                            },
+                            child: HourTile(
+                              hour: h,
+                              isSelected: selectedIndex == null
+                                  ? false
+                                  : selectedIndex == index,
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
+                    ),
+                    Gap(20 * ratio),
+                    UploadFileWidget(
+                      getFromGallery: getFromGallery,
+                      getFromCamera: getFromCamera,
+                    ),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: pickedFiles.length,
+                      itemBuilder: (context, index) => PickedImageTile(
+                        file: pickedFiles[index],
+                        deleteFile: () {
+                          setState(() {
+                            pickedFiles.removeAt(index);
+                          });
+                        },
+                      ),
+                    ),
+                    Gap(20 * ratio),
+                    CustomButton(
+                      isFilled: true,
+                      label: LocaleKeys.toContinue.tr(),
+                      onTap: () {
+                        String formattedMonth =
+                            (selectedDay?.month ?? DateTime.now().month)
+                                .toString()
+                                .padLeft(2, '0');
+                        String formattedDay =
+                            (selectedDay?.day ?? DateTime.now().day)
+                                .toString()
+                                .padLeft(2, '0');
+                        String formattedDate =
+                            "${selectedDay?.year ?? DateTime.now().year}-$formattedMonth-$formattedDay";
+
+                        log(formattedDate);
+                        var newOrder = NewOrderModel(
+                            userId: 2,
+                            address: 'address 1',
+                            services: [widget.serviceId],
+                            formattedDate: formattedDate,
+                            time: selectedHour,
+                            keyWord: 'keyWord');
+                        provider
+                            .createOrder(newOrder, pickedFiles)
+                            .then((value) {
+                          activeKey.currentState!.pop(context);
+                        });
+                      },
+                      canTap: true,
+                    ),
+                  ],
                 ),
               ),
-              Gap(20 * ratio),
-              UploadFileWidget(
-                getFromGallery: getFromGallery,
-                getFromCamera: getFromCamera,
-              ),
-              ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: pickedFiles.length,
-                itemBuilder: (context, index) => PickedImageTile(
-                  file: pickedFiles[index],
-                  deleteFile: () {
-                    setState(() {
-                      pickedFiles.removeAt(index);
-                    });
-                  },
-                ),
-              ),
-              Gap(20 * ratio),
-              CustomButton(
-                isFilled: true,
-                label: 'Dowam et',
-                onTap: () {
-                  var formattedDate = DateFormat("yyyy-MM-dd")
-                      .format(selectedDay ?? DateTime.now());
-                  var newOrder = NewOrderModel(
-                      userId: 1,
-                      address: 'address 1',
-                      services: [1],
-                      formattedDate: formattedDate,
-                      time: selectedHour,
-                      keyWord: 'keyWord');
-                  provider.createOrder(newOrder, pickedFiles).then((value) {
-                    activeKey.currentState!.pop(context);
-                  });
-                  // provider.saveFiles(19, pickedFiles).then((value) {
-                  //   activeKey.currentState!.pop(context);
-                  // });
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }

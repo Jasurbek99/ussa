@@ -53,7 +53,7 @@ class CodegenLoader extends AssetLoader {
     "reset_locale": "Сбросить язык",
   };
 
-  static const Map<String, dynamic> tkTM = {
+  static const Map<String, dynamic> trTM = {
     "title": "Salam!",
     "chooseLang": "Dil saýlaň",
     "reset_locale": "Dil sazlamalaryny aýyr",
@@ -103,13 +103,16 @@ class CodegenLoader extends AssetLoader {
     "myAccount": "Hasabym",
     "turkmen": "Türkmen",
     "russian": "Rusça",
+    "duration": "Dowamlylygy",
+    // "toContinue": "Dowam et",
     "message": {
       "confirmedOrder":
-          "Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis"
+          "Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis",
+      "authMessage": "Telefon belgi ýa-da açar söz nädogry!",
     }
   };
 
-  static const Map<String, dynamic> tk = {
+  static const Map<String, dynamic> tr = {
     "title": "Salam!",
     "chooseLang": "Dil saýlaň",
     "reset_locale": "Dil sazlamalaryny aýyr",
@@ -159,9 +162,12 @@ class CodegenLoader extends AssetLoader {
     "myAccount": "Hasabym",
     "turkmen": "Türkmen",
     "russian": "Rusça",
+    "duration": "Dowamlylygy",
+    "toContinue": "Dowam et",
     "message": {
       "confirmedOrder":
-          "Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis"
+          "Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis",
+      "authMessage": "Telefon belgi ýa-da açar söz nädogry!",
     }
   };
 
@@ -170,7 +176,7 @@ class CodegenLoader extends AssetLoader {
     "en": en,
     "ru_RU": ruRU,
     "ru": ru,
-    "tk_TM": tkTM,
-    "tk": tk,
+    "tk_TM": trTM,
+    "tk": tr,
   };
 }

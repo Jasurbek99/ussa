@@ -24,7 +24,7 @@ class ConfirmOrderPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const OrderDetailsCard(),
+            // const OrderDetailsCard(),
             Gap(20 * ratio),
             Text(
               'Key Word',
@@ -78,12 +78,13 @@ class ConfirmOrderPage extends StatelessWidget {
                               .getRouteBuilder(context, const HomePage()),
                           (route) => false);
                     });
-                    return const AlertDialog(
-                      content: AnimatedLoader(text: 'Please wait...'),
+                    return AlertDialog(
+                      content: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
                     );
                   },
                 );
               },
+              canTap: false,
             ),
           ],
         ),

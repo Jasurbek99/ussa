@@ -3,6 +3,7 @@ import 'package:services_app/utils/resources.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
+  // Intl.defaultLocale = 'ru_RU';
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
@@ -10,10 +11,11 @@ void main() async {
       supportedLocales: const [
         Locale('en', 'US'),
         Locale('ru', 'RU'),
-        Locale('tk'),
+        Locale('tr'),
       ],
       path: 'assets/translations',
-      fallbackLocale: const Locale('tk'),
+      fallbackLocale: const Locale('tr'),
+      startLocale: const Locale('tr'),
       child: MyApp(
         isOnboardingDone: isOnboardingDone,
       ),
@@ -44,7 +46,11 @@ class MyApp extends StatelessWidget {
         title: 'Ussa',
         localizationsDelegates: context.localizationDelegates
           ..addAll(TkDelegates.delegates),
-        supportedLocales: context.supportedLocales,
+        supportedLocales: const [
+          Locale('en', 'US'),
+          Locale('ru', 'RU'),
+          Locale('tr'),
+        ],
         locale: context.locale,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
@@ -52,13 +58,16 @@ class MyApp extends StatelessWidget {
             seedColor: const Color(0x000064d2),
             primary: const Color(0x000064d2),
           ),
+          textSelectionTheme: TextSelectionThemeData(
+            selectionColor: AppColors.activeColor.withOpacity(.5),
+            cursorColor: Colors.black,
+            selectionHandleColor: AppColors.activeColor.withOpacity(.5),
+          ),
           useMaterial3: true,
         ),
-        home:
-            // const OnboardingPage()
-            isOnboardingDone == null
-                ? const OnboardingPage()
-                : const MainPage(),
+        home: isOnboardingDone == null
+            ? const OnboardingPage()
+            : const MainPage(),
       ),
     );
   }
