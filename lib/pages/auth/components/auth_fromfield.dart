@@ -5,7 +5,7 @@ class AuthFormfield extends StatelessWidget {
     super.key,
     required this.isLogIn,
     required this.isPasswordForgotten,
-    required this.errorMessage,
+    // required this.errorMessage,
     required this.phoneController,
     required this.passwordController,
     required this.firstnameController,
@@ -14,7 +14,7 @@ class AuthFormfield extends StatelessWidget {
   });
   final bool isLogIn;
   final bool isPasswordForgotten;
-  final String errorMessage;
+  // final String errorMessage;
   final TextEditingController phoneController;
   final TextEditingController passwordController;
   final TextEditingController firstnameController;
@@ -43,6 +43,7 @@ class AuthFormfield extends StatelessWidget {
                 hintText: '********',
                 isPhone: false,
                 inputType: TextInputType.visiblePassword,
+                obscureText: true,
               )
             : const SizedBox(),
         (isLogIn && !isPasswordForgotten)
@@ -56,20 +57,12 @@ class AuthFormfield extends StatelessWidget {
                 ),
               )
             : const SizedBox(),
-        (isLogIn && errorMessage.isNotEmpty)
-            ? Text(
-                errorMessage,
-                style: Fonts()
-                    .s12w400(ratio)
-                    .copyWith(color: AppColors.errorColor),
-              )
-            : const SizedBox(),
         Gap(25 * ratio),
         !isLogIn
             ? CustomTextField(
                 controller: firstnameController,
                 helperText: LocaleKeys.fullName.tr().toUpperCase(),
-                hintText: 'Arslan',
+                hintText: 'Arslan Nepesow',
                 isPhone: false,
                 inputType: TextInputType.name,
               )

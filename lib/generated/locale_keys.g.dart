@@ -56,14 +56,24 @@ abstract class LocaleKeys {
   static const toContinue = 'toContinue';
 
   static const authErrorMsg = "authErrorMsg";
+  static const wentWrongMsg = "wentWrongMsg";
   static const confirmOrderMsg = "confirmOrderMsg";
   static const forgotPasswordMsg = "forgotPasswordMsg";
   static const pressAgainMesg = "pressAgainMesg";
   static const timePerWeek = "timePerWeek";
+  static const declineOrderPreMsg = "declineOrderPreMsg";
+  static const logOutPreMsg = "logOutPreMsg";
 
   static const onProcess = "onProcess";
   static const dontHaveAccount = "dontHaveAccount";
   static const haveAccount = "haveAccount";
   static const forgotPassword = "forgotPassword";
   static const agreeWith = "agreeWith";
+  static const mySubscription = "mySubscription";
+  static const support = "support";
+  static const noAccount = "noAccount";
+  static const noNotification = "noNotification";
+  static const orderDetails = "orderDetails";
+  static const arrivingTime = "arrivingTime";
+  static const buySubscription = "buySubscription";
 }

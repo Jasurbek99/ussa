@@ -27,7 +27,7 @@ class CustomButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color:
                     !canTap ? AppColors.inactiveColor : AppColors.activeColor,
-                borderRadius: BorderRadius.circular(10 * ratio),
+                borderRadius: BorderRadius.circular(6 * ratio),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -53,7 +53,7 @@ class CustomButton extends StatelessWidget {
               height: 50 * ratio,
               decoration: BoxDecoration(
                   border: Border.all(color: AppColors.activeColor),
-                  borderRadius: BorderRadius.circular(10 * ratio),
+                  borderRadius: BorderRadius.circular(6 * ratio),
                   color: !canTap ? AppColors.inactiveColor : null),
               child: Center(
                 child: Text(

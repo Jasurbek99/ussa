@@ -9,6 +9,14 @@ class OrderProvider extends ChangeNotifier {
   List<OrderModel> declined = [];
   bool isOnProcess = false;
 
+  clearData() {
+    orders = [];
+    upcoming = [];
+    completed = [];
+    declined = [];
+    notifyListeners();
+  }
+
   Future<void> createOrder(NewOrderModel newOrder, List<File> files) async {
     try {
       isOnProcess = true;
@@ -36,6 +44,7 @@ class OrderProvider extends ChangeNotifier {
       );
       if (response.statusCode == 201) {
         log('order created');
+        getOrders();
         isOnProcess = false;
         notifyListeners();
         var orderId = response.data['id'];
@@ -63,30 +72,23 @@ class OrderProvider extends ChangeNotifier {
       var prefs = await SharedPreferences.getInstance();
       var token = prefs.getString(AppConstants.accessTokenKey);
       var headers = {'Authorization': 'Bearer $token'};
-      var data = FormData.fromMap({
-        'files': [
-          if (files.isNotEmpty)
-            {
-              await MultipartFile.fromFile(files[0].path, filename: ''),
-            },
-          if (files.length > 1)
-            {
-              await MultipartFile.fromFile(files[1].path, filename: ''),
-            },
-          if (files.length > 2)
-            {
-              await MultipartFile.fromFile(files[2].path, filename: ''),
-            }
-        ]
+      FormData formData;
+      List<dynamic>? documents = [];
+      for (int i = 0; i < files.length; i++) {
+        String? fileName = files[i].path.split('/').last;
+        documents.add(
+            await MultipartFile.fromFile(files[i].path, filename: fileName));
+      }
+      formData = FormData.fromMap({
+        'files': documents,
       });
-      debugPrint(data.files.toString());
       var response = await dio.request(
         '${AppConstants.hostAPI}/orders/files/$orderId',
         options: Options(
           method: 'POST',
           headers: headers,
         ),
-        data: data,
+        data: formData,
       );
       log(response.statusCode.toString());
       if (response.statusCode == 200) {
@@ -102,6 +104,39 @@ class OrderProvider extends ChangeNotifier {
         }
       }
     }
+  }
+
+  Future<Response?> declineOrder(int orderId) async {
+    try {
+      var prefs = await SharedPreferences.getInstance();
+      var token = prefs.getString(AppConstants.accessTokenKey);
+      var headers = {'Authorization': 'Bearer $token'};
+      var response = await dio.request(
+        '${AppConstants.hostAPI}/orders/abort/$orderId',
+        options: Options(
+          method: 'PUT',
+          headers: headers,
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        log('$orderId order declined');
+        getOrders();
+        return response;
+      }
+    } on DioException catch (e) {
+      if (e.response != null) {
+        log('save files api status code: ${e.response!.statusCode}');
+        log('save files api error: ${e.response}');
+        if (e.response!.statusCode == 401) {
+          RefreshToken().refreshToken().then(
+                (value) => declineOrder(orderId),
+              );
+        }
+      }
+      return null;
+    }
+    return null;
   }
 
   getOrders() async {
@@ -129,9 +164,9 @@ class OrderProvider extends ChangeNotifier {
         for (var order in orders) {
           if (order.status == 1 || order.status == 2) {
             upcoming.add(order);
-          } else if (order.status == 3) {
-            completed.add(order);
           } else if (order.status == 4) {
+            completed.add(order);
+          } else if (order.status == 5) {
             declined.add(order);
           }
         }

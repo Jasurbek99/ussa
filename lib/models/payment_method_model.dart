@@ -1,10 +1,12 @@
 class PaymentMethodModel {
+  final String bankType;
   final String cardNumber;
   final String expiryDate;
   final String cvcNumber;
   final String holderName;
 
   PaymentMethodModel({
+    required this.bankType,
     required this.cardNumber,
     required this.expiryDate,
     required this.cvcNumber,
@@ -13,6 +15,7 @@ class PaymentMethodModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'bankType': bankType,
       'cardNumber': cardNumber,
       'expiryDate': expiryDate,
       'cvcNumber': cvcNumber,
@@ -22,6 +25,7 @@ class PaymentMethodModel {
 
   factory PaymentMethodModel.fromJson(Map<String, dynamic> json) {
     return PaymentMethodModel(
+      bankType: json['bankType'] ?? '',
       cardNumber: json['cardNumber'],
       expiryDate: json['expiryDate'],
       cvcNumber: json['cvcNumber'],

@@ -1,3 +1,4 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:services_app/utils/resources.dart';
 
 class UploadFileWidget extends StatelessWidget {
@@ -31,18 +32,23 @@ class UploadFileWidget extends StatelessWidget {
                 Gap(20 * ratio),
                 InkWell(
                   onTap: getFromGallery,
-                  child: Container(
-                    width: double.infinity,
-                    height: 110 * ratio,
-                    decoration: BoxDecoration(
-                      border: Border.all(style: BorderStyle.solid),
+                  child: DottedBorder(
+                    borderType: BorderType.RRect,
+                    color: AppColors.dashBorder,
+                    radius: const Radius.circular(12),
+                    dashPattern: const [5, 5],
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(12 * ratio),
-                    ),
-                    child: const Center(
-                      child: Icon(
-                        Icons.upload_file,
-                        size: 24,
-                        color: AppColors.activeColor,
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 110 * ratio,
+                        child: const Center(
+                          child: Icon(
+                            Icons.upload_file,
+                            size: 24,
+                            color: AppColors.activeColor,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -70,7 +76,7 @@ class UploadFileWidget extends StatelessWidget {
                 ),
                 Gap(5 * ratio),
                 Text(
-                  'Surata düşür',
+                  LocaleKeys.capturePhoto.tr(),
                   style: Fonts()
                       .s14w400(ratio)
                       .copyWith(color: AppColors.activeColor),

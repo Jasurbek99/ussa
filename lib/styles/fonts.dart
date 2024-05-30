@@ -57,6 +57,14 @@ class Fonts {
     );
   }
 
+  TextStyle s30w500(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: 30 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
   TextStyle s12w500(double ratio) {
     return TextStyle(
       fontWeight: FontWeight.w500,
@@ -140,6 +148,14 @@ class Fonts {
   TextStyle s15w400(double ratio) {
     return TextStyle(
       fontWeight: FontWeight.w400,
+      fontSize: 15 * ratio,
+      color: AppColors.defaultText,
+    );
+  }
+
+  TextStyle s15w500(double ratio) {
+    return TextStyle(
+      fontWeight: FontWeight.w500,
       fontSize: 15 * ratio,
       color: AppColors.defaultText,
     );

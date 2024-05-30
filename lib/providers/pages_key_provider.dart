@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 class PagesKeyProvider extends ChangeNotifier {
-  final GlobalKey<NavigatorState> homePageKey = GlobalKey<NavigatorState>();
-  final GlobalKey<NavigatorState> ordersPageKey = GlobalKey<NavigatorState>();
-  final GlobalKey<NavigatorState> profilePageKey = GlobalKey<NavigatorState>();
+  GlobalKey<NavigatorState> homePageKey =
+      GlobalKey<NavigatorState>(debugLabel: '_homePage');
+  GlobalKey<NavigatorState> ordersPageKey =
+      GlobalKey<NavigatorState>(debugLabel: '_ordersPage');
+  GlobalKey<NavigatorState> profilePageKey =
+      GlobalKey<NavigatorState>(debugLabel: '_profilePage');
   GlobalKey<NavigatorState> activePageKey = GlobalKey<NavigatorState>();
 
   setActiveKey(int index) {
@@ -16,7 +19,13 @@ class PagesKeyProvider extends ChangeNotifier {
     }
   }
 
-  setActiveKeyInitialValue() {
+  setInitialKey() {
     activePageKey = homePageKey;
+    // notifyListeners();
   }
+
+  // setActiveKeyInitialValue() {
+  //   activePageKey = homePageKey;
+  //   notifyListeners();
+  // }
 }

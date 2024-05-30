@@ -26,7 +26,7 @@ class _DeclinedOrdersPageState extends State<DeclinedOrdersPage> {
         return ListView.builder(
           itemCount: provider.declined.length,
           itemBuilder: (context, index) {
-            var order = provider.upcoming[index];
+            var order = provider.declined[index];
             return Padding(
               padding: const EdgeInsets.all(8.0),
               child: OrderDetailsCard(order: order),

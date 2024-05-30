@@ -4,6 +4,7 @@ import 'package:services_app/utils/resources.dart';
 class AuthProvider extends ChangeNotifier {
   final Dio dio = Dio();
   late UserModel newUser;
+  bool? checkBoxValue;
 
   bool isOnProcess = false;
   bool isLoggingIn = false;
@@ -11,6 +12,7 @@ class AuthProvider extends ChangeNotifier {
   String? refreshToken;
   String token = '';
   String messageID = '';
+  String otpMessageId = '';
   bool? isLoggedIn = false;
   bool? isSubscribed = false;
   SelfModel? selfDetails;
@@ -22,6 +24,17 @@ class AuthProvider extends ChangeNotifier {
   TextEditingController fourthTxt = TextEditingController();
   TextEditingController fifthTxt = TextEditingController();
   TextEditingController sixthTxt = TextEditingController();
+
+  clearData() {
+    isLoggedIn = null;
+    accessToken = null;
+    refreshToken == null;
+    isSubscribed = null;
+  }
+
+  setCheckBoxValue(bool? val) {
+    checkBoxValue = val;
+  }
 
   getUserDetails() async {
     var prefs = await SharedPreferences.getInstance();
@@ -70,7 +83,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> registerUser(UserModel newUser) async {
+  Future<Response?> registerUser(UserModel newUser) async {
     try {
       isOnProcess = true;
       this.newUser = newUser;
@@ -95,23 +108,32 @@ class AuthProvider extends ChangeNotifier {
       // log(response.statusCode.toString());
       // debugPrint(response.data);
 
-      if (response.statusCode == 200) {
-        debugPrint('user created');
+      if (response.statusCode == 201) {
+        log('user created');
+        otpMessageId = response.data["id"];
         isOnProcess = false;
         notifyListeners();
+        return response;
       }
     } on DioException catch (e) {
-      debugPrint(e.error.toString());
+      log(e.response!.statusCode.toString());
+      log(e.response!.data.toString());
       isOnProcess = false;
       notifyListeners();
+      return e.response;
     }
+    return null;
   }
 
-  Future<void> verifyNumber(int otp) async {
+  Future<void> verifyNumber(String phone, int otp) async {
     try {
       var headers = {'Content-Type': 'application/json'};
       var prefs = await SharedPreferences.getInstance();
-      var data = json.encode({"password": "$otp"});
+      var data = json.encode({
+        "id": otpMessageId,
+        "phone": phone,
+        "password": "$otp",
+      });
       var response = await dio.request(
         '${AppConstants.hostAPI}/auth/user/verify',
         options: Options(
@@ -120,17 +142,19 @@ class AuthProvider extends ChangeNotifier {
         ),
         data: data,
       );
-      debugPrint(response.statusCode.toString());
+      log(response.statusCode.toString());
       if (response.statusCode == 200) {
         prefs.setBool('isLoggedIn', true);
         prefs.setString('ACCESS_TOKEN', response.data['access_token']);
         prefs.setString('REFRESH_TOKEN', response.data['refresh_token']);
         isLoggedIn = true;
-        debugPrint('verify edildi');
-        debugPrint(json.encode(response.data));
+        getUserDetails();
+        disposeControllers();
+        log('verify edildi');
+        log(json.encode(response.data));
       }
     } on DioException catch (e) {
-      debugPrint(e.error.toString());
+      log(e.error.toString());
     }
   }
 
@@ -140,22 +164,30 @@ class AuthProvider extends ChangeNotifier {
         : "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}";
     var integers = int.tryParse(allTexts);
     if (integers == null) {
-      firstTxt.dispose();
-      secondTxt.dispose();
-      thirdTxt.dispose();
-      fourthTxt.dispose();
-      fifthTxt.dispose();
-      sixthTxt.dispose();
+      clearControllers();
       return 0;
     } else {
-      firstTxt.dispose();
-      secondTxt.dispose();
-      thirdTxt.dispose();
-      fourthTxt.dispose();
-      fifthTxt.dispose();
-      sixthTxt.dispose();
+      clearControllers();
       return integers;
     }
+  }
+
+  clearControllers() {
+    firstTxt.clear();
+    secondTxt.clear();
+    thirdTxt.clear();
+    fourthTxt.clear();
+    fifthTxt.clear();
+    sixthTxt.clear();
+  }
+
+  disposeControllers() {
+    firstTxt.dispose();
+    secondTxt.dispose();
+    thirdTxt.dispose();
+    fourthTxt.dispose();
+    fifthTxt.dispose();
+    sixthTxt.dispose();
   }
 
   Future<Response?> loginUser(String phoneNumber, String password) async {
@@ -166,6 +198,7 @@ class AuthProvider extends ChangeNotifier {
       var data = json.encode({
         "phone": phoneNumber,
         "password": password,
+        "token": "",
       });
       var response = await dio.request(
         '${AppConstants.hostAPI}/auth/user/login',
@@ -182,6 +215,7 @@ class AuthProvider extends ChangeNotifier {
         prefs.setString('REFRESH_TOKEN', response.data['refresh_token']);
         isLoggedIn = true;
         isLoggingIn = false;
+        getUserDetails();
         notifyListeners();
         debugPrint(' user logged in successfully');
         return response;
@@ -198,7 +232,7 @@ class AuthProvider extends ChangeNotifier {
   Future<void> forgotPassword(String phone) async {
     try {
       var headers = {'Content-Type': 'application/json'};
-      var data = json.encode({"phone": "61926546"});
+      var data = json.encode({"phone": phone});
       var response = await dio.request(
         '${AppConstants.hostAPI}/auth/user/forget-password',
         options: Options(
@@ -238,6 +272,7 @@ class AuthProvider extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         debugPrint(json.encode(response.data));
+        // getUserDetails();
         return response;
       }
     } on DioException catch (e) {

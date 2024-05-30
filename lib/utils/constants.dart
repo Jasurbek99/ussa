@@ -38,7 +38,8 @@ class AppConstants {
   }
 
   // static const String hostAPI = 'http://milligoshant.com.tm:90';
-  static const String hostAPI = 'http://172.16.19.104';
+  // static const String hostAPI = 'http://172.16.19.104/ussa';
+  static const String hostAPI = 'https://ussa.millihasap.com/ussa';
 
   static const String bearerToken =
       'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJRCI6MiwiUGhvbmVOdW1iZXIiOiIrOTkzNjI3MjY1MzUiLCJSb2xlIjoiQURNSU4iLCJUb2tlbiI6ImFjY2VzcyIsImV4cCI6MTcxMjY4MjgxMn0.r6nRHrLNu_7y1RPCT_9mKd2QBcl5702aqtMEQBMRAEE';

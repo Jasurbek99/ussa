@@ -28,7 +28,7 @@ class _ConfirmPaymentScreenState extends State<ConfirmPaymentScreen> {
         ),
       ),
       body: OtpVerification(
-        phoenNumber: '',
+        phoneNumber: '',
         subscriptionId: widget.subscriptionId,
         mdId: widget.mdId,
         isAuth: false,

@@ -1,7 +1,11 @@
 import 'package:services_app/utils/resources.dart';
 
 class NewPasswordPage extends StatefulWidget {
-  const NewPasswordPage({super.key});
+  const NewPasswordPage({
+    super.key,
+    required this.phone,
+  });
+  final String phone;
 
   @override
   State<NewPasswordPage> createState() => _NewPasswordPageState();
@@ -44,7 +48,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
               CustomTextField(
                 controller: otpController,
                 helperText: 'One Time Password',
-                hintText: 'xxxx',
+                hintText: 'xxxxxx',
                 isPhone: false,
                 inputType: TextInputType.number,
               ),
@@ -59,10 +63,10 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
               Gap(25 * ratio),
               CustomButton(
                 isFilled: true,
-                label: 'label',
+                label: LocaleKeys.toContinue.tr(),
                 onTap: () {
                   provider
-                      .verifyNewPassword('61926546', passwordController.text,
+                      .verifyNewPassword(widget.phone, passwordController.text,
                           otpController.text)
                       .then((response) {
                     if (response != null && response.statusCode == 200) {
@@ -71,7 +75,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                     }
                   });
                 },
-                canTap: false,
+                canTap: true,
               ),
             ],
           ),

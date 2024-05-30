@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:services_app/utils/resources.dart';
 
 class MainPage extends StatefulWidget {
@@ -14,10 +15,52 @@ class _MainPageState extends State<MainPage> {
 
   @override
   void initState() {
+    Provider.of<PagesKeyProvider>(context, listen: false).setInitialKey();
     super.initState();
+    requestPermission();
+    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      // Handle foreground messages here
+      log('Got a message whilst in the foreground!');
+      log('Message data: ${message.data}');
+
+      if (message.notification != null) {
+        log('Message also contained a notification: ${message.notification}');
+      }
+    });
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      // Handle messages that opened the app here
+      log('Message clicked!');
+    });
     _currentIndex = 0;
     _controller = PageController(initialPage: _currentIndex);
     getUserDetails();
+  }
+
+  void requestPermission() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      log('User granted permission');
+    } else if (settings.authorizationStatus ==
+        AuthorizationStatus.provisional) {
+      log('User granted provisional permission');
+    } else {
+      log('User declined or has not accepted permission');
+    }
   }
 
   @override
@@ -34,61 +77,64 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     DateTime timeBackPressed = DateTime.now();
-    var activeKey = context.read<PagesKeyProvider>().activePageKey;
+    // var activeKey = context.read<PagesKeyProvider>().activePageKey;
     // ignore: deprecated_member_use
-    return WillPopScope(
-      onWillPop: () async {
-        if (activeKey.currentState!.canPop()) {
-          activeKey.currentState!.pop();
-          return false;
-        } else if (_currentIndex != 0) {
-          setState(() {
-            _currentIndex = 0;
-            // _selectedIndex = 0;
-            _controller.jumpTo(0);
-          });
-          return false;
-        } else {
-          final difference = DateTime.now().difference(timeBackPressed);
-          final isExitWorning = difference >= const Duration(seconds: 2);
-          timeBackPressed = DateTime.now();
-          if (isExitWorning) {
-            const message = 'Çykmak üçin gaýtadan basyň!';
-            Fluttertoast.showToast(
-              msg: message,
-              fontSize: 18,
-            );
-            return false;
-          } else {
-            Fluttertoast.cancel();
-            // function for minimizing application
-            return true;
-          }
-        }
-      },
-      child: Scaffold(
-        drawerEnableOpenDragGesture: false,
-        bottomNavigationBar: BottomNavBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
-            Provider.of<PagesKeyProvider>(context, listen: false)
-                .setActiveKey(index);
-            setState(() {
-              _currentIndex = index;
-              _controller.jumpToPage(_currentIndex);
-            });
+    return Consumer<PagesKeyProvider>(
+      builder: (context, provider, child) {
+        return WillPopScope(
+          onWillPop: () async {
+            if (provider.activePageKey.currentState!.canPop()) {
+              provider.activePageKey.currentState!.pop();
+              return false;
+            } else if (_currentIndex != 0) {
+              setState(() {
+                _currentIndex = 0;
+                // _selectedIndex = 0;
+                _controller.jumpTo(0);
+              });
+              return false;
+            } else {
+              final difference = DateTime.now().difference(timeBackPressed);
+              final isExitWorning = difference >= const Duration(seconds: 2);
+              timeBackPressed = DateTime.now();
+              if (isExitWorning) {
+                final message = LocaleKeys.pressAgainMesg.tr();
+                Fluttertoast.showToast(
+                  msg: message,
+                  fontSize: 14,
+                );
+                return false;
+              } else {
+                Fluttertoast.cancel();
+                // function for minimizing application
+                return true;
+              }
+            }
           },
-        ),
-        body: PageView(
-          physics: const NeverScrollableScrollPhysics(),
-          controller: _controller,
-          children: const [
-            HomePageNavigator(),
-            OrdersPageNavigator(),
-            ProfilePageNavigator()
-          ],
-        ),
-      ),
+          child: Scaffold(
+            drawerEnableOpenDragGesture: false,
+            bottomNavigationBar: BottomNavBar(
+              currentIndex: _currentIndex,
+              onTap: (index) {
+                provider.setActiveKey(index);
+                setState(() {
+                  _currentIndex = index;
+                  _controller.jumpToPage(_currentIndex);
+                });
+              },
+            ),
+            body: PageView(
+              physics: const NeverScrollableScrollPhysics(),
+              controller: _controller,
+              children: const [
+                HomePageNavigator(),
+                OrdersPageNavigator(),
+                ProfilePageNavigator()
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

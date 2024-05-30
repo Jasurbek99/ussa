@@ -15,12 +15,13 @@ class ProfilePageItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     return Padding(
-      padding: AppConstants().setBottomPadding(8 * ratio),
+      padding: AppConstants().setBottomPadding(10 * ratio),
       child: Container(
-        height: 40 * ratio,
+        height: 44 * ratio,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: AppColors.backgroundColor,
+          color: AppColors.appWhite,
+          border: Border.all(color: AppColors.greyBorder),
           borderRadius: BorderRadius.circular(6 * ratio),
         ),
         child: Padding(
@@ -34,7 +35,9 @@ class ProfilePageItem extends StatelessWidget {
                   children: [
                     Padding(
                       padding: AppConstants().setRightPadding(8 * ratio),
-                      child: SvgPicture.asset(iconAsset),
+                      child: SvgPicture.asset(
+                        iconAsset,
+                      ),
                     ),
                     Text(
                       label,
@@ -44,7 +47,7 @@ class ProfilePageItem extends StatelessWidget {
                 ),
                 Icon(
                   Icons.arrow_forward_ios,
-                  size: 20 * ratio,
+                  size: 16 * ratio,
                   color: AppColors.darkBlue,
                 ),
               ],

@@ -10,6 +10,7 @@ class CustomTextField extends StatelessWidget {
     required this.inputType,
     required this.controller,
     this.initialIndex = 0,
+    this.obscureText = false,
   });
   final String helperText;
   final String hintText;
@@ -17,6 +18,7 @@ class CustomTextField extends StatelessWidget {
   final int initialIndex;
   final TextInputType inputType;
   final TextEditingController controller;
+  final bool obscureText;
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
@@ -37,9 +39,11 @@ class CustomTextField extends StatelessWidget {
           maxLength: isPhone ? 8 : null,
           keyboardType: inputType,
           showCursor: true,
+          obscureText: obscureText,
           decoration: InputDecoration(
             prefixText: isPhone ? hintText : null,
             hintText: isPhone ? null : hintText,
+            hintStyle: Fonts().s14w400(ratio),
             // prefix: isPhone ? Text(hintText) : null,
             focusedBorder: const UnderlineInputBorder(
               borderSide: BorderSide(

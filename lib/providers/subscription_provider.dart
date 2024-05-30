@@ -47,9 +47,17 @@ class SubscriptionProvider extends ChangeNotifier {
       var token = prefs.getString(AppConstants.accessTokenKey);
       var headers = {'Authorization': 'Bearer $token'};
       var formattedDate = convertToYYYYMMFormat(method.expiryDate);
+      var bankType = '';
+      if (method.bankType.contains('Beyle')) {
+        bankType = 'halkbank';
+      } else if (method.bankType.contains('Senagat')) {
+        bankType = 'senagat';
+      } else if (method.bankType.contains('Beyle')) {
+        bankType = 'rysgal';
+      }
       var data = json.encode({
-        "subscription_id": 1,
-        "card_type": "halkbank",
+        "subscription_id": subscriptionId,
+        "card_type": bankType,
         "expiry": formattedDate,
         "pan": method.cardNumber.replaceAll(' ', ''),
         "cvc": method.cvcNumber,
@@ -87,8 +95,11 @@ class SubscriptionProvider extends ChangeNotifier {
       var prefs = await SharedPreferences.getInstance();
       var token = prefs.getString(AppConstants.accessTokenKey);
       var headers = {'Authorization': 'Bearer $token'};
-      var data =
-          json.encode({"subscription_id": 1, "md_order": mdId, "otp": "$otp"});
+      var data = json.encode({
+        "subscription_id": subscriptionId,
+        "md_order": mdId,
+        "otp": "$otp",
+      });
       var dio = Dio();
       var response = await dio.request(
         '${AppConstants.hostAPI}/users/confirm-buy-sub',
@@ -102,8 +113,8 @@ class SubscriptionProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         log('subscription verified');
         isSubscribed = true;
-
         prefs.setBool(AppConstants.isSubscribedKey, true);
+
         return response;
       }
     } on DioException catch (e) {

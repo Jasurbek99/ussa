@@ -32,13 +32,14 @@ class AddCartTextField extends StatelessWidget {
         keyboardType: keyboardType,
         inputFormatters: inputformatters,
         decoration: InputDecoration(
-          fillColor: AppColors.smsCodeContainer,
+          fillColor: AppColors.appWhite,
           filled: true,
           hintText: hintText,
           hintStyle:
-              Fonts().s14w500(ratio).copyWith(color: AppColors.helperText),
-          border: OutlineInputBorder(
-              borderSide: const BorderSide(color: AppColors.greyBorder),
+              Fonts().s14w400(ratio).copyWith(color: AppColors.helperText),
+          border: InputBorder.none,
+          enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.textBlack),
               borderRadius: BorderRadius.circular(6)),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(6),

@@ -18,12 +18,7 @@ class ServiceModel {
   factory ServiceModel.fromJson(Map<String, dynamic> json) {
     return ServiceModel(
       id: json['id'],
-      title: json['title'] ??
-          {
-            'tk': 'example tk',
-            'ru': 'example ru',
-            'en': 'example en',
-          },
+      title: json['title'],
       imagePath: json['image'],
       parentServiceId: json['parent_id'],
       children: json['children'] != null

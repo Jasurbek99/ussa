@@ -12,34 +12,44 @@ class _TermsCheckboxState extends State<TermsCheckbox> {
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    return Row(
-      children: [
-        Container(
-          width: 20 * ratio,
-          height: 20 * ratio,
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.helperText),
-            borderRadius: BorderRadius.circular(4 * ratio),
+    var provider = context.read<AuthProvider>();
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          isChecked = !isChecked!;
+          provider.setCheckBoxValue(isChecked);
+        });
+      },
+      child: Row(
+        children: [
+          Container(
+            width: 20 * ratio,
+            height: 20 * ratio,
+            decoration: BoxDecoration(
+              border: Border.all(color: AppColors.helperText),
+              borderRadius: BorderRadius.circular(4 * ratio),
+            ),
+            child: Checkbox(
+              value: isChecked,
+              checkColor: AppColors.activeColor,
+              side: BorderSide.none,
+              onChanged: (newValue) {
+                setState(() {
+                  isChecked = !isChecked!;
+                  provider.setCheckBoxValue(isChecked);
+                });
+              },
+            ),
           ),
-          child: Checkbox(
-            value: isChecked,
-            checkColor: AppColors.activeColor,
-            side: BorderSide.none,
-            onChanged: (newValue) {
-              setState(() {
-                isChecked = !isChecked!;
-              });
-            },
+          Gap(10 * ratio),
+          Expanded(
+            child: Text(
+              LocaleKeys.agreeWith.tr(),
+              style: Fonts().s12w500(ratio),
+            ),
           ),
-        ),
-        Gap(10 * ratio),
-        Expanded(
-          child: Text(
-            LocaleKeys.agreeWith.tr(),
-            style: Fonts().s12w500(ratio),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -21,9 +21,11 @@ class SelfModel {
       name: json['fullname'],
       phone: json['phone'],
       address: json['address'],
-      subscription: SubscriptionModel.fromJson(
-        json['subscription'],
-      ),
+      subscription: json['subscription'] != null
+          ? SubscriptionModel.fromJson(
+              json['subscription'],
+            )
+          : json['subscription'],
     );
   }
 }

@@ -50,7 +50,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 Padding(
                   padding: AppConstants()
                       .setHPadding(26 * ratio)
-                      .copyWith(top: 40 * ratio),
+                      .copyWith(top: 20 * ratio),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,

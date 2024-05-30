@@ -1,4 +1,5 @@
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:services_app/utils/notification_services.dart';
 import 'package:services_app/utils/resources.dart';
 
 class CreateOrderPage extends StatefulWidget {
@@ -13,7 +14,6 @@ class CreateOrderPage extends StatefulWidget {
 }
 
 class _CreateOrderPageState extends State<CreateOrderPage> {
-  int workDuration = 0;
   int hour = DateTime.now().hour + 1;
   int selectedHour = DateTime.now().hour + 1;
   int? selectedIndex;
@@ -22,6 +22,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
   List<File> pickedFiles = [];
   DateTime focusedDay = DateTime.now();
   DateTime? selectedDay;
+
+  final NotificationServices _notificationServices = NotificationServices();
 
   Future<void> getFromGallery() async {
     final image = await picker.pickImage(source: ImageSource.gallery);
@@ -41,6 +43,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
 
   @override
   void initState() {
+    _notificationServices.isRefreshToken();
+    _notificationServices.getToken().then((value) => log(value.toString()));
     initializeDateFormatting();
     super.initState();
   }
@@ -50,6 +54,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     final provider = context.read<OrderProvider>();
+    final authProvider = context.read<AuthProvider>();
     return Scaffold(
       backgroundColor: AppColors.appWhite,
       appBar: PreferredSize(
@@ -57,7 +62,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
         child: CustomAppBar(
           activeKey: activeKey,
           backgorundColor: AppColors.appWhite,
-          title: 'Order details',
+          title: LocaleKeys.orderDetails.tr(),
         ),
       ),
       body: provider.isOnProcess
@@ -71,7 +76,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Select the date',
+                      LocaleKeys.chooseDate.tr(),
                       style: Fonts().s15w600(ratio),
                     ),
                     Gap(5 * ratio),
@@ -92,27 +97,27 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         ),
                       ),
                     ),
-                    Gap(20 * ratio),
-                    HourSettingWidget(
-                      decrement: () {
-                        setState(() {
-                          if (workDuration > 0) {
-                            workDuration--;
-                          }
-                        });
-                      },
-                      hour: workDuration,
-                      increment: () {
-                        setState(() {
-                          if (workDuration < 5) {
-                            workDuration++;
-                          }
-                        });
-                      },
-                    ),
+                    // Gap(20 * ratio),
+                    // HourSettingWidget(
+                    //   decrement: () {
+                    //     setState(() {
+                    //       if (workDuration > 0) {
+                    //         workDuration--;
+                    //       }
+                    //     });
+                    //   },
+                    //   hour: workDuration,
+                    //   increment: () {
+                    //     setState(() {
+                    //       if (workDuration < 5) {
+                    //         workDuration++;
+                    //       }
+                    //     });
+                    //   },
+                    // ),
                     Gap(20 * ratio),
                     Text(
-                      'Arriving time',
+                      LocaleKeys.arrivingTime.tr(),
                       style: Fonts().s15w600(ratio),
                     ),
                     Gap(10 * ratio),
@@ -179,8 +184,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
 
                         log(formattedDate);
                         var newOrder = NewOrderModel(
-                            userId: 2,
-                            address: 'address 1',
+                            userId: authProvider.selfDetails!.id,
+                            address: authProvider.selfDetails!.address,
                             services: [widget.serviceId],
                             formattedDate: formattedDate,
                             time: selectedHour,

@@ -19,6 +19,7 @@ class CustomAppBar extends StatelessWidget {
     return AppBar(
       backgroundColor: backgorundColor,
       automaticallyImplyLeading: false,
+      surfaceTintColor: AppColors.appWhite,
       centerTitle: !Platform.isAndroid,
       title: title != null
           ? Text(

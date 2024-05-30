@@ -1,9 +1,18 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:services_app/utils/notification_services.dart';
 import 'package:services_app/utils/resources.dart';
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  log('Handling a background message: ${message.messageId}');
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  // Intl.defaultLocale = 'ru_RU';
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  NotificationServices().getToken();
+
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
@@ -44,8 +53,11 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Ussa',
-        localizationsDelegates: context.localizationDelegates
-          ..addAll(TkDelegates.delegates),
+        localizationsDelegates: [
+          ...context.localizationDelegates,
+          TkCupertinoLocalization.delegate,
+          TkMaterialLocalization.delegate,
+        ],
         supportedLocales: const [
           Locale('en', 'US'),
           Locale('ru', 'RU'),
@@ -65,9 +77,7 @@ class MyApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
-        home: isOnboardingDone == null
-            ? const OnboardingPage()
-            : const MainPage(),
+        home: const MainPage(),
       ),
     );
   }

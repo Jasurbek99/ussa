@@ -26,7 +26,7 @@ class _CompletedOrdersPageState extends State<CompletedOrdersPage> {
         return ListView.builder(
           itemCount: provider.completed.length,
           itemBuilder: (context, index) {
-            var order = provider.upcoming[index];
+            var order = provider.completed[index];
             return Padding(
               padding: const EdgeInsets.all(8.0),
               child: OrderDetailsCard(order: order),

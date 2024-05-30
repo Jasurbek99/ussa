@@ -4,12 +4,12 @@ import 'package:services_app/utils/resources.dart';
 class OtpVerification extends StatefulWidget {
   const OtpVerification({
     super.key,
-    required this.phoenNumber,
+    required this.phoneNumber,
     this.subscriptionId = 1,
     this.mdId = '',
     required this.isAuth,
   });
-  final String phoenNumber;
+  final String phoneNumber;
   final int subscriptionId;
   final String mdId;
   final bool isAuth;
@@ -20,11 +20,18 @@ class OtpVerification extends StatefulWidget {
 
 class _OtpVerificationState extends State<OtpVerification> {
   int focusedIndex = 1;
+
+  @override
+  void dispose() {
+    Provider.of<AuthProvider>(context, listen: false).clearControllers();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    final provider = context.read<AuthProvider>();
     final subscriptionProvider = Provider.of<SubscriptionProvider>(context);
+    final authProvider = Provider.of<AuthProvider>(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Container(
       height: 500,
@@ -49,8 +56,8 @@ class _OtpVerificationState extends State<OtpVerification> {
             height: 22.5,
           ),
           widget.isAuth
-              ? getAuthOtpField(provider, context)
-              : getPaymentOtpField(provider, context),
+              ? getAuthOtpField(authProvider, context)
+              : getPaymentOtpField(authProvider, context),
           const SizedBox(
             height: 145,
           ),
@@ -58,11 +65,15 @@ class _OtpVerificationState extends State<OtpVerification> {
             isFilled: true,
             label: LocaleKeys.toContinue.tr(),
             onTap: () {
-              int otp = provider.allTxtController(widget.isAuth);
+              int otp = authProvider.allTxtController(widget.isAuth);
               if (otp != 0) {
                 if (widget.isAuth) {
-                  provider.verifyNumber(otp).then(
+                  authProvider.verifyNumber(widget.phoneNumber, otp).then(
                     (value) {
+                      Fluttertoast.showToast(
+                        msg: "Siz agza boldunyz!",
+                        fontSize: 18,
+                      );
                       activeKey.currentState!.pop();
                       activeKey.currentState!.pop();
                     },
@@ -74,6 +85,11 @@ class _OtpVerificationState extends State<OtpVerification> {
                       .then((response) {
                     if (response != null) {
                       if (response.statusCode == 200) {
+                        authProvider.getUserDetails();
+                        Fluttertoast.showToast(
+                          msg: "Siz abuna yazyldynyz!",
+                          fontSize: 18,
+                        );
                         activeKey.currentState!.pop();
                         activeKey.currentState!.pop();
                       }

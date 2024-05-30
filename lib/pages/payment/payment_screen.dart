@@ -4,9 +4,9 @@ import 'package:services_app/utils/resources.dart';
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen({
     super.key,
-    required this.subscriptionId,
+    this.subscriptionId,
   });
-  final int subscriptionId;
+  final int? subscriptionId;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -37,18 +37,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
     return Consumer<PaymentMethodProvider>(
       builder: (context, provider, child) => Scaffold(
-        backgroundColor: AppColors.appWhite,
+        backgroundColor: AppColors.orderBackground,
         appBar: AppBar(
           backgroundColor: AppColors.appWhite,
           title: Text(LocaleKeys.myCards.tr()),
           actions: [
-            IconButton(
-                onPressed: () {
-                  setState(() {
-                    provider.methods.clear();
-                  });
-                },
-                icon: const Icon(Icons.delete)),
+            // IconButton(
+            //   onPressed: () {
+            //     setState(() {
+            //       provider.methods.clear();
+            //     });
+            //   },
+            //   icon: const Icon(Icons.delete),
+            // ),
             IconButton(
               onPressed: () {
                 log('add payment tapped');
@@ -89,63 +90,74 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     ListView.builder(
                       shrinkWrap: true,
                       itemCount: provider.methods.length,
-                      itemBuilder: (context, index) => GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedCartIndex = index;
-                          });
-                        },
-                        child: MethodTile(
-                          method: provider.methods[index],
-                          isSelected: selectedCartIndex == index,
-                        ),
-                      ),
+                      itemBuilder: (context, index) {
+                        log(provider.methods[index].bankType.toString());
+                        return GestureDetector(
+                          onTap: widget.subscriptionId == null
+                              ? () {}
+                              : () {
+                                  setState(() {
+                                    selectedCartIndex = index;
+                                  });
+                                },
+                          child: MethodTile(
+                            method: provider.methods[index],
+                            isSelected: selectedCartIndex == index,
+                          ),
+                        );
+                      },
                     ),
-                    Padding(
-                      padding: AppConstants().setBottomPadding(30 * ratio),
-                      child: CustomButton(
-                        isFilled: true,
-                        label: LocaleKeys.toContinue.tr(),
-                        onTap: () {
-                          if (selectedCartIndex != null) {
-                            showDialog(
-                              context: context,
-                              barrierDismissible: false,
-                              builder: (context) {
-                                Provider.of<SubscriptionProvider>(context,
-                                        listen: false)
-                                    .buySubscription(
-                                  widget.subscriptionId,
-                                  provider.methods[selectedCartIndex!],
-                                )
-                                    .then((response) {
-                                  RouterHelper().pop(context);
-                                  if (response != null) {
-                                    if (response.statusCode == 200) {
-                                      activeKey.currentState!.pushReplacement(
-                                        RouterHelper().getRouteBuilder(
-                                          context,
-                                          ConfirmPaymentScreen(
-                                            subscriptionId:
-                                                widget.subscriptionId,
-                                            mdId: response.data['md_order'],
-                                          ),
-                                        ),
+                    widget.subscriptionId != null
+                        ? Padding(
+                            padding:
+                                AppConstants().setBottomPadding(30 * ratio),
+                            child: CustomButton(
+                              isFilled: true,
+                              label: LocaleKeys.toContinue.tr(),
+                              onTap: () {
+                                if (selectedCartIndex != null) {
+                                  showDialog(
+                                    context: context,
+                                    barrierDismissible: false,
+                                    builder: (context) {
+                                      Provider.of<SubscriptionProvider>(context,
+                                              listen: false)
+                                          .buySubscription(
+                                        widget.subscriptionId!,
+                                        provider.methods[selectedCartIndex!],
+                                      )
+                                          .then((response) {
+                                        RouterHelper().pop(context);
+                                        if (response != null) {
+                                          if (response.statusCode == 200) {
+                                            log('mdId: ${response.data['md_order']}');
+                                            activeKey.currentState!
+                                                .pushReplacement(
+                                              RouterHelper().getRouteBuilder(
+                                                context,
+                                                ConfirmPaymentScreen(
+                                                  subscriptionId:
+                                                      widget.subscriptionId!,
+                                                  mdId:
+                                                      response.data['md_order'],
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                        }
+                                      });
+                                      return AlertDialog(
+                                        content: AnimatedLoader(
+                                            text: LocaleKeys.onProcess.tr()),
                                       );
-                                    }
-                                  }
-                                });
-                                return AlertDialog(
-                                  content: AnimatedLoader(
-                                      text: LocaleKeys.onProcess.tr()),
-                                );
+                                    },
+                                  );
+                                }
                               },
-                            );
-                          }
-                        },
-                        canTap: !(selectedCartIndex == null),
-                      ),
-                    ),
+                              canTap: !(selectedCartIndex == null),
+                            ),
+                          )
+                        : const SizedBox(),
                   ],
                 ),
               ),

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OtpTextField extends StatelessWidget {

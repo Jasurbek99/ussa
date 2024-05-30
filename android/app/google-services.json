@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "698134418473",
+    "project_id": "service-app-77d45",
+    "storage_bucket": "service-app-77d45.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698134418473:android:ebb682b9dedb377a3b7838",
+        "android_client_info": {
+          "package_name": "com.ussa.services_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAACB34-ERishpwUVA5nYxdkSxLJkWBSFI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

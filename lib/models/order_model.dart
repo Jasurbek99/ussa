@@ -1,4 +1,4 @@
-import 'package:services_app/utils/resources.dart';
+import 'package:services_app/models/order_service_model.dart';
 
 class OrderModel {
   final int id;
@@ -6,9 +6,9 @@ class OrderModel {
   final Map<String, dynamic>? worker;
   final DateTime date;
   final String time;
-  final String? timeDuration;
+  final int? timeDuration;
   final int status;
-  final List<ServiceModel> services;
+  final List<OrderServiceModel> services;
 
   OrderModel({
     required this.id,
@@ -30,8 +30,8 @@ class OrderModel {
       time: json['time'],
       timeDuration: json['time_duration'],
       status: json['status']['id'],
-      services: List<ServiceModel>.from(json['services'].map((service) {
-        return ServiceModel.fromJson(service);
+      services: List<OrderServiceModel>.from(json['services'].map((service) {
+        return OrderServiceModel.fromJson(service);
       })),
     );
   }

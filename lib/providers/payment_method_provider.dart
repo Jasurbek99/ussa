@@ -26,6 +26,7 @@ class PaymentMethodProvider extends ChangeNotifier {
     /// Add the new card to the list
     methods.add(
       PaymentMethodModel(
+        bankType: method.bankType,
         cardNumber: method.cardNumber,
         expiryDate: method.expiryDate,
         cvcNumber: method.cvcNumber,

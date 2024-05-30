@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:services_app/utils/resources.dart';
 
 class AddPaymentMethodScreen extends StatefulWidget {
@@ -18,6 +20,8 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
   bool _isExpiryDateValid = false;
   bool _isCvvValid = false;
   bool _isCardHolderNameValid = false;
+  final List<String> bankTypes = ['Rysgal Bank', 'Senagat Bank', 'Beylekiler'];
+  String? selectedBank;
 
   @override
   void initState() {
@@ -29,7 +33,8 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
       _isButtonEnabled = _isCardNumberValid &&
           _isExpiryDateValid &&
           _isCvvValid &&
-          _isCardHolderNameValid;
+          _isCardHolderNameValid &&
+          selectedBank != null;
       if (_isButtonEnabled) {
         errorMessage = null;
       }
@@ -75,16 +80,52 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Gap(20 * ratio),
+                Text(
+                  'KART GORNUSHINI SAYLAN',
+                  style: Fonts().s12w400(ratio),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: bankTypes.map((bank) {
+                    return ChoiceChip(
+                      label: SizedBox(
+                        width: 85 * ratio,
+                        child: Text(
+                          bank,
+                          style: TextStyle(
+                            color: selectedBank == bank
+                                ? AppColors.appWhite
+                                : null,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      selected: selectedBank == bank,
+                      onSelected: (bool selected) {
+                        setState(() {
+                          selectedBank = bank;
+                          _validateForm();
+                        });
+                      },
+                      labelPadding: AppConstants().setVPadding(4 * ratio),
+                      backgroundColor: AppColors.appWhite,
+                      checkmarkColor: AppColors.appWhite,
+                      showCheckmark: false,
+                      selectedColor: AppColors.activeColor.withOpacity(.9),
+                    );
+                  }).toList(),
+                ),
                 Form(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Gap(100 * ratio),
-                      const Row(),
+                      Gap(20 * ratio),
                       Text(
                         'KART BELGISI',
                         style: Fonts().s12w400(ratio),
                       ),
+                      Gap(6 * ratio),
                       AddCartTextField(
                         hintText: 'xxxx xxxx xxxx xxxx',
                         controller: numberController,
@@ -128,6 +169,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                         'KARTYN MOHLETI',
                         style: Fonts().s12w400(ratio),
                       ),
+                      Gap(6 * ratio),
                       AddCartTextField(
                         hintText: 'MM/YY',
                         controller: periodController,
@@ -166,6 +208,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                         'CVC',
                         style: Fonts().s12w400(ratio),
                       ),
+                      Gap(6 * ratio),
                       AddCartTextField(
                         hintText: '911',
                         controller: cvcController,
@@ -202,6 +245,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                         'ADY WE FAMILIYASY',
                         style: Fonts().s12w400(ratio),
                       ),
+                      Gap(6 * ratio),
                       AddCartTextField(
                         hintText: 'Mekan Durdyyew',
                         controller: nameController,
@@ -241,12 +285,13 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                       .s14w500(ratio)
                       .copyWith(color: AppColors.errorColor),
                 ),
-                Gap(100 * ratio),
+                Gap(40 * ratio),
                 CustomButton(
                   isFilled: true,
                   label: LocaleKeys.addCard.tr(),
                   onTap: () {
                     final PaymentMethodModel method = PaymentMethodModel(
+                      bankType: selectedBank!,
                       cardNumber: numberController.text,
                       expiryDate: periodController.text,
                       cvcNumber: cvcController.text,

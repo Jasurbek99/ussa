@@ -16,16 +16,18 @@ class MethodTile extends StatelessWidget {
       padding: AppConstants().setVPadding(10 * ratio),
       child: Container(
         width: 335 * ratio,
-        height: 110 * ratio,
+        height: 120 * ratio,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: AppColors.smsCodeContainer,
+          color: AppColors.appWhite,
           border: Border.all(
-            color: isSelected ? AppColors.activeColor : AppColors.helperText,
+            color: isSelected
+                ? AppColors.activeColor
+                : const Color(0xff808080).withOpacity(.5),
           ),
         ),
         child: Padding(
-          padding: EdgeInsets.all(8.0 * ratio),
+          padding: AppConstants().setSymPadding(12 * ratio, 14 * ratio),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -46,12 +48,12 @@ class MethodTile extends StatelessWidget {
               Text(
                 // method.cardNumber,
                 '${method.cardNumber.substring(0, 4)} .... .... ${method.cardNumber.substring(15, 19)}',
-                style: Fonts().s14w600(ratio),
+                style: Fonts().s14w500(ratio),
               ),
               Gap(12 * ratio),
               Text(
-                'Altyn Asyr',
-                style: Fonts().s14w600(ratio),
+                method.bankType,
+                style: Fonts().s14w500(ratio),
               ),
             ],
           ),

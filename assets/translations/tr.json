@@ -52,15 +52,26 @@
     "toContinue":"Dowam et",
     
     "authErrorMsg":"Telefon belgi ýa-da açar söz nädogry!",
+    "wentWrongMsg":"Käbir maglumatlar nädogry",
     "confirmOrderMsg":"Sargydyňyz üstünlikli kabul edildi. Birikdirilen ussa barada gysga wagtda habar ederis!",
     "forgotPasswordMsg":"Nomeriňize ugradyljak sms kod arkaly içeri girip, täze açar söz gurnap bilersiňiz!",
     "pressAgainMesg":"Çykmak üçin ýene bir gezek basyň!",
+    "declineOrderPreMsg":"Hakykatdan hem sargydy yatyrmak isleyanizmi?",
+    "logOutPreMsg":"Hakykatdan hem ulgamdan çykmak isleyanizmi?",
     "timePerWeek":"Hepdede {} gezek",
 
     "onProcess":"Amal ýerine ýetirilýär...",
     "dontHaveAccount": "Hasabyň ýokmy?",
     "haveAccount":"Öň hasabyň barmy?",
-    "forgotPassword":"Açar sözi unutdym.",
-    "agreeWith" : "@:termsAndConditions bilen ylalaşýaryn"
+    "forgotPassword":"Açar sözi unutdym?",
+    "agreeWith" : "@:termsAndConditions bilen ylalaşýaryn",
+    "mySubscription": "Abuna",
+    "support":"Goldaw",
+    "noAccount": "Hasabym ýok",
+    "noNotification":"Bildiriş ýok",
+    "orderDetails":"Sargyt maglumatlary",
+    "arrivingTime":"Gelmeli wagty",
+    "buySubscription":"Hyzmaty birikdiriň!"
+
 
 }

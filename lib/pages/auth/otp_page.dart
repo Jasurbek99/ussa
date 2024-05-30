@@ -1,4 +1,3 @@
-import 'package:services_app/pages/auth/components/otp_widget.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OtpPage extends StatefulWidget {
@@ -15,6 +14,12 @@ class OtpPage extends StatefulWidget {
 class _OtpPageState extends State<OtpPage> {
   int activeIndex = 0;
   @override
+  void dispose() {
+    Provider.of<AuthProvider>(context, listen: false).clearControllers();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     // final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
@@ -29,7 +34,7 @@ class _OtpPageState extends State<OtpPage> {
         ),
       ),
       body: OtpVerification(
-        phoenNumber: widget.phoneNumber,
+        phoneNumber: widget.phoneNumber,
         isAuth: true,
       ),
     );

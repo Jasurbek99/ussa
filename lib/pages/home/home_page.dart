@@ -16,10 +16,10 @@ class _HomePageState extends State<HomePage>
 
   @override
   void initState() {
+    // Provider.of<PagesKeyProvider>(context, listen: false)
+    //     .setActiveKeyInitialValue();
     super.initState();
     getServices();
-    Provider.of<PagesKeyProvider>(context, listen: false)
-        .setActiveKeyInitialValue();
   }
 
   getServices() async {
@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage>
                             var service = provider.services[index];
                             return ServiceCard(
                               imageAsset: service.imagePath != null
-                                  ? '${AppConstants.hostAPI}/${service.imagePath}'
+                                  ? '${AppConstants.hostAPI}${service.imagePath}'
                                   : AppConstants.testImageAsset,
                               title: service.title[langCode],
                               onTap: () {

@@ -19,23 +19,24 @@ class ServiceCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16 * ratio),
-              color: AppColors.appWhite,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.appBlack.withOpacity(.25),
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 2),
-                ),
-              ]),
+          decoration: const BoxDecoration(
+            // borderRadius: BorderRadius.circular(16 * ratio),
+            color: AppColors.appWhite,
+            // boxShadow: [
+            //   BoxShadow(
+            //     color: AppColors.appBlack.withOpacity(.25),
+            //     blurRadius: 2,
+            //     spreadRadius: 0,
+            //     offset: const Offset(0, 2),
+            //   ),
+            // ],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
                 width: double.infinity,
-                height: 160 * ratio,
+                height: 170 * ratio,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16 * ratio),
                   child: Image.network(

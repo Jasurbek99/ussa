@@ -1,6 +1,3 @@
-import 'package:services_app/pages/orders/components/completed_orders_page.dart';
-import 'package:services_app/pages/orders/components/declined_orders_page.dart';
-import 'package:services_app/pages/orders/components/upcoming_orders_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OrdersPage extends StatefulWidget {
@@ -21,8 +18,8 @@ class _OrdersPageState extends State<OrdersPage>
 
   @override
   void initState() {
-    super.initState();
     tabController = TabController(length: 3, vsync: this);
+    super.initState();
     getOrders();
   }
 
@@ -31,21 +28,30 @@ class _OrdersPageState extends State<OrdersPage>
   }
 
   @override
+  void dispose() {
+    super.dispose();
+    tabController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     super.build(context);
     final ratio = AppConstants().getRatio(context);
     return Scaffold(
+      backgroundColor: AppColors.orderBackground,
       appBar: AppBar(
         title: Text(LocaleKeys.orders.tr()),
+        backgroundColor: AppColors.appWhite,
+        surfaceTintColor: Colors.transparent,
         bottom: TabBar(
           controller: tabController,
           onTap: (value) => setState(() {
             index = value;
           }),
-          labelStyle: Fonts().s14w500(ratio).copyWith(
+          labelStyle: Fonts().s13w500(ratio).copyWith(
                 color: AppColors.activeColor,
               ),
-          unselectedLabelStyle: Fonts().s14w500(ratio).copyWith(
+          unselectedLabelStyle: Fonts().s13w500(ratio).copyWith(
                 color: AppColors.inactiveColor,
               ),
           indicatorSize: TabBarIndicatorSize.label,

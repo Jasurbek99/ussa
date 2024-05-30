@@ -21,6 +21,7 @@ class _UpcomingOrdersPageState extends State<UpcomingOrdersPage> {
 
   @override
   Widget build(BuildContext context) {
+    final ratio = AppConstants().getRatio(context);
     return Consumer<OrderProvider>(
       builder: (context, provider, child) {
         return ListView.builder(
@@ -28,8 +29,12 @@ class _UpcomingOrdersPageState extends State<UpcomingOrdersPage> {
           itemBuilder: (context, index) {
             var order = provider.upcoming[index];
             return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: OrderDetailsCard(order: order),
+              padding: EdgeInsets.all(12 * ratio),
+              child: OrderDetailsCard(
+                order: order,
+                isUpcoming: true,
+                provider: provider,
+              ),
             );
           },
         );
