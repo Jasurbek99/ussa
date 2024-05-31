@@ -113,7 +113,7 @@ class _AuthPageState extends State<AuthPage> {
                 ),
                 (errorMessage.isNotEmpty)
                     ? Padding(
-                        padding: AppConstants().setTopPadding(55 * ratio),
+                        padding: AppConstants().setTopPadding(30 * ratio),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -175,10 +175,18 @@ class _AuthPageState extends State<AuthPage> {
                           });
                         } else if (response.statusCode == 200) {
                           Fluttertoast.showToast(
-                            msg: "Siz icheri girdiniz!",
+                            msg: LocaleKeys.successLogin.tr(),
                             fontSize: 18,
                           );
-                          activeKey.currentState!.pop(context);
+                          activeKey.currentState!.pushReplacement(
+                            RouterHelper().getRouteBuilder(
+                              context,
+                              ShowSuccessPage(
+                                successMessage: LocaleKeys.successLogin.tr(),
+                                buttonLabel: LocaleKeys.toContinue.tr(),
+                              ),
+                            ),
+                          );
                         }
                       });
                     } else if (isLogIn && isPasswordForgotten) {
@@ -195,12 +203,6 @@ class _AuthPageState extends State<AuthPage> {
                         );
                       });
                     }
-
-                    // } else {
-                    //   setState(() {
-                    //     errorMessage = LocaleKeys.authErrorMsg.tr();
-                    //   });
-                    // }
                   },
                   canTap: true,
                   iconAsset: 'assets/icons/check_circle.png',
@@ -222,6 +224,7 @@ class _AuthPageState extends State<AuthPage> {
                         setState(() {
                           isLogIn = !isLogIn;
                           isPasswordForgotten = false;
+                          errorMessage = '';
                         });
                       },
                       child: Text(
@@ -245,6 +248,7 @@ class _AuthPageState extends State<AuthPage> {
                               setState(() {
                                 isLogIn = true;
                                 isPasswordForgotten = false;
+                                errorMessage = '';
                               });
                             },
                             child: Text(

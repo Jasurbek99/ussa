@@ -33,8 +33,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     var langCode = context.locale.languageCode == 'tr'
         ? 'tk'
         : context.locale.languageCode;
-    return Consumer<SubscriptionProvider>(
-      builder: (context, provider, child) {
+    return Consumer2<SubscriptionProvider, AuthProvider>(
+      builder: (context, subProvider, authProvider, child) {
         return Scaffold(
           backgroundColor: AppColors.appWhite,
           appBar: PreferredSize(
@@ -67,25 +67,41 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                   ),
                 ),
                 Gap(10 * ratio),
-                provider.isDataGetting
+                subProvider.isDataGetting
                     ? AnimatedLoader(text: LocaleKeys.onProcess.tr())
                     : ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: provider.subscriptions.length,
+                        itemCount: subProvider.subscriptions.length,
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
-                          var subscription = provider.subscriptions[index];
+                          var subscription = subProvider.subscriptions[index];
                           return GestureDetector(
                             onTap: () {
-                              activeKey.currentState!.push(
-                                RouterHelper().getRouteBuilder(
-                                  context,
-                                  PaymentScreen(
-                                    subscriptionId: subscription.id,
+                              if (authProvider.isLoggedIn != true) {
+                                activeKey.currentState!.push(
+                                  RouterHelper().getRouteBuilder(
+                                    context,
+                                    const AuthPage(isLogIn: false),
                                   ),
-                                ),
-                              );
+                                );
+                              } else if (authProvider
+                                      .selfDetails!.subscription ==
+                                  null) {
+                                activeKey.currentState!.push(
+                                  RouterHelper().getRouteBuilder(
+                                    context,
+                                    PaymentScreen(
+                                      subscriptionId: subscription.id,
+                                    ),
+                                  ),
+                                );
+                              } else {
+                                Fluttertoast.showToast(
+                                  msg: 'You are already subscribed!',
+                                  fontSize: 14,
+                                );
+                              }
                             },
                             child: SubscriptionCard(
                               title: subscription.title[langCode],

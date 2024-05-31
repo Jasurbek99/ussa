@@ -9,6 +9,7 @@ class TestPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Test'),
+        automaticallyImplyLeading: true,
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,

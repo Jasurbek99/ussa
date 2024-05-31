@@ -71,11 +71,19 @@ class _OtpVerificationState extends State<OtpVerification> {
                   authProvider.verifyNumber(widget.phoneNumber, otp).then(
                     (value) {
                       Fluttertoast.showToast(
-                        msg: "Siz agza boldunyz!",
+                        msg: LocaleKeys.successSignup.tr(),
                         fontSize: 18,
                       );
-                      activeKey.currentState!.pop();
-                      activeKey.currentState!.pop();
+                      // activeKey.currentState!.pop();
+                      activeKey.currentState!.pushReplacement(
+                        RouterHelper().getRouteBuilder(
+                          context,
+                          ShowSuccessPage(
+                            successMessage: LocaleKeys.successSignup.tr(),
+                            buttonLabel: LocaleKeys.toContinue.tr(),
+                          ),
+                        ),
+                      );
                     },
                   );
                 } else {
@@ -87,11 +95,19 @@ class _OtpVerificationState extends State<OtpVerification> {
                       if (response.statusCode == 200) {
                         authProvider.getUserDetails();
                         Fluttertoast.showToast(
-                          msg: "Siz abuna yazyldynyz!",
+                          msg: LocaleKeys.gotSubscription.tr(),
                           fontSize: 18,
                         );
-                        activeKey.currentState!.pop();
-                        activeKey.currentState!.pop();
+                        // activeKey.currentState!.pop();
+                        activeKey.currentState!.pushReplacement(
+                          RouterHelper().getRouteBuilder(
+                            context,
+                            ShowSuccessPage(
+                              successMessage: LocaleKeys.gotSubscription.tr(),
+                              buttonLabel: LocaleKeys.toContinue.tr(),
+                            ),
+                          ),
+                        );
                       }
                     }
                   });

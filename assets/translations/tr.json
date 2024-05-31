@@ -58,6 +58,9 @@
     "pressAgainMesg":"Çykmak üçin ýene bir gezek basyň!",
     "declineOrderPreMsg":"Hakykatdan hem sargydy yatyrmak isleyanizmi?",
     "logOutPreMsg":"Hakykatdan hem ulgamdan çykmak isleyanizmi?",
+    "gotSubscription":"Siz abuna aldyňyz!",
+    "successLogin":"Siz içeri girdiňiz!",
+    "successSignup":"Siz agza bolduňyz",
     "timePerWeek":"Hepdede {} gezek",
 
     "onProcess":"Amal ýerine ýetirilýär...",

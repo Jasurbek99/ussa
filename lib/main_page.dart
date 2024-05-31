@@ -2,7 +2,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:services_app/utils/resources.dart';
 
 class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+  const MainPage({super.key, this.index});
+  final int? index;
 
   @override
   State<MainPage> createState() => _MainPageState();
@@ -16,6 +17,7 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     Provider.of<PagesKeyProvider>(context, listen: false).setInitialKey();
+    _currentIndex = widget.index ?? 0;
     super.initState();
     requestPermission();
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(

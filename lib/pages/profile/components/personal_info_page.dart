@@ -12,6 +12,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     final authProvider = context.read<AuthProvider>();
+    // var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.appWhite,
@@ -67,7 +68,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
 }
 
 class PersonalInfoTile extends StatelessWidget {
-  PersonalInfoTile({
+  const PersonalInfoTile({
     super.key,
     required this.ratio,
     required this.label,
@@ -78,7 +79,7 @@ class PersonalInfoTile extends StatelessWidget {
   final double ratio;
   final String label;
   final String text;
-  bool isPhone;
+  final bool isPhone;
 
   @override
   Widget build(BuildContext context) {

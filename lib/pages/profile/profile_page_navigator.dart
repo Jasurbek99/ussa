@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:services_app/pages/profile/profile_page.dart';
-import 'package:services_app/providers/pages_key_provider.dart';
+import 'package:services_app/utils/resources.dart';
 
 class ProfilePageNavigator extends StatefulWidget {
-  const ProfilePageNavigator({super.key});
-
+  const ProfilePageNavigator({super.key, this.navKey});
+  final GlobalKey<NavigatorState>? navKey;
   @override
   State<ProfilePageNavigator> createState() => _ProfilePageNavigatorState();
 }
@@ -14,13 +11,14 @@ class _ProfilePageNavigatorState extends State<ProfilePageNavigator> {
   @override
   Widget build(BuildContext context) {
     return Navigator(
-      key: Provider.of<PagesKeyProvider>(context, listen: false).profilePageKey,
+      key: widget.navKey ??
+          Provider.of<PagesKeyProvider>(context, listen: false).profilePageKey,
       initialRoute: '/',
       onGenerateRoute: (routeSettings) {
         late Widget page;
         switch (routeSettings.name) {
           case '/':
-            page = ProfilePage();
+            page = const ProfilePage();
             break;
 
           default:

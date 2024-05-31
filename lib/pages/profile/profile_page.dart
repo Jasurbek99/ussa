@@ -1,6 +1,3 @@
-import 'package:services_app/pages/profile/components/notifications_page.dart';
-import 'package:services_app/pages/profile/components/personal_info_page.dart';
-import 'package:services_app/pages/profile/components/terms_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -85,7 +82,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     label: itemLabels[index],
                     onTap: index == 4
                         ? () async {
-                            await _langDialog(ratio);
+                            await _langDialog(ratio, activeKey);
                           }
                         : () {
                             activeKey.currentState!.push(
@@ -126,7 +123,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     pages[index + 5],
                                   ),
                                 )
-                              : _logOutDialog(ratio, authProvider)
+                              : _logOutDialog(ratio, authProvider, activeKey)
                           : activeKey.currentState!.push(
                               RouterHelper().getRouteBuilder(
                                 context,
@@ -144,7 +141,8 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Future<void> _logOutDialog(double ratio, AuthProvider authProvider) async {
+  Future<void> _logOutDialog(double ratio, AuthProvider authProvider,
+      GlobalKey<NavigatorState> activeKey) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return showDialog(
       context: context,
@@ -221,14 +219,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         Provider.of<OrderProvider>(context, listen: false)
                             .clearData();
                         Navigator.pop(context);
-                        // Provider.of<PagesKeyProvider>(context, listen: false)
-                        //     .setActiveKeyInitialValue();
-                        Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const MainPage(),
-                            ),
-                            (route) => false);
+                        activeKey.currentState!.pushAndRemoveUntil(
+                            RouterHelper()
+                                .getRouteBuilder(context, const ProfilePage()),
+                            (route) => route.isFirst);
                       },
                       child: Container(
                         width: 120 * ratio,
@@ -256,7 +250,8 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Future<void> _langDialog(double ratio) async {
+  Future<void> _langDialog(
+      double ratio, GlobalKey<NavigatorState> activeKey) async {
     return showDialog(
       context: context,
       builder: (BuildContext context) => StatefulBuilder(
@@ -279,20 +274,11 @@ class _ProfilePageState extends State<ProfilePage> {
                         .setLocale(context.supportedLocales[1])
                         .then((value) {
                       Navigator.pop(context);
-                      // Provider.of<PagesKeyProvider>(context, listen: false)
-                      //     .setActiveKeyInitialValue();
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const MainPage(),
-                          ),
-                          (route) => false);
-                      this.setState(() {});
+                      activeKey.currentState!.pushAndRemoveUntil(
+                          RouterHelper()
+                              .getRouteBuilder(context, const ProfilePage()),
+                          (route) => route.isFirst);
                     });
-
-                    // Call function to set English as the language
-                    // For simplicity, it's not implemented here
-                    // You would usually have a function to change the app's language
                   },
                   child: Text(
                     LocaleKeys.russian.tr(),
@@ -306,25 +292,15 @@ class _ProfilePageState extends State<ProfilePage> {
                 GestureDetector(
                   onTap: () async {
                     // Change language to Turkmen
-
                     await context
                         .setLocale(context.supportedLocales[2])
                         .then((value) {
                       Navigator.pop(context);
-                      // Provider.of<PagesKeyProvider>(context, listen: false)
-                      //     .setActiveKeyInitialValue();
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const MainPage(),
-                          ),
-                          (route) => false);
-                      this.setState(() {});
+                      activeKey.currentState!.pushAndRemoveUntil(
+                          RouterHelper()
+                              .getRouteBuilder(context, const ProfilePage()),
+                          (route) => route.isFirst);
                     });
-
-                    // Call function to set Spanish as the language
-                    // For simplicity, it's not implemented here
-                    // You would usually have a function to change the app's language
                   },
                   child: Text(
                     LocaleKeys.turkmen.tr(),
@@ -334,7 +310,6 @@ class _ProfilePageState extends State<ProfilePage> {
                             : null),
                   ),
                 ),
-                // Add more languages as needed
               ],
             ),
           ),

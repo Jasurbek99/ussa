@@ -63,6 +63,9 @@ abstract class LocaleKeys {
   static const timePerWeek = "timePerWeek";
   static const declineOrderPreMsg = "declineOrderPreMsg";
   static const logOutPreMsg = "logOutPreMsg";
+  static const gotSubscription = "gotSubscription";
+  static const successLogin = "successLogin";
+  static const successSignup = "successSignup";
 
   static const onProcess = "onProcess";
   static const dontHaveAccount = "dontHaveAccount";

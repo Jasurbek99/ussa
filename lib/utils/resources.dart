@@ -82,3 +82,8 @@ export 'package:services_app/pages/orders/components/completed_orders_page.dart'
 export 'package:services_app/pages/orders/components/declined_orders_page.dart';
 export 'package:services_app/pages/orders/components/upcoming_orders_page.dart';
 export 'package:services_app/pages/profile/components/about_us_page.dart';
+export 'package:services_app/pages/profile/components/notifications_page.dart';
+export 'package:services_app/pages/profile/components/personal_info_page.dart';
+export 'package:services_app/pages/profile/components/terms_page.dart';
+export 'package:services_app/pages/profile/profile_page.dart';
+export 'package:services_app/widgets/show_success_page.dart';
