@@ -1,3 +1,4 @@
+import 'package:services_app/pages/home/components/sub_services_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class HomePage extends StatefulWidget {
@@ -97,12 +98,23 @@ class _HomePageState extends State<HomePage>
                                       const SubscriptionPage(),
                                     ),
                                   );
-                                } else {
+                                } else if (service.children == null ||
+                                    service.children!.isEmpty) {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
                                       CreateOrderPage(
-                                        serviceId: service.id,
+                                        serviceIds: [service.id],
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  activeKey.currentState!.push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      SubServicesPage(
+                                        subServices: service.children!,
+                                        parentId: service.id,
                                       ),
                                     ),
                                   );

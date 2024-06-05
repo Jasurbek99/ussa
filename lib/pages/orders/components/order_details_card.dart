@@ -66,12 +66,12 @@ class OrderDetailsCard extends StatelessWidget {
               desc:
                   '${DateFormat("dd MMMM, yyyy", 'ru_RU').format(order.date)} | ${order.time.substring(0, 5)}',
             ),
-            Gap(26 * ratio),
-            OrderDetailTile(
-                title: LocaleKeys.duration.tr(),
-                desc: order.timeDuration != null
-                    ? '${order.timeDuration} sagat'
-                    : '-'),
+            // Gap(26 * ratio),
+            // OrderDetailTile(
+            //     title: LocaleKeys.duration.tr(),
+            //     desc: order.timeDuration != null
+            //         ? '${order.timeDuration} sagat'
+            //         : '-'),
             Gap(isUpcoming ? 10 * ratio : 0),
             isUpcoming
                 ? Row(

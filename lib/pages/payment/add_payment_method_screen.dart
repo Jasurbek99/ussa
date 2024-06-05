@@ -247,7 +247,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                       ),
                       Gap(6 * ratio),
                       AddCartTextField(
-                        hintText: 'Mekan Durdyyew',
+                        hintText: 'Aman Amanow',
                         controller: nameController,
                         textInputAction: TextInputAction.done,
                         keyboardType: TextInputType.name,

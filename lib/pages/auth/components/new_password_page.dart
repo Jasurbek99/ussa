@@ -71,7 +71,15 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                       .then((response) {
                     if (response != null && response.statusCode == 200) {
                       activeKey.currentState!.pop(context);
-                      activeKey.currentState!.pop(context);
+                      activeKey.currentState!.pushReplacement(
+                        RouterHelper().getRouteBuilder(
+                          context,
+                          ShowSuccessPage(
+                            successMessage: LocaleKeys.successLogin.tr(),
+                            buttonLabel: LocaleKeys.toContinue.tr(),
+                          ),
+                        ),
+                      );
                     }
                   });
                 },

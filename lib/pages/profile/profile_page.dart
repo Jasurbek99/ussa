@@ -268,9 +268,9 @@ class _ProfilePageState extends State<ProfilePage> {
               children: <Widget>[
                 SizedBox(height: 10 * ratio),
                 GestureDetector(
-                  onTap: () async {
+                  onTap: () {
                     // Change language to Russian
-                    await context
+                    context
                         .setLocale(context.supportedLocales[1])
                         .then((value) {
                       Navigator.pop(context);
@@ -290,9 +290,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 SizedBox(height: 16 * ratio),
                 GestureDetector(
-                  onTap: () async {
+                  onTap: () {
                     // Change language to Turkmen
-                    await context
+                    context
                         .setLocale(context.supportedLocales[2])
                         .then((value) {
                       Navigator.pop(context);

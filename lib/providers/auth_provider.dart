@@ -149,7 +149,8 @@ class AuthProvider extends ChangeNotifier {
         prefs.setString('REFRESH_TOKEN', response.data['refresh_token']);
         isLoggedIn = true;
         getUserDetails();
-        disposeControllers();
+        // disposeControllers();
+        clearControllers();
         log('verify edildi');
         log(json.encode(response.data));
       }
@@ -164,10 +165,10 @@ class AuthProvider extends ChangeNotifier {
         : "${firstTxt.text}${secondTxt.text}${thirdTxt.text}${fourthTxt.text}${fifthTxt.text}";
     var integers = int.tryParse(allTexts);
     if (integers == null) {
-      clearControllers();
+      // clearControllers();
       return 0;
     } else {
-      clearControllers();
+      // clearControllers();
       return integers;
     }
   }
@@ -194,11 +195,12 @@ class AuthProvider extends ChangeNotifier {
     try {
       isLoggingIn = true;
       var prefs = await SharedPreferences.getInstance();
+      String? deviceToken = prefs.getString('deviceToken');
       var headers = {'Content-Type': 'application/json'};
       var data = json.encode({
         "phone": phoneNumber,
         "password": password,
-        "token": "",
+        "token": deviceToken.toString(),
       });
       var response = await dio.request(
         '${AppConstants.hostAPI}/auth/user/login',

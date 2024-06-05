@@ -6,6 +6,10 @@ class NotificationServices {
 
   Future<String?> getToken() async {
     String? token = await _firebaseMessaging.getToken();
+    var prefs = await SharedPreferences.getInstance();
+    if (token != null) {
+      prefs.setString('deviceToken', token);
+    }
     log(token.toString());
     return token;
   }

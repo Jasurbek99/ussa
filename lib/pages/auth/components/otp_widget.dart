@@ -23,8 +23,8 @@ class _OtpVerificationState extends State<OtpVerification> {
 
   @override
   void dispose() {
-    Provider.of<AuthProvider>(context, listen: false).clearControllers();
     super.dispose();
+    // Provider.of<AuthProvider>(context, listen: false).clearControllers();
   }
 
   @override
@@ -74,7 +74,7 @@ class _OtpVerificationState extends State<OtpVerification> {
                         msg: LocaleKeys.successSignup.tr(),
                         fontSize: 18,
                       );
-                      // activeKey.currentState!.pop();
+                      activeKey.currentState!.pop();
                       activeKey.currentState!.pushReplacement(
                         RouterHelper().getRouteBuilder(
                           context,
@@ -98,7 +98,7 @@ class _OtpVerificationState extends State<OtpVerification> {
                           msg: LocaleKeys.gotSubscription.tr(),
                           fontSize: 18,
                         );
-                        // activeKey.currentState!.pop();
+                        activeKey.currentState!.pop();
                         activeKey.currentState!.pushReplacement(
                           RouterHelper().getRouteBuilder(
                             context,

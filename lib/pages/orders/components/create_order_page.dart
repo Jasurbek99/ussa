@@ -5,9 +5,9 @@ import 'package:services_app/utils/resources.dart';
 class CreateOrderPage extends StatefulWidget {
   const CreateOrderPage({
     super.key,
-    required this.serviceId,
+    required this.serviceIds,
   });
-  final int serviceId;
+  final List<int> serviceIds;
 
   @override
   State<CreateOrderPage> createState() => _CreateOrderPageState();
@@ -186,7 +186,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         var newOrder = NewOrderModel(
                             userId: authProvider.selfDetails!.id,
                             address: authProvider.selfDetails!.address,
-                            services: [widget.serviceId],
+                            services: widget.serviceIds,
                             formattedDate: formattedDate,
                             time: selectedHour,
                             keyWord: 'keyWord');

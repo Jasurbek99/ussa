@@ -10,7 +10,7 @@ class SubscriptionInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
-    final authProvider = context.read<AuthProvider>();
+    // final authProvider = context.read<AuthProvider>();
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Padding(
       padding: AppConstants().setBottomPadding(10 * ratio),
@@ -52,9 +52,7 @@ class SubscriptionInfoWidget extends StatelessWidget {
                           .copyWith(color: AppColors.appWhite),
                     ),
                     Text(
-                      isSubscribed
-                          ? '${authProvider.selfDetails!.subscription!.endAt}'
-                          : LocaleKeys.buySubscription.tr(),
+                      isSubscribed ? '-' : LocaleKeys.buySubscription.tr(),
                       style: Fonts()
                           .s14w400(ratio)
                           .copyWith(color: AppColors.appWhite),

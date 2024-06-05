@@ -4,12 +4,14 @@ class SubscriptionCard extends StatelessWidget {
   final String title;
   final String description;
   final double price;
+  final SubscriptionModel subscription;
 
   const SubscriptionCard({
     super.key,
     required this.title,
     required this.description,
     required this.price,
+    required this.subscription,
   });
 
   @override
@@ -51,13 +53,14 @@ class SubscriptionCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '7x2',
+                          title,
                           style: Fonts()
                               .s18w700(ratio)
                               .copyWith(color: AppColors.activeColor),
                         ),
                         Text(
-                          LocaleKeys.timePerWeek.tr(args: ['2']),
+                          LocaleKeys.subscriptionCount
+                              .tr(args: [subscription.count.toString()]),
                           style: Fonts()
                               .s12w600(ratio)
                               .copyWith(color: AppColors.activeColor),
@@ -72,9 +75,9 @@ class SubscriptionCard extends StatelessWidget {
                 ),
                 const Divider(),
                 const SizedBox(height: 8),
-                const Text(
-                  AppConstants.dummyText,
-                  style: TextStyle(
+                Text(
+                  description,
+                  style: const TextStyle(
                     fontSize: 16,
                   ),
                 ),

@@ -61,7 +61,8 @@
     "gotSubscription": "Вы оформили подписку!",
     "successLogin": "Вы вошли в систему!",
     "successSignup": "Вы зарегистрировались!",
-    "timePerWeek": "{} раз(a) в неделю",
+    "subscriptionCount": "Всего {} раз(a)",
+    "noInternet": "Нет интернета",
 
     "onProcess": "В процессе выполнения...",
     "dontHaveAccount": "Нет аккаунта?",
@@ -74,7 +75,9 @@
     "noNotification": "Нет уведомлений",
     "orderDetails": "Детали заказа",
     "arrivingTime": "Время прибытия",
-    "buySubscription": "Подключите услугу!"
+    "buySubscription": "Подключите услугу!",
+    "subServices": "Виды услуг"
+
 
 
 

@@ -60,12 +60,13 @@ abstract class LocaleKeys {
   static const confirmOrderMsg = "confirmOrderMsg";
   static const forgotPasswordMsg = "forgotPasswordMsg";
   static const pressAgainMesg = "pressAgainMesg";
-  static const timePerWeek = "timePerWeek";
+  static const subscriptionCount = "subscriptionCount";
   static const declineOrderPreMsg = "declineOrderPreMsg";
   static const logOutPreMsg = "logOutPreMsg";
   static const gotSubscription = "gotSubscription";
   static const successLogin = "successLogin";
   static const successSignup = "successSignup";
+  static const noInternet = "noInternet";
 
   static const onProcess = "onProcess";
   static const dontHaveAccount = "dontHaveAccount";
@@ -79,4 +80,5 @@ abstract class LocaleKeys {
   static const orderDetails = "orderDetails";
   static const arrivingTime = "arrivingTime";
   static const buySubscription = "buySubscription";
+  static const subServices = "subServices";
 }

@@ -1,6 +1,9 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:services_app/providers/connectivity_service.dart';
+import 'package:services_app/providers/selection_provider.dart';
 import 'package:services_app/utils/notification_services.dart';
 import 'package:services_app/utils/resources.dart';
+import 'package:services_app/widgets/connectivity_aware_page.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   log('Handling a background message: ${message.messageId}');
@@ -12,7 +15,6 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   NotificationServices().getToken();
-
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
@@ -50,6 +52,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
         ChangeNotifierProvider(create: (_) => UserDetailsProvider()),
         ChangeNotifierProvider(create: (_) => OrderProvider()),
+        ChangeNotifierProvider(create: (_) => ConnectivityService()),
+        ChangeNotifierProvider(create: (_) => SelectionProvider()),
       ],
       child: MaterialApp(
         title: 'Ussa',
@@ -77,7 +81,7 @@ class MyApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
-        home: const MainPage(),
+        home: const ConnectivityAwarePage(),
       ),
     );
   }

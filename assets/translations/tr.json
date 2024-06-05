@@ -61,7 +61,8 @@
     "gotSubscription":"Siz abuna aldyňyz!",
     "successLogin":"Siz içeri girdiňiz!",
     "successSignup":"Siz agza bolduňyz",
-    "timePerWeek":"Hepdede {} gezek",
+    "subscriptionCount":"Jemi {} gezek",
+    "noInternet":"Internet ýok",
 
     "onProcess":"Amal ýerine ýetirilýär...",
     "dontHaveAccount": "Hasabyň ýokmy?",
@@ -74,7 +75,8 @@
     "noNotification":"Bildiriş ýok",
     "orderDetails":"Sargyt maglumatlary",
     "arrivingTime":"Gelmeli wagty",
-    "buySubscription":"Hyzmaty birikdiriň!"
+    "buySubscription":"Hyzmaty birikdiriň!",
+    "subServices":"Hyzmat görnüşleri"
 
 
 }

@@ -107,6 +107,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                               title: subscription.title[langCode],
                               description: subscription.description[langCode],
                               price: subscription.price.toDouble(),
+                              subscription: subscription,
                             ),
                           );
                         },

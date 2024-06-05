@@ -108,6 +108,7 @@ class _AuthPageState extends State<AuthPage> {
                   passwordForgotButtonTap: () {
                     setState(() {
                       isPasswordForgotten = !isPasswordForgotten;
+                      errorMessage = '';
                     });
                   },
                 ),
