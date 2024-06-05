@@ -9,6 +9,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   // final String _dialogResult = 'No result';
+  late List<String> itemLabels;
   final List<String> iconAssets = [
     'assets/icons/notification.svg',
     'assets/icons/payment.svg',
@@ -18,17 +19,6 @@ class _ProfilePageState extends State<ProfilePage> {
     'assets/icons/person_outlined.svg',
     'assets/icons/terms_paper.svg',
     'assets/icons/log_out.svg',
-  ];
-
-  final List<String> itemLabels = [
-    LocaleKeys.notifications.tr(),
-    LocaleKeys.myCards.tr(),
-    LocaleKeys.personalInfo.tr(),
-    LocaleKeys.subscriptions.tr(),
-    LocaleKeys.language.tr(),
-    LocaleKeys.aboutUs.tr(),
-    LocaleKeys.termsAndConditions.tr(),
-    LocaleKeys.toLogOut.tr(),
   ];
 
   final List<Widget> pages = [
@@ -41,6 +31,27 @@ class _ProfilePageState extends State<ProfilePage> {
     const TermsPage(),
     const AuthPage(isLogIn: false),
   ];
+
+  setItemLabels() {
+    setState(() {
+      itemLabels = [
+        LocaleKeys.notifications.tr(),
+        LocaleKeys.myCards.tr(),
+        LocaleKeys.personalInfo.tr(),
+        LocaleKeys.subscriptions.tr(),
+        LocaleKeys.language.tr(),
+        LocaleKeys.aboutUs.tr(),
+        LocaleKeys.termsAndConditions.tr(),
+        LocaleKeys.toLogOut.tr(),
+      ];
+    });
+  }
+
+  @override
+  void initState() {
+    setItemLabels();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +93,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     label: itemLabels[index],
                     onTap: index == 4
                         ? () async {
-                            await _langDialog(ratio, activeKey);
+                            await _langDialog(ratio, activeKey)
+                                .then((value) => setState(() {
+                                      setItemLabels();
+                                    }));
                           }
                         : () {
                             activeKey.currentState!.push(
@@ -124,6 +138,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   ),
                                 )
                               : _logOutDialog(ratio, authProvider, activeKey)
+                                  .then((value) => setState(() {}))
                           : activeKey.currentState!.push(
                               RouterHelper().getRouteBuilder(
                                 context,
@@ -219,10 +234,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         Provider.of<OrderProvider>(context, listen: false)
                             .clearData();
                         Navigator.pop(context);
-                        activeKey.currentState!.pushAndRemoveUntil(
-                            RouterHelper()
-                                .getRouteBuilder(context, const ProfilePage()),
-                            (route) => route.isFirst);
+                        // activeKey.currentState!.pushAndRemoveUntil(
+                        //     RouterHelper()
+                        //         .getRouteBuilder(context, const ProfilePage()),
+                        //     (route) => route.isFirst);
                       },
                       child: Container(
                         width: 120 * ratio,
@@ -274,10 +289,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         .setLocale(context.supportedLocales[1])
                         .then((value) {
                       Navigator.pop(context);
-                      activeKey.currentState!.pushAndRemoveUntil(
-                          RouterHelper()
-                              .getRouteBuilder(context, const ProfilePage()),
-                          (route) => route.isFirst);
+                      // activeKey.currentState!.pushAndRemoveUntil(
+                      //     RouterHelper()
+                      //         .getRouteBuilder(context, const ProfilePage()),
+                      //     (route) => route.isFirst);
                     });
                   },
                   child: Text(
@@ -296,10 +311,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         .setLocale(context.supportedLocales[2])
                         .then((value) {
                       Navigator.pop(context);
-                      activeKey.currentState!.pushAndRemoveUntil(
-                          RouterHelper()
-                              .getRouteBuilder(context, const ProfilePage()),
-                          (route) => route.isFirst);
+                      // activeKey.currentState!.pushAndRemoveUntil(
+                      //     RouterHelper()
+                      //         .getRouteBuilder(context, const ProfilePage()),
+                      //     (route) => route.isFirst);
                     });
                   },
                   child: Text(

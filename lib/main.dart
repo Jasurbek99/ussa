@@ -14,7 +14,8 @@ void main() async {
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  NotificationServices().getToken();
+  await NotificationServices().isRefreshToken();
+  await NotificationServices().getToken();
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(

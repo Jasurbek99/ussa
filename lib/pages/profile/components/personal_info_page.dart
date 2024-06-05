@@ -1,3 +1,4 @@
+import 'package:services_app/pages/profile/components/update_user_data_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class PersonalInfoPage extends StatefulWidget {
@@ -12,7 +13,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     final authProvider = context.read<AuthProvider>();
-    // var activeKey = context.read<PagesKeyProvider>().activePageKey;
+    var activeKey = context.read<PagesKeyProvider>().activePageKey;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.appWhite,
@@ -22,6 +23,24 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
           LocaleKeys.personalInfo.tr(),
           style: Fonts().s20w500(ratio),
         ),
+        actions: authProvider.isLoggedIn == true
+            ? [
+                IconButton(
+                  onPressed: () {
+                    activeKey.currentState!.push(
+                      RouterHelper().getRouteBuilder(
+                        context,
+                        const UpdateUserDataPage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(
+                    Icons.change_circle_outlined,
+                    color: AppColors.activeColor,
+                  ),
+                ),
+              ]
+            : null,
       ),
       backgroundColor: AppColors.appWhite,
       body: authProvider.isLoggedIn != true

@@ -39,9 +39,13 @@ class CustomButton extends StatelessWidget {
                   iconAsset != null
                       ? Padding(
                           padding: AppConstants().setLeftPadding(10 * ratio),
-                          child: Image.asset(
-                            iconAsset!,
-                            fit: BoxFit.fill,
+                          child: SizedBox(
+                            height: 16 * ratio,
+                            width: 16 * ratio,
+                            child: Image.asset(
+                              iconAsset!,
+                              fit: BoxFit.fill,
+                            ),
                           ),
                         )
                       : const SizedBox(),
