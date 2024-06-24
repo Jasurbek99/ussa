@@ -27,7 +27,7 @@ class UserModel {
         json['subscription'],
       ),
 
-      /// there is no password field from API, that's why here it is empty
+      /// there is no password field on API, that's why here it is empty
       password: '',
     );
   }

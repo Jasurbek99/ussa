@@ -97,6 +97,7 @@ class AuthProvider extends ChangeNotifier {
           "password": newUser.password,
         },
       );
+      log('request data: $data');
       var response = await dio.request(
         '${AppConstants.hostAPI}/auth/user/register',
         options: Options(
