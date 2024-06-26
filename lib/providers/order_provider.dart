@@ -156,10 +156,8 @@ class OrderProvider extends ChangeNotifier {
         upcoming.clear();
         completed.clear();
         declined.clear();
-        if (response.data != null) {
-          log("order data=");
-          print(response.data);
-          orders = List<OrderModel>.from(response.data.map((order) {
+        if (response.data['orders'] != null) {
+          orders = List<OrderModel>.from(response.data['orders'].map((order) {
             return OrderModel.fromJson(order);
           }));
         }
