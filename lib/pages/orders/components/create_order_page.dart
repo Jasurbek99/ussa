@@ -51,6 +51,32 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
     super.initState();
   }
 
+  void showErrorDialog(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      barrierDismissible:
+          false, // Prevent dismissing the dialog by tapping outside
+      builder: (BuildContext context) {
+        Future.delayed(Duration(seconds: 1), () {
+          Navigator.of(context).pop(true);
+        });
+        return AlertDialog(
+          title: Row(
+            children: [
+              Icon(Icons.error, color: Colors.red),
+              SizedBox(width: 10),
+              Text(
+                message,
+                style: Fonts.s13w400,
+              ),
+            ],
+          ),
+          // content: Text(message),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
@@ -172,7 +198,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                     CustomButton(
                       isFilled: true,
                       label: LocaleKeys.toContinue.tr(),
-                      onTap: () {
+                      onTap: () async {
                         String formattedMonth =
                             (selectedDay?.month ?? DateTime.now().month)
                                 .toString()
@@ -192,11 +218,21 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                             formattedDate: formattedDate,
                             time: selectedHour,
                             keyWord: 'keyWord');
-                        provider
-                            .createOrder(newOrder, pickedFiles)
-                            .then((value) {
-                          activeKey.currentState!.pop(context);
-                        });
+                        bool b =
+                            await provider.createOrder(newOrder, pickedFiles);
+                        if (b) {
+                        } else {
+                          Map<String, dynamic>? mess = provider.errorMessage;
+                          String s = "";
+                          if (LocaleKeys.turkmen.tr() == "Türkmen") {
+                            s = mess?['tk'] ?? "";
+                          } else {
+                            s = mess?['ru'] ?? "";
+                          }
+
+                          showErrorDialog(context, s);
+                        }
+                        activeKey.currentState!.pop(context);
                       },
                       canTap: true,
                     ),

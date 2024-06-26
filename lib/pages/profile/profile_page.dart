@@ -78,7 +78,6 @@ class _ProfilePageState extends State<ProfilePage> {
               SectionHeader(title: LocaleKeys.mySubscription.tr()),
               Gap(6 * ratio),
               SubscriptionInfoWidget(
-                selfModel: authProvider.selfDetails,
                 isSubscribed: (authProvider.selfDetails != null &&
                     authProvider.selfDetails!.subscription != null),
               ),
@@ -232,6 +231,8 @@ class _ProfilePageState extends State<ProfilePage> {
                       onTap: () {
                         prefs.clear();
                         authProvider.clearData();
+                        Provider.of<AuthProvider>(context, listen: false)
+                            .clearData();
                         Provider.of<OrderProvider>(context, listen: false)
                             .clearData();
                         Navigator.pop(context);

@@ -26,6 +26,7 @@ class AuthProvider extends ChangeNotifier {
   TextEditingController sixthTxt = TextEditingController();
 
   clearData() {
+    selfDetails = null;
     isLoggedIn = null;
     accessToken = null;
     refreshToken == null;

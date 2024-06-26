@@ -17,7 +17,8 @@ class OrderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> createOrder(NewOrderModel newOrder, List<File> files) async {
+  Map<String, dynamic>? errorMessage;
+  Future<bool> createOrder(NewOrderModel newOrder, List<File> files) async {
     try {
       isOnProcess = true;
       var prefs = await SharedPreferences.getInstance();
@@ -51,6 +52,7 @@ class OrderProvider extends ChangeNotifier {
         if (files.isNotEmpty) {
           saveFiles(orderId, files);
         }
+        return true;
         // print('the order created');
       }
     } on DioException catch (e) {
@@ -59,12 +61,14 @@ class OrderProvider extends ChangeNotifier {
       if (e.response != null) {
         log('create order api status code: ${e.response!.statusCode}');
         log('create order api error: ${e.response}');
+        errorMessage = e.response?.data['message'];
         if (e.response!.statusCode == 401) {
           RefreshToken().refreshToken();
           createOrder(newOrder, files);
         }
       }
     }
+    return false;
   }
 
   Future<void> saveFiles(int orderId, List<File> files) async {

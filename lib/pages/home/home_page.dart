@@ -83,6 +83,9 @@ class _HomePageState extends State<HomePage>
                               title: service.title[langCode],
                               onTap: () {
                                 if (authProvider.isLoggedIn == null) {
+                                  if (activeKey.currentState == null) {
+                                    print("NUllllll");
+                                  }
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
                                       context,
@@ -100,14 +103,16 @@ class _HomePageState extends State<HomePage>
                                   );
                                 } else if (service.children == null ||
                                     service.children!.isEmpty) {
-                                  activeKey.currentState!.push(
-                                    RouterHelper().getRouteBuilder(
-                                      context,
-                                      CreateOrderPage(
-                                        serviceIds: [service.id],
+                                  if (activeKey.currentState != null) {
+                                    activeKey.currentState!.push(
+                                      RouterHelper().getRouteBuilder(
+                                        context,
+                                        CreateOrderPage(
+                                          serviceIds: [service.id],
+                                        ),
                                       ),
-                                    ),
-                                  );
+                                    );
+                                  }
                                 } else {
                                   activeKey.currentState!.push(
                                     RouterHelper().getRouteBuilder(
