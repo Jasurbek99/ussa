@@ -76,7 +76,12 @@
     "orderDetails": "Детали заказа",
     "arrivingTime": "Время прибытия",
     "buySubscription": "Подключите услугу!",
-    "subServices": "Виды услуг"
+    "subServices": "Виды услуг",
+    "day":"день",
+    "hour":"час",
+    "order_count":"Общее количество заказов:",
+    "left":"Остаток:",
+    "has_subscription":"Вы уже подписаны"
 
 
 

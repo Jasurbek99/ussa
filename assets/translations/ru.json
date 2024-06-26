@@ -11,7 +11,7 @@
     "subscriptions": "Подписки",
     "language": "Язык",
     "aboutUs": "О нас",
-    "termsAndConditions": "Условия и положения",
+    "termsAndConditions": "Правила использования",
     "toLogOut": "Выйти из аккаунта",
     "chooseService": "Выберите услугу",
     "typesOfServices": "Виды услуг",
@@ -78,8 +78,10 @@
     "arrivingTime": "Время прибытия",
     "buySubscription": "Подключите услугу!",
     "subServices": "Виды услуг",
-    "day":"gün",
-    "hour":"sagat"
+    "day":"день",
+    "hour":"час",
+    "order_count":"Общее количество заказов:",
+    "left":"Остаток:"
 
 
 

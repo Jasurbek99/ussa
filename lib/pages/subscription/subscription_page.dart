@@ -90,7 +90,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                 );
                               } else {
                                 Fluttertoast.showToast(
-                                  msg: 'You are already subscribed!',
+                                  msg: LocaleKeys.hasSubs.tr(),
                                   fontSize: 14,
                                 );
                               }

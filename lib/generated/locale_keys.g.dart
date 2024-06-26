@@ -83,4 +83,7 @@ abstract class LocaleKeys {
   static const subServices = "subServices";
   static const day = "day";
   static const hour = "hour";
+  static const orderCount = "order_count";
+  static const left = "left";
+  static const hasSubs = "has_subscription";
 }

@@ -8,10 +8,10 @@
     "notifications": "Bildirişler",
     "myCards": "Kartlarym",
     "personalInfo": "Şahsy maglumatlarym",
-    "subscriptions": "Abuna görnüşleri",
+    "subscriptions": "Nyrhnamalar",
     "language": "Dil",
-    "aboutUs": "Biz hakynda",
-    "termsAndConditions": "Howpsuzlyk düzgünleri",
+    "aboutUs": "Biz barada",
+    "termsAndConditions": "Ulanyş düzgünleri",
     "toLogOut": "Akkauntdan çykmak",
     "chooseService": "Hyzmaty saýlaň",
     "typesOfServices": "Hyzmat görnüşleri",
@@ -43,7 +43,7 @@
     "toAddCard": "Kart goşmak",
     "cardNumber": "Kartyň belgisi",
     "cardPeriod": "Kartyň möhleti",
-    "noSubscription": "Abuna ýok",
+    "noSubscription": "Nyrhnama ýok",
     "remainingTime": "Galan wagt",
     "myAccount": "Hasabym",
     "turkmen": "Türkmen",
@@ -58,7 +58,7 @@
     "pressAgainMesg":"Çykmak üçin ýene bir gezek basyň!",
     "declineOrderPreMsg":"Hakykatdan hem sargydy yatyrmak isleyanizmi?",
     "logOutPreMsg":"Hakykatdan hem ulgamdan çykmak isleyanizmi?",
-    "gotSubscription":"Siz abuna aldyňyz!",
+    "gotSubscription":"Siz nyrhnama aldyňyz!",
     "successLogin":"Siz içeri girdiňiz!",
     "successSignup":"Siz agza bolduňyz",
     "subscriptionCount":"Jemi {} gezek",
@@ -69,7 +69,7 @@
     "haveAccount":"Öň hasabyň barmy?",
     "forgotPassword":"Açar sözi unutdym?",
     "agreeWith" : "@:termsAndConditions bilen ylalaşýaryn",
-    "mySubscription": "Abuna",
+    "mySubscription": "Nyrhnamalar",
     "support":"Goldaw",
     "noAccount": "Hasabym ýok",
     "noNotification":"Bildiriş ýok",
@@ -78,7 +78,10 @@
     "buySubscription":"Hyzmaty birikdiriň!",
     "subServices":"Hyzmat görnüşleri",
     "day":"gün",
-    "hour":"sagat"
+    "hour":"sagat",
+    "order_count":"Jemi sargyt sany:",
+    "left":"Galany:",
+    "has_subscription":"Sizde eýýam nyrhnama bar"
 
 
 }
