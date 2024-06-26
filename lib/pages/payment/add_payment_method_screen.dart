@@ -20,7 +20,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
   bool _isExpiryDateValid = false;
   bool _isCvvValid = false;
   bool _isCardHolderNameValid = false;
-  final List<String> bankTypes = ['Rysgal Bank', 'Senagat Bank', 'Beylekiler'];
+  final List<String> bankTypes = ['Halk Bank', 'Senagat Bank', 'Beylekiler'];
   String? selectedBank;
 
   @override

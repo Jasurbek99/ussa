@@ -42,30 +42,22 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
             child: CustomAppBar(
               activeKey: activeKey,
               backgorundColor: AppColors.appWhite,
+              title: LocaleKeys.subscriptions.tr(),
             ),
           ),
           body: SingleChildScrollView(
             child: Column(
               children: [
-                Padding(
-                  padding: AppConstants()
-                      .setHPadding(26 * ratio)
-                      .copyWith(top: 20 * ratio),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        LocaleKeys.subscriptions.tr(),
-                        style: Fonts().s20w500(ratio),
-                      ),
-                      Text(
-                        AppConstants.dummyText,
-                        style: Fonts().s14w400(ratio),
-                      ),
-                    ],
-                  ),
-                ),
+                // Column(
+                //   mainAxisSize: MainAxisSize.min,
+                //   crossAxisAlignment: CrossAxisAlignment.start,
+                //   children: [
+                //     Text(
+                //       LocaleKeys.subscriptions.tr(),
+                //       style: Fonts().s20w500(ratio),
+                //     ),
+                //   ],
+                // ),
                 Gap(10 * ratio),
                 subProvider.isDataGetting
                     ? AnimatedLoader(text: LocaleKeys.onProcess.tr())

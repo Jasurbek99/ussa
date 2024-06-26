@@ -81,4 +81,6 @@ abstract class LocaleKeys {
   static const arrivingTime = "arrivingTime";
   static const buySubscription = "buySubscription";
   static const subServices = "subServices";
+  static const day = "day";
+  static const hour = "hour";
 }

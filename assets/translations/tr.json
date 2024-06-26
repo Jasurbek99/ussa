@@ -76,7 +76,9 @@
     "orderDetails":"Sargyt maglumatlary",
     "arrivingTime":"Gelmeli wagty",
     "buySubscription":"Hyzmaty birikdiriň!",
-    "subServices":"Hyzmat görnüşleri"
+    "subServices":"Hyzmat görnüşleri",
+    "day":"gün",
+    "hour":"sagat"
 
 
 }

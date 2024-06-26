@@ -27,10 +27,12 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
 
   Future<void> getFromGallery() async {
     final image = await picker.pickImage(source: ImageSource.gallery);
-    setState(() {
-      pickedFile = File(image!.path);
-      pickedFiles.add(pickedFile!);
-    });
+    if (image != null) {
+      setState(() {
+        pickedFile = File(image!.path);
+        pickedFiles.add(pickedFile!);
+      });
+    }
   }
 
   getFromCamera() async {

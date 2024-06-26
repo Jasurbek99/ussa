@@ -1,11 +1,14 @@
+import 'package:services_app/models/self_model.dart';
 import 'package:services_app/utils/resources.dart';
 
 class SubscriptionInfoWidget extends StatelessWidget {
   const SubscriptionInfoWidget({
     super.key,
     required this.isSubscribed,
+    required this.selfModel,
   });
   final bool isSubscribed;
+  final SelfModel? selfModel;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +55,9 @@ class SubscriptionInfoWidget extends StatelessWidget {
                           .copyWith(color: AppColors.appWhite),
                     ),
                     Text(
-                      isSubscribed ? '-' : LocaleKeys.buySubscription.tr(),
+                      isSubscribed
+                          ? selfModel!.subscription!.untilTime()
+                          : LocaleKeys.buySubscription.tr(),
                       style: Fonts()
                           .s14w400(ratio)
                           .copyWith(color: AppColors.appWhite),
