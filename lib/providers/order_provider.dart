@@ -168,7 +168,7 @@ class OrderProvider extends ChangeNotifier {
         log(orders.length.toString());
         log('orders got');
         for (var order in orders) {
-          if (order.status == 1 || order.status == 2) {
+          if (order.status == 1 || order.status == 2 || order.status == 3) {
             upcoming.add(order);
           } else if (order.status == 4) {
             completed.add(order);

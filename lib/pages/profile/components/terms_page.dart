@@ -1,3 +1,4 @@
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:services_app/utils/resources.dart';
 
 class TermsPage extends StatelessWidget {
@@ -23,11 +24,10 @@ class TermsPage extends StatelessWidget {
           child: Column(
             children: [
               Gap(10 * ratio),
-              Text(
-                AppConstants.dummyText * 10,
-                textAlign: TextAlign.justify,
-                style: Fonts().s16w400(ratio),
-              ),
+              HtmlWidget(Provider.of<SubscriptionProvider>(context)
+                      .getPrivacyText(context.locale.languageCode)
+                  //privacy['tk'] ?? "",
+                  ),
               Gap(20 * ratio),
             ],
           ),

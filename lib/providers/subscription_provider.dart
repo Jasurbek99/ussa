@@ -6,10 +6,25 @@ class SubscriptionProvider extends ChangeNotifier {
   bool isDataGetting = false;
   bool? isSubscribed = false;
   bool isBuyingSubscription = false;
-
+  Map<String, dynamic> privacy = {}, aboutUs = {};
   getUserData() async {
     var prefs = await SharedPreferences.getInstance();
     isSubscribed = prefs.getBool(AppConstants.isSubscribedKey);
+  }
+
+  String getPrivacyText(String loc) {
+    log(loc);
+    if (loc == "tr") loc = "tk";
+
+    String t = privacy[loc] ?? "";
+    return t;
+  }
+
+  String getAboutUsText(String loc) {
+    log(loc);
+    if (loc == "tr") loc = "tk";
+    String t = aboutUs[loc] ?? "";
+    return t;
   }
 
   getSubscriptions() async {
@@ -38,6 +53,50 @@ class SubscriptionProvider extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  getAboutUs() async {
+    try {
+      isDataGetting = true;
+      var headers = {'Authorization': AppConstants.bearerToken};
+      var response = await dio.request(
+        '${AppConstants.hostAPI}/about/by-user',
+        options: Options(
+          method: 'GET',
+          headers: headers,
+        ),
+      );
+      if (response.statusCode == 200) {
+        notifyListeners();
+        aboutUs = response.data["content"];
+      }
+    } on DioException catch (e) {
+      log('get about us() error: ${e.error}');
+      notifyListeners();
+    }
+    return {};
+  }
+
+  getPrivacy() async {
+    try {
+      isDataGetting = true;
+      var headers = {'Authorization': AppConstants.bearerToken};
+      var response = await dio.request(
+        '${AppConstants.hostAPI}privacy/by-user',
+        options: Options(
+          method: 'GET',
+          headers: headers,
+        ),
+      );
+      if (response.statusCode == 200) {
+        notifyListeners();
+        privacy = response.data["content"];
+      }
+    } on DioException catch (e) {
+      log('get privacy()  error: ${e.error}');
+      notifyListeners();
+    }
+    return {};
   }
 
   Future<Response?> buySubscription(
