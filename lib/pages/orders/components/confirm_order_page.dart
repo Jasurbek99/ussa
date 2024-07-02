@@ -77,7 +77,8 @@ class ConfirmOrderPage extends StatelessWidget {
                           (route) => false);
                     });
                     return AlertDialog(
-                      content: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
+                      content: AnimatedLoader(
+                          text: AppLocalizations.of(context)!.onProcess),
                     );
                   },
                 );

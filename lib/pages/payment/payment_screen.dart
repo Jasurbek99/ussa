@@ -40,7 +40,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         backgroundColor: AppColors.orderBackground,
         appBar: AppBar(
           backgroundColor: AppColors.appWhite,
-          title: Text(LocaleKeys.myCards.tr()),
+          title: Text(AppLocalizations.of(context)!.myCards),
           actions: [
             // IconButton(
             //   onPressed: () {
@@ -77,7 +77,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
                   Gap(10 * ratio),
                   Text(
-                    LocaleKeys.noCard.tr(),
+                    AppLocalizations.of(context)!.noCard,
                     style: Fonts().s18w500(ratio),
                   ),
                 ],
@@ -113,7 +113,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 AppConstants().setBottomPadding(30 * ratio),
                             child: CustomButton(
                               isFilled: true,
-                              label: LocaleKeys.toContinue.tr(),
+                              label: AppLocalizations.of(context)!.toContinue,
                               onTap: () {
                                 if (selectedCartIndex != null) {
                                   showDialog(
@@ -148,7 +148,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                       });
                                       return AlertDialog(
                                         content: AnimatedLoader(
-                                            text: LocaleKeys.onProcess.tr()),
+                                            text: AppLocalizations.of(context)!
+                                                .onProcess),
                                       );
                                     },
                                   );

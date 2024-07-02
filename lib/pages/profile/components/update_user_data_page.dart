@@ -60,7 +60,7 @@ class _UpdateUserDataPageState extends State<UpdateUserDataPage> {
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             title: Text(
-              LocaleKeys.personalInfo.tr(),
+              AppLocalizations.of(context)!.personalInfo,
               style: Fonts().s20w500(ratio),
             )),
         body: SingleChildScrollView(
@@ -71,19 +71,20 @@ class _UpdateUserDataPageState extends State<UpdateUserDataPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CustomTextField(
-                    label: LocaleKeys.phoneNumber.tr().toUpperCase(),
+                    label:
+                        AppLocalizations.of(context)!.phoneNumber.toUpperCase(),
                     controller: phoneController,
                     inputType: TextInputType.number,
                   ),
                   Gap(20 * ratio),
                   CustomTextField(
-                    label: LocaleKeys.fullName.tr().toUpperCase(),
+                    label: AppLocalizations.of(context)!.fullName.toUpperCase(),
                     controller: nameController,
                     inputType: TextInputType.name,
                   ),
                   Gap(20 * ratio),
                   CustomTextField(
-                    label: LocaleKeys.address.tr().toUpperCase(),
+                    label: AppLocalizations.of(context)!.address.toUpperCase(),
                     controller: addressController,
                     inputType: TextInputType.name,
                   ),
@@ -93,7 +94,7 @@ class _UpdateUserDataPageState extends State<UpdateUserDataPage> {
                 padding: AppConstants().setVPadding(20 * ratio),
                 child: CustomButton(
                   isFilled: true,
-                  label: LocaleKeys.toContinue.tr(),
+                  label: AppLocalizations.of(context)!.toContinue,
                   onTap: () {
                     var phone = phoneController.text;
                     UserModel user = UserModel(
@@ -111,7 +112,8 @@ class _UpdateUserDataPageState extends State<UpdateUserDataPage> {
                           ShowSuccessPage(
                             successMessage:
                                 'Personal information has been updated successfully!',
-                            buttonLabel: LocaleKeys.toContinue.tr(),
+                            buttonLabel:
+                                AppLocalizations.of(context)!.toContinue,
                           ),
                         ),
                       );

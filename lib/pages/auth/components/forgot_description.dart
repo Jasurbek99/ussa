@@ -12,7 +12,7 @@ class ForgotDescription extends StatelessWidget {
         Gap(10 * ratio),
         Expanded(
           child: Text(
-            LocaleKeys.forgotPasswordMsg.tr(),
+            AppLocalizations.of(context)!.forgotPasswordMsg,
             style: Fonts().s12w400(ratio),
           ),
         ),

@@ -21,7 +21,7 @@ class DeclineButton extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            LocaleKeys.toDecline.tr(),
+            AppLocalizations.of(context)!.toDecline,
             style: Fonts().s16w500(ratio).copyWith(color: AppColors.errorColor),
           ),
         ),

@@ -13,7 +13,7 @@ class TermsPage extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          LocaleKeys.termsAndConditions.tr(),
+          AppLocalizations.of(context)!.termsAndConditions,
           style: Fonts().s20w500(ratio),
         ),
       ),

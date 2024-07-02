@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:services_app/generated/app_localizations.dart';
 import 'package:services_app/utils/resources.dart';
 
 class MainPage extends StatefulWidget {
@@ -103,7 +104,7 @@ class _MainPageState extends State<MainPage> {
               final isExitWorning = difference >= const Duration(seconds: 2);
               timeBackPressed = DateTime.now();
               if (isExitWorning) {
-                final message = LocaleKeys.pressAgainMesg.tr();
+                final message = AppLocalizations.of(context)!.pressAgainMesg;
                 Fluttertoast.showToast(
                   msg: message,
                   fontSize: 14,

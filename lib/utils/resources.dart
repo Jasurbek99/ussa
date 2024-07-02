@@ -73,7 +73,7 @@ export 'package:services_app/pages/auth/components/auth_fromfield.dart';
 export 'package:services_app/pages/auth/components/new_password_page.dart';
 export 'package:services_app/pages/subscription/subscription_page.dart';
 export 'package:flutter/services.dart';
-export 'package:services_app/generated/locale_keys.g.dart';
+export 'package:flutter_gen/gen_l10n/app_localizations.dart';
 export 'package:services_app/pages/payment/components/input_formatters.dart';
 export 'package:services_app/pages/auth/components/otp_widget.dart';
 export 'package:firebase_core/firebase_core.dart';

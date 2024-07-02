@@ -16,7 +16,7 @@ class _CompletedOrdersPageState extends State<CompletedOrdersPage> {
   }
 
   getOrders() async {
-    Provider.of<OrderProvider>(context, listen: false).getOrders();
+    Provider.of<OrderProvider>(context, listen: false).getOrders(status: "4");
   }
 
   @override

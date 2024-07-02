@@ -52,23 +52,23 @@ class OrderDetailsCard extends StatelessWidget {
                     height: 60 * ratio,
                   ),
             OrderDetailTile(
-              title: LocaleKeys.service.tr(),
+              title: AppLocalizations.of(context)!.service,
               desc: order.services[0].ru,
             ),
             Gap(26 * ratio),
             OrderDetailTile(
-              title: LocaleKeys.category.tr(),
+              title: AppLocalizations.of(context)!.category,
               desc: order.services[0].ru,
             ),
             Gap(26 * ratio),
             OrderDetailTile(
-              title: LocaleKeys.dateAndTime.tr(),
+              title: AppLocalizations.of(context)!.dateAndTime,
               desc:
                   '${DateFormat("dd MMMM, yyyy", 'ru_RU').format(order.date)} | ${order.time.substring(0, 5)}',
             ),
             // Gap(26 * ratio),
             // OrderDetailTile(
-            //     title: LocaleKeys.duration.tr(),
+            //     title: AppLocalizations.of(context)!.duration,
             //     desc: order.timeDuration != null
             //         ? '${order.timeDuration} sagat'
             //         : '-'),
@@ -132,7 +132,7 @@ class OrderDetailsCard extends StatelessWidget {
                 ),
                 SizedBox(height: 16.0 * ratio),
                 Text(
-                  LocaleKeys.declineOrderPreMsg.tr(),
+                  AppLocalizations.of(context)!.declineOrderPreMsg,
                   textAlign: TextAlign.center,
                   style: Fonts().s16w500(ratio),
                 ),
@@ -155,7 +155,7 @@ class OrderDetailsCard extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            LocaleKeys.no.tr(),
+                            AppLocalizations.of(context)!.no,
                             style: Fonts().s14w500(ratio).copyWith(
                                   color: AppColors.errorColor,
                                 ),
@@ -180,7 +180,7 @@ class OrderDetailsCard extends StatelessWidget {
                             color: AppColors.activeColor),
                         child: Center(
                           child: Text(
-                            LocaleKeys.yes.tr(),
+                            AppLocalizations.of(context)!.yes,
                             style: Fonts()
                                 .s14w500(ratio)
                                 .copyWith(color: AppColors.appWhite),

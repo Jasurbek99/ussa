@@ -20,7 +20,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          LocaleKeys.personalInfo.tr(),
+          AppLocalizations.of(context)!.personalInfo,
           style: Fonts().s20w500(ratio),
         ),
         actions: authProvider.isLoggedIn == true
@@ -55,7 +55,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
                 ),
                 Gap(10 * ratio),
                 Text(
-                  LocaleKeys.noAccount.tr(),
+                  AppLocalizations.of(context)!.noAccount,
                   style: Fonts().s18w500(ratio),
                 ),
               ],
@@ -64,20 +64,21 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
               children: [
                 PersonalInfoTile(
                   ratio: ratio,
-                  label: LocaleKeys.phoneNumber.tr().toUpperCase(),
+                  label:
+                      AppLocalizations.of(context)!.phoneNumber.toUpperCase(),
                   text: authProvider.selfDetails!.phone,
                   isPhone: true,
                 ),
                 Gap(20 * ratio),
                 PersonalInfoTile(
                   ratio: ratio,
-                  label: LocaleKeys.fullName.tr().toUpperCase(),
+                  label: AppLocalizations.of(context)!.fullName.toUpperCase(),
                   text: authProvider.selfDetails!.name,
                 ),
                 Gap(20 * ratio),
                 PersonalInfoTile(
                   ratio: ratio,
-                  label: LocaleKeys.address.tr().toUpperCase(),
+                  label: AppLocalizations.of(context)!.address.toUpperCase(),
                   text: authProvider.selfDetails!.address,
                 ),
               ],

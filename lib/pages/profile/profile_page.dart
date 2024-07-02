@@ -1,3 +1,5 @@
+import 'package:flutter/scheduler.dart';
+import 'package:services_app/providers/settings_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -9,7 +11,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   // final String _dialogResult = 'No result';
-  late List<String> itemLabels;
+  late List<String> itemLabels = [];
   final List<String> iconAssets = [
     'assets/icons/notification.svg',
     'assets/icons/payment.svg',
@@ -33,24 +35,51 @@ class _ProfilePageState extends State<ProfilePage> {
   ];
 
   setItemLabels() {
-    setState(() {
-      itemLabels = [
-        LocaleKeys.notifications.tr(),
-        LocaleKeys.myCards.tr(),
-        LocaleKeys.personalInfo.tr(),
-        LocaleKeys.subscriptions.tr(),
-        LocaleKeys.language.tr(),
-        LocaleKeys.aboutUs.tr(),
-        LocaleKeys.termsAndConditions.tr(),
-        LocaleKeys.toLogOut.tr(),
-      ];
-    });
+    itemLabels = [
+      AppLocalizations.of(context)!.notifications,
+      AppLocalizations.of(context)!.myCards,
+      AppLocalizations.of(context)!.personalInfo,
+      AppLocalizations.of(context)!.subscriptions,
+      AppLocalizations.of(context)!.language,
+      AppLocalizations.of(context)!.aboutUs,
+      AppLocalizations.of(context)!.termsAndConditions,
+      AppLocalizations.of(context)!.toLogOut,
+    ];
+    setState(() {});
   }
 
   @override
   void initState() {
-    setItemLabels();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
+      await Future.delayed(const Duration(milliseconds: 100));
+      setItemLabels();
+    });
+
     super.initState();
+  }
+
+  String itemName(index) {
+    switch (index) {
+      case 0:
+        return AppLocalizations.of(context)!.notifications;
+      case 1:
+        return AppLocalizations.of(context)!.myCards;
+      case 2:
+        return AppLocalizations.of(context)!.personalInfo;
+      case 3:
+        return AppLocalizations.of(context)!.subscriptions;
+      case 4:
+        return AppLocalizations.of(context)!.language;
+      case 5:
+        return AppLocalizations.of(context)!.aboutUs;
+      case 6:
+        return AppLocalizations.of(context)!.termsAndConditions;
+      case 7:
+        return AppLocalizations.of(context)!.toLogOut;
+
+      default:
+        return "";
+    }
   }
 
   @override
@@ -64,7 +93,7 @@ class _ProfilePageState extends State<ProfilePage> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          LocaleKeys.myAccount.tr(),
+          AppLocalizations.of(context)!.myAccount,
           style: Fonts().s20w500(ratio),
         ),
       ),
@@ -75,13 +104,14 @@ class _ProfilePageState extends State<ProfilePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SectionHeader(title: LocaleKeys.mySubscription.tr()),
+              SectionHeader(
+                  title: AppLocalizations.of(context)!.mySubscription),
               Gap(6 * ratio),
               SubscriptionInfoWidget(
                 isSubscribed: (authProvider.selfDetails != null &&
                     authProvider.selfDetails!.subscription != null),
               ),
-              SectionHeader(title: LocaleKeys.myAccount.tr()),
+              SectionHeader(title: AppLocalizations.of(context)!.myAccount),
               Gap(10 * ratio),
               ListView.builder(
                 shrinkWrap: true,
@@ -90,13 +120,10 @@ class _ProfilePageState extends State<ProfilePage> {
                 itemBuilder: (context, index) {
                   return ProfilePageItem(
                     iconAsset: iconAssets[index],
-                    label: itemLabels[index],
+                    label: itemName(index), //itemLabels[index],
                     onTap: index == 4
                         ? () async {
-                            await _langDialog(ratio, activeKey)
-                                .then((value) => setState(() {
-                                      setItemLabels();
-                                    }));
+                            await _langDialog(ratio, activeKey);
                           }
                         : () {
                             activeKey.currentState!.push(
@@ -110,7 +137,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 },
               ),
               Gap(10 * ratio),
-              SectionHeader(title: LocaleKeys.support.tr()),
+              SectionHeader(title: AppLocalizations.of(context)!.support),
               Gap(10 * ratio),
               ListView.builder(
                 shrinkWrap: true,
@@ -125,9 +152,9 @@ class _ProfilePageState extends State<ProfilePage> {
                         : iconAssets[index + 5],
                     label: (index + 5 == itemLabels.length - 1)
                         ? (authProvider.isLoggedIn == true)
-                            ? itemLabels[index + 5]
-                            : LocaleKeys.signUp.tr()
-                        : itemLabels[index + 5],
+                            ? itemName(index + 5)
+                            : AppLocalizations.of(context)!.signUp
+                        : itemName(index + 5),
                     onTap: () {
                       (index + 5 == itemLabels.length - 1)
                           ? (authProvider.isLoggedIn != true)
@@ -195,7 +222,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 SizedBox(height: 16.0 * ratio),
                 Text(
-                  LocaleKeys.logOutPreMsg.tr(),
+                  AppLocalizations.of(context)!.logOutPreMsg,
                   textAlign: TextAlign.center,
                   style: Fonts().s16w500(ratio),
                 ),
@@ -218,7 +245,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                         child: Center(
                           child: Text(
-                            LocaleKeys.no.tr(),
+                            AppLocalizations.of(context)!.no,
                             style: Fonts().s14w500(ratio).copyWith(
                                   color: AppColors.errorColor,
                                 ),
@@ -249,7 +276,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             color: AppColors.activeColor),
                         child: Center(
                           child: Text(
-                            LocaleKeys.yes.tr(),
+                            AppLocalizations.of(context)!.yes,
                             style: Fonts()
                                 .s14w500(ratio)
                                 .copyWith(color: AppColors.appWhite),
@@ -277,7 +304,7 @@ class _ProfilePageState extends State<ProfilePage> {
             borderRadius: BorderRadius.circular(8),
           ),
           title: Text(
-            LocaleKeys.chooseLang.tr(),
+            AppLocalizations.of(context)!.chooseLang,
             style: Fonts().s20w600(ratio),
           ),
           content: SingleChildScrollView(
@@ -287,20 +314,31 @@ class _ProfilePageState extends State<ProfilePage> {
                 GestureDetector(
                   onTap: () {
                     // Change language to Russian
-                    context
-                        .setLocale(context.supportedLocales[1])
+                    Provider.of<SettingsProvider>(context, listen: false)
+                        .changeLanguage("ru")
                         .then((value) {
                       Navigator.pop(context);
                       // activeKey.currentState!.pushAndRemoveUntil(
                       //     RouterHelper()
                       //         .getRouteBuilder(context, const ProfilePage()),
                       //     (route) => route.isFirst);
-                    });
+                    }).then(
+                      (value) {
+                        setState(
+                          () {
+                            setItemLabels();
+                          },
+                        );
+                      },
+                    );
                   },
                   child: Text(
-                    LocaleKeys.russian.tr(),
+                    AppLocalizations.of(context)!.russian,
                     style: Fonts().s16w400(ratio).copyWith(
-                        color: context.locale.toString().contains('ru')
+                        color: Provider.of<SettingsProvider>(context,
+                                        listen: false)
+                                    .localeCode ==
+                                'ru'
                             ? AppColors.activeColor
                             : null),
                   ),
@@ -309,8 +347,8 @@ class _ProfilePageState extends State<ProfilePage> {
                 GestureDetector(
                   onTap: () {
                     // Change language to Turkmen
-                    context
-                        .setLocale(context.supportedLocales[2])
+                    Provider.of<SettingsProvider>(context, listen: false)
+                        .changeLanguage("tr")
                         .then((value) {
                       Navigator.pop(context);
                       // activeKey.currentState!.pushAndRemoveUntil(
@@ -318,11 +356,19 @@ class _ProfilePageState extends State<ProfilePage> {
                       //         .getRouteBuilder(context, const ProfilePage()),
                       //     (route) => route.isFirst);
                     });
+                    setState(
+                      () {
+                        setItemLabels();
+                      },
+                    );
                   },
                   child: Text(
-                    LocaleKeys.turkmen.tr(),
+                    AppLocalizations.of(context)!.turkmen,
                     style: Fonts().s16w400(ratio).copyWith(
-                        color: context.locale.toString().contains('tr')
+                        color: Provider.of<SettingsProvider>(context,
+                                        listen: false)
+                                    .localeCode ==
+                                ('tr')
                             ? AppColors.activeColor
                             : null),
                   ),

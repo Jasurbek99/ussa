@@ -42,7 +42,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
             child: CustomAppBar(
               activeKey: activeKey,
               backgorundColor: AppColors.appWhite,
-              title: LocaleKeys.subscriptions.tr(),
+              title: AppLocalizations.of(context)!.subscriptions,
             ),
           ),
           body: SingleChildScrollView(
@@ -53,14 +53,15 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 //   crossAxisAlignment: CrossAxisAlignment.start,
                 //   children: [
                 //     Text(
-                //       LocaleKeys.subscriptions.tr(),
+                //       AppLocalizations.of(context)!.subscriptions,
                 //       style: Fonts().s20w500(ratio),
                 //     ),
                 //   ],
                 // ),
                 Gap(10 * ratio),
                 subProvider.isDataGetting
-                    ? AnimatedLoader(text: LocaleKeys.onProcess.tr())
+                    ? AnimatedLoader(
+                        text: AppLocalizations.of(context)!.onProcess)
                     : ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -90,7 +91,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                 );
                               } else {
                                 Fluttertoast.showToast(
-                                  msg: LocaleKeys.hasSubs.tr(),
+                                  msg: AppLocalizations.of(context)!.hasSubs,
                                   fontSize: 14,
                                 );
                               }

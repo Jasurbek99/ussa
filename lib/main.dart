@@ -1,9 +1,14 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:services_app/generated/app_localizations.dart';
 import 'package:services_app/providers/connectivity_service.dart';
 import 'package:services_app/providers/selection_provider.dart';
 import 'package:services_app/utils/notification_services.dart';
 import 'package:services_app/utils/resources.dart';
 import 'package:services_app/widgets/connectivity_aware_page.dart';
+
+import 'providers/settings_provider.dart';
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   log('Handling a background message: ${message.messageId}');
@@ -11,7 +16,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await EasyLocalization.ensureInitialized();
+  await Hive.initFlutter();
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await NotificationServices().isRefreshToken();
@@ -19,15 +25,29 @@ void main() async {
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
-    EasyLocalization(
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('ru', 'RU'),
-        Locale('tr'),
+    // EasyLocalization(
+    //   supportedLocales: const [
+    //     Locale('en', 'US'),
+    //     Locale('ru', 'RU'),
+    //     Locale('tr'),
+    //   ],
+    //   path: 'assets/translations',
+    //   fallbackLocale: const Locale('tr'),
+    //   startLocale: const Locale('tr'),
+    //   child:
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ServiceProvider()),
+        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
+        ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
+        ChangeNotifierProvider(create: (_) => UserDetailsProvider()),
+        ChangeNotifierProvider(create: (_) => OrderProvider()),
+        ChangeNotifierProvider(create: (_) => ConnectivityService()),
+        ChangeNotifierProvider(create: (_) => SelectionProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
-      path: 'assets/translations',
-      fallbackLocale: const Locale('tr'),
-      startLocale: const Locale('tr'),
       child: MyApp(
         isOnboardingDone: isOnboardingDone,
       ),
@@ -44,46 +64,36 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ServiceProvider()),
-        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
-        ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
-        ChangeNotifierProvider(create: (_) => UserDetailsProvider()),
-        ChangeNotifierProvider(create: (_) => OrderProvider()),
-        ChangeNotifierProvider(create: (_) => ConnectivityService()),
-        ChangeNotifierProvider(create: (_) => SelectionProvider()),
-      ],
-      child: MaterialApp(
-        title: 'Ussa',
-        localizationsDelegates: [
-          ...context.localizationDelegates,
-          TkCupertinoLocalization.delegate,
-          TkMaterialLocalization.delegate,
-        ],
-        supportedLocales: const [
-          Locale('en', 'US'),
-          Locale('ru', 'RU'),
-          Locale('tr'),
-        ],
-        locale: context.locale,
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0x000064d2),
-            primary: const Color(0x000064d2),
-          ),
-          textSelectionTheme: TextSelectionThemeData(
-            selectionColor: AppColors.activeColor.withOpacity(.5),
-            cursorColor: Colors.black,
-            selectionHandleColor: AppColors.activeColor.withOpacity(.5),
-          ),
-          useMaterial3: true,
+    return MaterialApp(
+      title: 'Ussa',
+      locale: Locale(Provider.of<SettingsProvider>(context).localeCode),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      // localizationsDelegates: [
+      //   ...context.localizationDelegates,
+      //   TkCupertinoLocalization.delegate,
+      //   TkMaterialLocalization.delegate,
+      // ],
+      // supportedLocales: const [
+      //   Locale('en', 'US'),
+      //   Locale('ru', 'RU'),
+      //   Locale('tr'),
+      // ],
+      // locale: context.locale,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0x000064d2),
+          primary: const Color(0x000064d2),
         ),
-        home: const ConnectivityAwarePage(),
+        textSelectionTheme: TextSelectionThemeData(
+          selectionColor: AppColors.activeColor.withOpacity(.5),
+          cursorColor: Colors.black,
+          selectionHandleColor: AppColors.activeColor.withOpacity(.5),
+        ),
+        useMaterial3: true,
       ),
+      home: const ConnectivityAwarePage(),
     );
   }
 }

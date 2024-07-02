@@ -14,7 +14,7 @@ class NoInternetPage extends StatelessWidget {
             const Icon(Icons.wifi_off, size: 100, color: Colors.grey),
             const SizedBox(height: 20),
             Text(
-              LocaleKeys.noInternet.tr(),
+              AppLocalizations.of(context)!.noInternet,
               style: Fonts().s20w700(ratio),
               textAlign: TextAlign.center,
             ),

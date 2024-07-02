@@ -92,8 +92,8 @@ class _AuthPageState extends State<AuthPage> {
                       .copyWith(bottom: 25 * ratio),
                   child: Text(
                     isLogIn
-                        ? LocaleKeys.toLogIn.tr()
-                        : LocaleKeys.toSignUp.tr(),
+                        ? AppLocalizations.of(context)!.toLogIn
+                        : AppLocalizations.of(context)!.toSignUp,
                     style: Fonts().s30w500(ratio),
                   ),
                 ),
@@ -132,7 +132,7 @@ class _AuthPageState extends State<AuthPage> {
                       ),
                 CustomButton(
                   isFilled: true,
-                  label: LocaleKeys.toContinue.tr(),
+                  label: AppLocalizations.of(context)!.toContinue,
                   onTap: () {
                     var newUser = UserModel(
                         id: 0, //here we don't use this
@@ -145,7 +145,8 @@ class _AuthPageState extends State<AuthPage> {
                     log(checkInputs(provider).toString());
                     if (!isLogIn && checkInputs(provider) == false) {
                       setState(() {
-                        errorMessage = LocaleKeys.wentWrongMsg.tr();
+                        errorMessage =
+                            AppLocalizations.of(context)!.wentWrongMsg;
                       });
                     }
                     if (!isLogIn && checkInputs(provider) == true) {
@@ -172,19 +173,22 @@ class _AuthPageState extends State<AuthPage> {
                           .then((response) {
                         if (response!.statusCode == 400) {
                           setState(() {
-                            errorMessage = LocaleKeys.authErrorMsg.tr();
+                            errorMessage =
+                                AppLocalizations.of(context)!.authErrorMsg;
                           });
                         } else if (response.statusCode == 200) {
                           Fluttertoast.showToast(
-                            msg: LocaleKeys.successLogin.tr(),
+                            msg: AppLocalizations.of(context)!.successLogin,
                             fontSize: 18,
                           );
                           activeKey.currentState!.pushReplacement(
                             RouterHelper().getRouteBuilder(
                               context,
                               ShowSuccessPage(
-                                successMessage: LocaleKeys.successLogin.tr(),
-                                buttonLabel: LocaleKeys.toContinue.tr(),
+                                successMessage:
+                                    AppLocalizations.of(context)!.successLogin,
+                                buttonLabel:
+                                    AppLocalizations.of(context)!.toContinue,
                               ),
                             ),
                           );
@@ -215,8 +219,8 @@ class _AuthPageState extends State<AuthPage> {
                     !isPasswordForgotten
                         ? Text(
                             isLogIn
-                                ? LocaleKeys.dontHaveAccount.tr()
-                                : LocaleKeys.haveAccount.tr(),
+                                ? AppLocalizations.of(context)!.dontHaveAccount
+                                : AppLocalizations.of(context)!.haveAccount,
                             style: Fonts().s12w400(ratio),
                           )
                         : const SizedBox(),
@@ -230,8 +234,8 @@ class _AuthPageState extends State<AuthPage> {
                       },
                       child: Text(
                         isLogIn
-                            ? LocaleKeys.signUp.tr()
-                            : LocaleKeys.logIn.tr(),
+                            ? AppLocalizations.of(context)!.signUp
+                            : AppLocalizations.of(context)!.logIn,
                         style: Fonts()
                             .s12w500(ratio)
                             .copyWith(color: AppColors.activeColor),
@@ -253,7 +257,7 @@ class _AuthPageState extends State<AuthPage> {
                               });
                             },
                             child: Text(
-                              LocaleKeys.logIn.tr(),
+                              AppLocalizations.of(context)!.logIn,
                               style: Fonts()
                                   .s12w500(ratio)
                                   .copyWith(color: AppColors.activeColor),

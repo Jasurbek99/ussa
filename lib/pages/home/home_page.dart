@@ -1,6 +1,8 @@
 import 'package:services_app/pages/home/components/sub_services_page.dart';
 import 'package:services_app/utils/resources.dart';
 
+import '../../providers/settings_provider.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -39,9 +41,9 @@ class _HomePageState extends State<HomePage>
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
     final authProvider = context.read<AuthProvider>();
-    var langCode = context.locale.languageCode == 'tr'
+    var langCode = Provider.of<SettingsProvider>(context).localeCode == 'tr'
         ? 'tk'
-        : context.locale.languageCode;
+        : Provider.of<SettingsProvider>(context).localeCode;
     return Consumer<ServiceProvider>(
       builder: (context, provider, child) {
         return Scaffold(
@@ -52,7 +54,8 @@ class _HomePageState extends State<HomePage>
           ),
           body: provider.isServicesGetting
               ? Center(
-                  child: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
+                  child: AnimatedLoader(
+                      text: AppLocalizations.of(context)!.onProcess),
                 )
               : SingleChildScrollView(
                   child: Padding(
@@ -62,7 +65,7 @@ class _HomePageState extends State<HomePage>
                       children: [
                         // Gap(20 * ratio),
                         Text(
-                          LocaleKeys.chooseService.tr(),
+                          AppLocalizations.of(context)!.chooseService,
                           style: Fonts().s20w600(ratio),
                         ),
                         GridView.builder(

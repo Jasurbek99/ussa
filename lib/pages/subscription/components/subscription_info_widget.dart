@@ -1,4 +1,4 @@
-import 'package:services_app/utils/resources.dart';
+import '../../../utils/resources.dart';
 
 class SubscriptionInfoWidget extends StatelessWidget {
   const SubscriptionInfoWidget({
@@ -48,7 +48,7 @@ class SubscriptionInfoWidget extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              "${LocaleKeys.remainingTime.tr()}:",
+                              "${AppLocalizations.of(context)!.remainingTime}:",
                               style: Fonts()
                                   .s14w500(ratio)
                                   .copyWith(color: AppColors.appWhite),
@@ -57,8 +57,9 @@ class SubscriptionInfoWidget extends StatelessWidget {
                               width: 20,
                             ),
                             Text(
-                              authProvider.selfDetails!.subscription!
-                                  .untilTime(),
+                              authProvider.selfDetails!.subscription!.untilTime(
+                                  AppLocalizations.of(context)!.day,
+                                  AppLocalizations.of(context)!.hour),
                               style: Fonts()
                                   .s14w400(ratio)
                                   .copyWith(color: AppColors.appWhite),
@@ -66,13 +67,13 @@ class SubscriptionInfoWidget extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          "${LocaleKeys.orderCount.tr()}  ${authProvider.selfDetails!.subscription!.count}",
+                          "${AppLocalizations.of(context)!.orderCount}  ${authProvider.selfDetails!.subscription!.count}",
                           style: Fonts()
                               .s14w400(ratio)
                               .copyWith(color: AppColors.appWhite),
                         ),
                         Text(
-                          "${LocaleKeys.left.tr()}  ${authProvider.selfDetails!.subscription!.count - authProvider.selfDetails!.subscription!.amountOfUse}",
+                          "${AppLocalizations.of(context)!.left}  ${authProvider.selfDetails!.subscription!.count - authProvider.selfDetails!.subscription!.amountOfUse}",
                           style: Fonts()
                               .s14w400(ratio)
                               .copyWith(color: AppColors.appWhite),
@@ -87,13 +88,13 @@ class SubscriptionInfoWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              LocaleKeys.noSubscription.tr(),
+                              AppLocalizations.of(context)!.noSubscription,
                               style: Fonts()
                                   .s14w500(ratio)
                                   .copyWith(color: AppColors.appWhite),
                             ),
                             Text(
-                              LocaleKeys.buySubscription.tr(),
+                              AppLocalizations.of(context)!.buySubscription,
                               style: Fonts()
                                   .s14w400(ratio)
                                   .copyWith(color: AppColors.appWhite),

@@ -38,7 +38,7 @@ class SubscriptionModel {
         amountOfUse: json['amount_of_use'] ?? 0,
         endDate: json['subscription_end_date'] ?? "");
   }
-  String untilTime() {
+  String untilTime(String day, String hour) {
     final DateFormat format = DateFormat('dd-MM-yyyy HH:mm:ss');
     final DateTime targetDate = format.parse(endDate);
     final DateTime now = DateTime.now();
@@ -46,6 +46,6 @@ class SubscriptionModel {
 
     final int days = difference.inDays;
     final int hours = difference.inHours % 24;
-    return "$days ${LocaleKeys.day.tr()} $hours ${LocaleKeys.hour.tr()}";
+    return "$days $day $hours $hour";
   }
 }

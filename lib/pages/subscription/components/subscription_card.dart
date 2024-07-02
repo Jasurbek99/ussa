@@ -59,7 +59,8 @@ class SubscriptionCard extends StatelessWidget {
                               .copyWith(color: AppColors.activeColor),
                         ),
                         Text(
-                          LocaleKeys.subscriptionCount
+                          AppLocalizations.of(context)!
+                              .subscriptionCount
                               .tr(args: [subscription.count.toString()]),
                           style: Fonts()
                               .s12w600(ratio)

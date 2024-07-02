@@ -82,7 +82,7 @@ class SubscriptionProvider extends ChangeNotifier {
       isDataGetting = true;
       var headers = {'Authorization': AppConstants.bearerToken};
       var response = await dio.request(
-        '${AppConstants.hostAPI}privacy/by-user',
+        '${AppConstants.hostAPI}/privacy/by-user',
         options: Options(
           method: 'GET',
           headers: headers,

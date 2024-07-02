@@ -41,7 +41,7 @@ class _SubServicesPageState extends State<SubServicesPage> {
         child: CustomAppBar(
           activeKey: activeKey,
           backgorundColor: AppColors.appWhite,
-          title: LocaleKeys.subServices.tr(),
+          title: AppLocalizations.of(context)!.subServices,
         ),
       ),
       body: Column(
@@ -108,7 +108,7 @@ class _SubServicesPageState extends State<SubServicesPage> {
             padding: AppConstants().setVPadding(14 * ratio),
             child: CustomButton(
               isFilled: true,
-              label: LocaleKeys.toContinue.tr(),
+              label: AppLocalizations.of(context)!.toContinue,
               onTap: () {
                 List<int> serviceIds = selectionProvider.selectedItems;
                 if (!serviceIds.contains(widget.parentId)) {

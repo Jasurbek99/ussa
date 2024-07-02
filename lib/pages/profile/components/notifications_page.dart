@@ -12,7 +12,7 @@ class NotificationsPage extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          LocaleKeys.notifications.tr(),
+          AppLocalizations.of(context)!.notifications,
           style: Fonts().s20w500(ratio),
         ),
       ),
@@ -28,7 +28,7 @@ class NotificationsPage extends StatelessWidget {
           ),
           Gap(10 * ratio),
           Text(
-            LocaleKeys.noNotification.tr(),
+            AppLocalizations.of(context)!.noNotification,
             style: Fonts().s18w500(ratio),
           ),
         ],

@@ -90,12 +90,13 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
         child: CustomAppBar(
           activeKey: activeKey,
           backgorundColor: AppColors.appWhite,
-          title: LocaleKeys.orderDetails.tr(),
+          title: AppLocalizations.of(context)!.orderDetails,
         ),
       ),
       body: provider.isOnProcess
           ? Center(
-              child: AnimatedLoader(text: LocaleKeys.onProcess.tr()),
+              child:
+                  AnimatedLoader(text: AppLocalizations.of(context)!.onProcess),
             )
           : SingleChildScrollView(
               child: Padding(
@@ -104,7 +105,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.chooseDate.tr(),
+                      AppLocalizations.of(context)!.chooseDate,
                       style: Fonts().s15w600(ratio),
                     ),
                     Gap(5 * ratio),
@@ -145,7 +146,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                     // ),
                     Gap(20 * ratio),
                     Text(
-                      LocaleKeys.arrivingTime.tr(),
+                      AppLocalizations.of(context)!.arrivingTime,
                       style: Fonts().s15w600(ratio),
                     ),
                     Gap(10 * ratio),
@@ -197,7 +198,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                     Gap(20 * ratio),
                     CustomButton(
                       isFilled: true,
-                      label: LocaleKeys.toContinue.tr(),
+                      label: AppLocalizations.of(context)!.toContinue,
                       onTap: () async {
                         String formattedMonth =
                             (selectedDay?.month ?? DateTime.now().month)
@@ -224,7 +225,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         } else {
                           Map<String, dynamic>? mess = provider.errorMessage;
                           String s = "";
-                          if (LocaleKeys.turkmen.tr() == "Türkmen") {
+                          if (AppLocalizations.of(context)!.turkmen ==
+                              "Türkmen") {
                             s = mess?['tk'] ?? "";
                           } else {
                             s = mess?['ru'] ?? "";

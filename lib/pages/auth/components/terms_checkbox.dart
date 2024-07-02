@@ -44,7 +44,7 @@ class _TermsCheckboxState extends State<TermsCheckbox> {
           Gap(10 * ratio),
           Expanded(
             child: Text(
-              LocaleKeys.agreeWith.tr(),
+              AppLocalizations.of(context)!.agreeWith,
               style: Fonts().s12w500(ratio),
             ),
           ),

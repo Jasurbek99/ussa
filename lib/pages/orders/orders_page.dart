@@ -40,7 +40,7 @@ class _OrdersPageState extends State<OrdersPage>
     return Scaffold(
       backgroundColor: AppColors.orderBackground,
       appBar: AppBar(
-        title: Text(LocaleKeys.orders.tr()),
+        title: Text(AppLocalizations.of(context)!.orders),
         backgroundColor: AppColors.appWhite,
         surfaceTintColor: Colors.transparent,
         bottom: TabBar(
@@ -59,13 +59,13 @@ class _OrdersPageState extends State<OrdersPage>
           indicatorColor: AppColors.activeColor,
           tabs: [
             Tab(
-              text: LocaleKeys.upcoming.tr(),
+              text: AppLocalizations.of(context)!.upcoming,
             ),
             Tab(
-              text: LocaleKeys.completed.tr(),
+              text: AppLocalizations.of(context)!.completed,
             ),
             Tab(
-              text: LocaleKeys.declined.tr(),
+              text: AppLocalizations.of(context)!.declined,
             ),
           ],
         ),

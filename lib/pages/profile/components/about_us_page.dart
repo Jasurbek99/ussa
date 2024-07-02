@@ -16,7 +16,7 @@ class AboutUsPage extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: Text(
-          LocaleKeys.aboutUs.tr(),
+          AppLocalizations.of(context)!.aboutUs,
           style: Fonts().s20w500(ratio),
         ),
       ),

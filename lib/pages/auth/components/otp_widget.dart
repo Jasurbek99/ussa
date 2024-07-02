@@ -63,7 +63,7 @@ class _OtpVerificationState extends State<OtpVerification> {
           ),
           CustomButton(
             isFilled: true,
-            label: LocaleKeys.toContinue.tr(),
+            label: AppLocalizations.of(context)!.toContinue,
             onTap: () {
               int otp = authProvider.allTxtController(widget.isAuth);
               if (otp != 0) {
@@ -71,7 +71,7 @@ class _OtpVerificationState extends State<OtpVerification> {
                   authProvider.verifyNumber(widget.phoneNumber, otp).then(
                     (value) {
                       Fluttertoast.showToast(
-                        msg: LocaleKeys.successSignup.tr(),
+                        msg: AppLocalizations.of(context)!.successSignup,
                         fontSize: 18,
                       );
                       activeKey.currentState!.pop();
@@ -79,8 +79,10 @@ class _OtpVerificationState extends State<OtpVerification> {
                         RouterHelper().getRouteBuilder(
                           context,
                           ShowSuccessPage(
-                            successMessage: LocaleKeys.successSignup.tr(),
-                            buttonLabel: LocaleKeys.toContinue.tr(),
+                            successMessage:
+                                AppLocalizations.of(context)!.successSignup,
+                            buttonLabel:
+                                AppLocalizations.of(context)!.toContinue,
                           ),
                         ),
                       );
@@ -95,7 +97,7 @@ class _OtpVerificationState extends State<OtpVerification> {
                       if (response.statusCode == 200) {
                         authProvider.getUserDetails();
                         Fluttertoast.showToast(
-                          msg: LocaleKeys.gotSubscription.tr(),
+                          msg: AppLocalizations.of(context)!.gotSubscription,
                           fontSize: 18,
                         );
                         activeKey.currentState!.pop();
@@ -103,8 +105,10 @@ class _OtpVerificationState extends State<OtpVerification> {
                           RouterHelper().getRouteBuilder(
                             context,
                             ShowSuccessPage(
-                              successMessage: LocaleKeys.gotSubscription.tr(),
-                              buttonLabel: LocaleKeys.toContinue.tr(),
+                              successMessage:
+                                  AppLocalizations.of(context)!.gotSubscription,
+                              buttonLabel:
+                                  AppLocalizations.of(context)!.toContinue,
                             ),
                           ),
                         );

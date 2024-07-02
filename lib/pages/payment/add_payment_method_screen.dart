@@ -70,7 +70,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
           backgroundColor: AppColors.appWhite,
           elevation: 0,
           title: Text(
-            LocaleKeys.toAddCard.tr(),
+            AppLocalizations.of(context)!.toAddCard,
             style: Fonts().s18w600(ratio),
           ),
         ),
@@ -288,7 +288,7 @@ class _AddPaymentMethodScreenState extends State<AddPaymentMethodScreen> {
                 Gap(40 * ratio),
                 CustomButton(
                   isFilled: true,
-                  label: LocaleKeys.addCard.tr(),
+                  label: AppLocalizations.of(context)!.addCard,
                   onTap: () {
                     final PaymentMethodModel method = PaymentMethodModel(
                       bankType: selectedBank!,

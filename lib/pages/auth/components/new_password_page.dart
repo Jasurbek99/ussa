@@ -63,7 +63,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
               Gap(25 * ratio),
               CustomButton(
                 isFilled: true,
-                label: LocaleKeys.toContinue.tr(),
+                label: AppLocalizations.of(context)!.toContinue,
                 onTap: () {
                   provider
                       .verifyNewPassword(widget.phone, passwordController.text,
@@ -75,8 +75,10 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                         RouterHelper().getRouteBuilder(
                           context,
                           ShowSuccessPage(
-                            successMessage: LocaleKeys.successLogin.tr(),
-                            buttonLabel: LocaleKeys.toContinue.tr(),
+                            successMessage:
+                                AppLocalizations.of(context)!.successLogin,
+                            buttonLabel:
+                                AppLocalizations.of(context)!.toContinue,
                           ),
                         ),
                       );

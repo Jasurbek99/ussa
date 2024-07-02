@@ -32,17 +32,17 @@ class BottomNavBar extends StatelessWidget {
         onTap: onTap,
         items: [
           bottomNavBarItem(
-            LocaleKeys.homePage.tr(),
+            AppLocalizations.of(context)!.homePage,
             'assets/icons/bottom_nav_bar/home_icon.svg',
             0,
           ),
           bottomNavBarItem(
-            LocaleKeys.orders.tr(),
+            AppLocalizations.of(context)!.orders,
             'assets/icons/bottom_nav_bar/orders_icon.svg',
             1,
           ),
           bottomNavBarItem(
-            LocaleKeys.profile.tr(),
+            AppLocalizations.of(context)!.profile,
             'assets/icons/bottom_nav_bar/profile_ic.svg',
             2,
           ),

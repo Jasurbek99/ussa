@@ -1,8 +1,4 @@
-import 'dart:developer';
-
-import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:services_app/generated/locale_keys.g.dart';
+import 'package:services_app/utils/resources.dart';
 
 class LanguageView extends StatelessWidget {
   const LanguageView({super.key});
@@ -11,7 +7,7 @@ class LanguageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(LocaleKeys.title).tr(),
+        title: Text(AppLocalizations.of(context)!.title),
         backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.black),
         elevation: 0,
@@ -27,7 +23,7 @@ class LanguageView extends StatelessWidget {
                 horizontal: 24,
               ),
               child: Text(
-                LocaleKeys.chooseLang.tr(),
+                AppLocalizations.of(context)!.chooseLang,
                 style: const TextStyle(
                   color: Colors.blue,
                   fontFamily: 'Montserrat',

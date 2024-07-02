@@ -76,7 +76,7 @@ class UploadFileWidget extends StatelessWidget {
                 ),
                 Gap(5 * ratio),
                 Text(
-                  LocaleKeys.capturePhoto.tr(),
+                  AppLocalizations.of(context)!.capturePhoto,
                   style: Fonts()
                       .s14w400(ratio)
                       .copyWith(color: AppColors.activeColor),

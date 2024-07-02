@@ -143,13 +143,15 @@ class OrderProvider extends ChangeNotifier {
     return null;
   }
 
-  getOrders() async {
+  getOrders({String status = ""}) async {
     try {
+      String uri =
+          status.isEmpty ? "/orders/by-user" : "/orders/by-user/status/$status";
       var prefs = await SharedPreferences.getInstance();
       var token = prefs.getString(AppConstants.accessTokenKey);
       var headers = {'Authorization': 'Bearer $token'};
       var response = await dio.request(
-        '${AppConstants.hostAPI}/orders/by-user',
+        '${AppConstants.hostAPI}$uri',
         options: Options(
           method: 'GET',
           headers: headers,

@@ -16,7 +16,7 @@ class _DeclinedOrdersPageState extends State<DeclinedOrdersPage> {
   }
 
   getOrders() async {
-    Provider.of<OrderProvider>(context, listen: false).getOrders();
+    Provider.of<OrderProvider>(context, listen: false).getOrders(status: "5");
   }
 
   @override
