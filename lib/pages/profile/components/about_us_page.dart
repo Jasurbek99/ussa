@@ -1,4 +1,5 @@
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:services_app/providers/settings_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 class AboutUsPage extends StatelessWidget {
@@ -28,7 +29,9 @@ class AboutUsPage extends StatelessWidget {
             children: [
               Gap(10 * ratio),
               HtmlWidget(Provider.of<SubscriptionProvider>(context)
-                      .getAboutUsText(context.locale.languageCode)
+                      .getAboutUsText(
+                          Provider.of<SettingsProvider>(context, listen: false)
+                              .localeCode)
                   //aboutUs['tk'] ?? "",
                   ),
               Gap(20 * ratio),

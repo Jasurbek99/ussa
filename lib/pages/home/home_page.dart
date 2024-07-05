@@ -85,11 +85,10 @@ class _HomePageState extends State<HomePage>
                                   : AppConstants.testImageAsset,
                               title: service.title[langCode],
                               onTap: () {
+                                log("pressed");
                                 if (authProvider.isLoggedIn == null) {
-                                  if (activeKey.currentState == null) {
-                                    print("NUllllll");
-                                  }
-                                  activeKey.currentState!.push(
+                                  Navigator.of(context, rootNavigator: true)
+                                      .push(
                                     RouterHelper().getRouteBuilder(
                                       context,
                                       const AuthPage(
@@ -98,7 +97,8 @@ class _HomePageState extends State<HomePage>
                                     ),
                                   );
                                 } else if (authProvider.isSubscribed != true) {
-                                  activeKey.currentState!.push(
+                                  Navigator.of(context, rootNavigator: true)
+                                      .push(
                                     RouterHelper().getRouteBuilder(
                                       context,
                                       const SubscriptionPage(),
@@ -106,18 +106,18 @@ class _HomePageState extends State<HomePage>
                                   );
                                 } else if (service.children == null ||
                                     service.children!.isEmpty) {
-                                  if (activeKey.currentState != null) {
-                                    activeKey.currentState!.push(
-                                      RouterHelper().getRouteBuilder(
-                                        context,
-                                        CreateOrderPage(
-                                          serviceIds: [service.id],
-                                        ),
+                                  Navigator.of(context, rootNavigator: true)
+                                      .push(
+                                    RouterHelper().getRouteBuilder(
+                                      context,
+                                      CreateOrderPage(
+                                        serviceIds: [service.id],
                                       ),
-                                    );
-                                  }
+                                    ),
+                                  );
                                 } else {
-                                  activeKey.currentState!.push(
+                                  Navigator.of(context, rootNavigator: true)
+                                      .push(
                                     RouterHelper().getRouteBuilder(
                                       context,
                                       SubServicesPage(

@@ -1,5 +1,6 @@
 import 'package:services_app/models/order_model.dart';
 import 'package:services_app/pages/orders/components/decline_button.dart';
+import 'package:services_app/providers/settings_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 class OrderDetailsCard extends StatelessWidget {
@@ -53,12 +54,16 @@ class OrderDetailsCard extends StatelessWidget {
                   ),
             OrderDetailTile(
               title: AppLocalizations.of(context)!.service,
-              desc: order.services[0].ru,
+              desc: order.getServiceName(
+                  Provider.of<SettingsProvider>(context, listen: false)
+                      .localeCode),
             ),
             Gap(26 * ratio),
             OrderDetailTile(
               title: AppLocalizations.of(context)!.category,
-              desc: order.services[0].ru,
+              desc: order.getServiceName(
+                  Provider.of<SettingsProvider>(context, listen: false)
+                      .localeCode),
             ),
             Gap(26 * ratio),
             OrderDetailTile(

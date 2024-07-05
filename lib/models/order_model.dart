@@ -20,6 +20,11 @@ class OrderModel {
     required this.status,
     required this.services,
   });
+  String getServiceName(locale) {
+    String s = services[0].tk;
+    if (locale == "ru") s = services[0].ru;
+    return s;
+  }
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     return OrderModel(
