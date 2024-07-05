@@ -29,6 +29,7 @@ class OrderProvider extends ChangeNotifier {
       };
       var data = json.encode({
         "user_id": newOrder.userId,
+        "description": newOrder.description,
         "address": newOrder.address,
         "services": newOrder.services,
         "date": newOrder.formattedDate,
@@ -45,13 +46,14 @@ class OrderProvider extends ChangeNotifier {
       );
       if (response.statusCode == 201) {
         log('order created');
-        getOrders();
+
         isOnProcess = false;
         notifyListeners();
         var orderId = response.data['id'];
         if (files.isNotEmpty) {
           saveFiles(orderId, files);
         }
+        getOrders();
         return true;
         // print('the order created');
       }

@@ -5,13 +5,14 @@ class NewOrderModel {
   final String formattedDate; // "yyyy-MM-dd"
   final int time;
   final String keyWord;
+  final String description;
 
-  NewOrderModel({
-    required this.userId,
-    required this.address,
-    required this.services,
-    required this.formattedDate,
-    required this.time,
-    required this.keyWord,
-  });
+  NewOrderModel(
+      {required this.userId,
+      required this.address,
+      required this.services,
+      required this.formattedDate,
+      required this.time,
+      required this.keyWord,
+      required this.description});
 }

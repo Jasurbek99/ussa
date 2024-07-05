@@ -1,4 +1,5 @@
 import 'package:services_app/providers/selection_provider.dart';
+import 'package:services_app/providers/settings_provider.dart';
 import 'package:services_app/utils/resources.dart';
 
 class SubServicesPage extends StatefulWidget {
@@ -30,9 +31,11 @@ class _SubServicesPageState extends State<SubServicesPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
-    var langCode = context.locale.languageCode == 'tr'
-        ? 'tk'
-        : context.locale.languageCode;
+    var langCode =
+        Provider.of<SettingsProvider>(context, listen: false).localeCode == 'tr'
+            ? 'tk'
+            : Provider.of<SettingsProvider>(context, listen: false).localeCode;
+    ;
     final selectionProvider = context.read<SelectionProvider>();
     return Scaffold(
       backgroundColor: AppColors.appWhite,

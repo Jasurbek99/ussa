@@ -19,17 +19,17 @@ class UploadFileWidget extends StatelessWidget {
       children: [
         const Row(),
         Container(
-          height: 210 * ratio,
+          height: 110 * ratio,
           width: double.infinity,
           decoration: BoxDecoration(
             border: Border.all(color: AppColors.activeColor),
             borderRadius: BorderRadius.circular(13),
           ),
           child: Padding(
-            padding: AppConstants().setSymPadding(24 * ratio, 24 * ratio),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Column(
               children: [
-                Gap(20 * ratio),
+                Gap(10 * ratio),
                 InkWell(
                   onTap: getFromGallery,
                   child: DottedBorder(
@@ -41,7 +41,7 @@ class UploadFileWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12 * ratio),
                       child: SizedBox(
                         width: double.infinity,
-                        height: 110 * ratio,
+                        height: 80 * ratio,
                         child: const Center(
                           child: Icon(
                             Icons.upload_file,

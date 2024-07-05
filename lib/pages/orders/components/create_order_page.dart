@@ -1,4 +1,5 @@
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:services_app/providers/settings_provider.dart';
 import 'package:services_app/utils/notification_services.dart';
 import 'package:services_app/utils/resources.dart';
 
@@ -16,12 +17,13 @@ class CreateOrderPage extends StatefulWidget {
 class _CreateOrderPageState extends State<CreateOrderPage> {
   int hour = DateTime.now().hour + 1;
   int selectedHour = DateTime.now().hour + 1;
-  int? selectedIndex;
+  int? selectedIndex = 0;
   final ImagePicker picker = ImagePicker();
   File? pickedFile;
   List<File> pickedFiles = [];
   DateTime focusedDay = DateTime.now();
   DateTime? selectedDay;
+  TextEditingController description = TextEditingController();
 
   final NotificationServices _notificationServices = NotificationServices();
 
@@ -57,14 +59,14 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
       barrierDismissible:
           false, // Prevent dismissing the dialog by tapping outside
       builder: (BuildContext context) {
-        Future.delayed(Duration(seconds: 1), () {
+        Future.delayed(const Duration(seconds: 1), () {
           Navigator.of(context).pop(true);
         });
         return AlertDialog(
           title: Row(
             children: [
-              Icon(Icons.error, color: Colors.red),
-              SizedBox(width: 10),
+              const Icon(Icons.error, color: Colors.red),
+              const SizedBox(width: 10),
               Text(
                 message,
                 style: Fonts.s13w400,
@@ -88,6 +90,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(55 * ratio),
         child: CustomAppBar(
+          isNav: true,
           activeKey: activeKey,
           backgorundColor: AppColors.appWhite,
           title: AppLocalizations.of(context)!.orderDetails,
@@ -104,6 +107,32 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(
+                      AppLocalizations.of(context)!.description,
+                      style: Fonts().s15w600(ratio),
+                    ),
+                    TextField(
+                      controller: description,
+                      maxLines: 3,
+                      style: Fonts().s14w400(ratio),
+                      decoration: InputDecoration(
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(13),
+                          borderSide:
+                              const BorderSide(color: AppColors.activeColor),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(13),
+                          borderSide:
+                              const BorderSide(color: AppColors.activeColor),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                            vertical: 8, horizontal: 12),
+                        hintText: AppLocalizations.of(context)!.description,
+                        hintStyle: Fonts().s14w400(ratio),
+                      ),
+                    ),
+                    Gap(5 * ratio),
                     Text(
                       AppLocalizations.of(context)!.chooseDate,
                       style: Fonts().s15w600(ratio),
@@ -126,24 +155,6 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         ),
                       ),
                     ),
-                    // Gap(20 * ratio),
-                    // HourSettingWidget(
-                    //   decrement: () {
-                    //     setState(() {
-                    //       if (workDuration > 0) {
-                    //         workDuration--;
-                    //       }
-                    //     });
-                    //   },
-                    //   hour: workDuration,
-                    //   increment: () {
-                    //     setState(() {
-                    //       if (workDuration < 5) {
-                    //         workDuration++;
-                    //       }
-                    //     });
-                    //   },
-                    // ),
                     Gap(20 * ratio),
                     Text(
                       AppLocalizations.of(context)!.arrivingTime,
@@ -218,15 +229,23 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                             services: widget.serviceIds,
                             formattedDate: formattedDate,
                             time: selectedHour,
+                            description: description.text,
                             keyWord: 'keyWord');
                         bool b =
                             await provider.createOrder(newOrder, pickedFiles);
                         if (b) {
+                          _showSuccesDialog(context, ratio);
+                          Future.delayed(const Duration(seconds: 1), () {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                          });
                         } else {
                           Map<String, dynamic>? mess = provider.errorMessage;
                           String s = "";
-                          if (AppLocalizations.of(context)!.turkmen ==
-                              "Türkmen") {
+                          if (Provider.of<SettingsProvider>(context,
+                                      listen: false)
+                                  .localeCode ==
+                              "tr") {
                             s = mess?['tk'] ?? "";
                           } else {
                             s = mess?['ru'] ?? "";
@@ -234,7 +253,6 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
 
                           showErrorDialog(context, s);
                         }
-                        activeKey.currentState!.pop(context);
                       },
                       canTap: true,
                     ),
@@ -242,6 +260,58 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                 ),
               ),
             ),
+    );
+  }
+
+  void _showSuccesDialog(
+    BuildContext context,
+    double ratio,
+  ) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18.0),
+          ),
+          child: Container(
+            width: 335,
+            height: 190,
+            decoration: BoxDecoration(
+              color: AppColors.appWhite,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Gap(30 * ratio),
+                Container(
+                  width: 80 * ratio,
+                  height: 80 * ratio,
+                  decoration: const BoxDecoration(
+                    color: AppColors.activeColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SizedBox(
+                      height: 30 * ratio,
+                      width: 30 * ratio,
+                      child: const Icon(
+                        Icons.check,
+                        color: Colors.white,
+                        size: 50,
+                      )),
+                ),
+                SizedBox(height: 16.0 * ratio),
+                Text(
+                  AppLocalizations.of(context)!.successMessage,
+                  textAlign: TextAlign.center,
+                  style: Fonts().s16w500(ratio),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

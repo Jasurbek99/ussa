@@ -7,11 +7,13 @@ class CustomAppBar extends StatelessWidget {
     super.key,
     required this.activeKey,
     this.title,
+    this.isNav = false,
     required this.backgorundColor,
   });
   final GlobalKey<NavigatorState> activeKey;
   final String? title;
   final Color backgorundColor;
+  final bool isNav;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class CustomAppBar extends StatelessWidget {
       leading: IconButton(
         icon: const Icon(Icons.arrow_back),
         onPressed: () {
-          activeKey.currentState!.pop();
+          isNav ? Navigator.pop(context) : activeKey.currentState!.pop();
         },
       ),
     );

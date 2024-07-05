@@ -1,5 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:services_app/generated/app_localizations.dart';
+import 'package:services_app/pages/home/home_page.dart';
 import 'package:services_app/utils/resources.dart';
 
 class MainPage extends StatefulWidget {
@@ -133,7 +134,7 @@ class _MainPageState extends State<MainPage> {
               physics: const NeverScrollableScrollPhysics(),
               controller: _controller,
               children: const [
-                HomePageNavigator(),
+                HomePage(),
                 OrdersPageNavigator(),
                 ProfilePageNavigator()
               ],

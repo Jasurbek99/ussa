@@ -1,5 +1,7 @@
 {
     "title": "Привет!",
+    "description":"Описание",
+      "successMessage":"Успешно",
     "chooseLang": "Выберите язык",
     "resetLocale": "Сбросить настройки языка",
     "homePage": "Главная",

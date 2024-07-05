@@ -106,15 +106,22 @@ class _HomePageState extends State<HomePage>
                                   );
                                 } else if (service.children == null ||
                                     service.children!.isEmpty) {
-                                  Navigator.of(context, rootNavigator: true)
-                                      .push(
-                                    RouterHelper().getRouteBuilder(
+                                  Navigator.push(
                                       context,
-                                      CreateOrderPage(
-                                        serviceIds: [service.id],
-                                      ),
-                                    ),
-                                  );
+                                      MaterialPageRoute(
+                                        builder: (context) => CreateOrderPage(
+                                          serviceIds: [service.id],
+                                        ),
+                                      ));
+                                  // Navigator.of(context, rootNavigator: true)
+                                  //     .push(
+                                  //   RouterHelper().getRouteBuilder(
+                                  //     context,
+                                  //     CreateOrderPage(
+                                  //       serviceIds: [service.id],
+                                  //     ),
+                                  //   ),
+                                  // );
                                 } else {
                                   Navigator.of(context, rootNavigator: true)
                                       .push(

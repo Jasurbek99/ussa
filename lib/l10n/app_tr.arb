@@ -1,5 +1,7 @@
 {
     "title": "Salam!",
+    "description":"Beýany",
+    "successMessage":"Üstünlikli goşuldy",
     "chooseLang": "Dil saýlaň",
     "resetLocale": "Dil sazlamalaryny aýyr",
     "homePage": "Baş sahypa",
