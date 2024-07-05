@@ -1,5 +1,7 @@
 import 'package:services_app/utils/resources.dart';
 
+import '../../providers/settings_provider.dart';
+
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
 
@@ -30,9 +32,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   Widget build(BuildContext context) {
     final ratio = AppConstants().getRatio(context);
     var activeKey = context.read<PagesKeyProvider>().activePageKey;
-    var langCode = context.locale.languageCode == 'tr'
-        ? 'tk'
-        : context.locale.languageCode;
+    var langCode =
+        Provider.of<SettingsProvider>(context, listen: false).localeCode == 'tr'
+            ? 'tk'
+            : Provider.of<SettingsProvider>(context, listen: false).localeCode;
     return Consumer2<SubscriptionProvider, AuthProvider>(
       builder: (context, subProvider, authProvider, child) {
         return Scaffold(
