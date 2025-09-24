@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyAmGlSEj1FanLAKZJZgDFBxNiz5Vj55nLA</string>
+	<string>AIzaSyCXmNW1vEBNbidtw35YuKibVEo7r3mCTE4</string>
 	<key>GCM_SENDER_ID</key>
-	<string>698134418473</string>
+	<string>477149296634</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.example.servicesApp</string>
 	<key>PROJECT_ID</key>
-	<string>service-app-77d45</string>
+	<string>ussa-8f8f4</string>
 	<key>STORAGE_BUCKET</key>
-	<string>service-app-77d45.appspot.com</string>
+	<string>ussa-8f8f4.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:698134418473:ios:ca049bcf39bcb3313b7838</string>
+	<string>1:477149296634:ios:3c80ec8a234a8a233c1643</string>
 </dict>
 </plist>

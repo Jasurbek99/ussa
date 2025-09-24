@@ -41,46 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAGNZ-n4uAy69SQYDDmxuO2AJ-P5nYsXqQ',
-    appId: '1:698134418473:web:f699b0f6f1fa7aa83b7838',
-    messagingSenderId: '698134418473',
-    projectId: 'service-app-77d45',
-    authDomain: 'service-app-77d45.firebaseapp.com',
-    storageBucket: 'service-app-77d45.appspot.com',
+    apiKey: 'AIzaSyAmeIQJT3UbBd0Fy_TK3zUpg4eupWew9to',
+    appId: '1:477149296634:web:c1865fd41a9c23033c1643',
+    messagingSenderId: '477149296634',
+    projectId: 'ussa-8f8f4',
+    authDomain: 'ussa-8f8f4.firebaseapp.com',
+    storageBucket: 'ussa-8f8f4.appspot.com',
+    measurementId: 'G-ZNSXFZLGVN',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAACB34-ERishpwUVA5nYxdkSxLJkWBSFI',
-    appId: '1:698134418473:android:ebb682b9dedb377a3b7838',
-    messagingSenderId: '698134418473',
-    projectId: 'service-app-77d45',
-    storageBucket: 'service-app-77d45.appspot.com',
+    apiKey: 'AIzaSyA6Vj58-UVRNkXVah-iI5_AXNfX1x5X1A0',
+    appId: '1:477149296634:android:55e573a9e15b00033c1643',
+    messagingSenderId: '477149296634',
+    projectId: 'ussa-8f8f4',
+    storageBucket: 'ussa-8f8f4.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAmGlSEj1FanLAKZJZgDFBxNiz5Vj55nLA',
-    appId: '1:698134418473:ios:ca049bcf39bcb3313b7838',
-    messagingSenderId: '698134418473',
-    projectId: 'service-app-77d45',
-    storageBucket: 'service-app-77d45.appspot.com',
-    iosBundleId: 'com.example.servicesApp',
+    apiKey: 'AIzaSyCXmNW1vEBNbidtw35YuKibVEo7r3mCTE4',
+    appId: '1:477149296634:ios:998364cf76d2ad293c1643',
+    messagingSenderId: '477149296634',
+    projectId: 'ussa-8f8f4',
+    storageBucket: 'ussa-8f8f4.appspot.com',
+    iosBundleId: 'tm.milligoshant.ussa',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAmGlSEj1FanLAKZJZgDFBxNiz5Vj55nLA',
-    appId: '1:698134418473:ios:ca049bcf39bcb3313b7838',
-    messagingSenderId: '698134418473',
-    projectId: 'service-app-77d45',
-    storageBucket: 'service-app-77d45.appspot.com',
+    apiKey: 'AIzaSyCXmNW1vEBNbidtw35YuKibVEo7r3mCTE4',
+    appId: '1:477149296634:ios:3c80ec8a234a8a233c1643',
+    messagingSenderId: '477149296634',
+    projectId: 'ussa-8f8f4',
+    storageBucket: 'ussa-8f8f4.appspot.com',
     iosBundleId: 'com.example.servicesApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAGNZ-n4uAy69SQYDDmxuO2AJ-P5nYsXqQ',
-    appId: '1:698134418473:web:5b1684d5ecb78f013b7838',
-    messagingSenderId: '698134418473',
-    projectId: 'service-app-77d45',
-    authDomain: 'service-app-77d45.firebaseapp.com',
-    storageBucket: 'service-app-77d45.appspot.com',
+    apiKey: 'AIzaSyAmeIQJT3UbBd0Fy_TK3zUpg4eupWew9to',
+    appId: '1:477149296634:web:f40e8898d9580aa83c1643',
+    messagingSenderId: '477149296634',
+    projectId: 'ussa-8f8f4',
+    authDomain: 'ussa-8f8f4.firebaseapp.com',
+    storageBucket: 'ussa-8f8f4.appspot.com',
+    measurementId: 'G-GFFMYM22Y6',
   );
+
 }

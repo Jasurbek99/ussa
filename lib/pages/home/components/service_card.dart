@@ -41,7 +41,7 @@ class ServiceCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16 * ratio),
                   child: Image.network(
                     imageAsset,
-                    fit: BoxFit.fill,
+                    fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) =>
                         const Icon(Icons.no_photography_outlined),
                   ),

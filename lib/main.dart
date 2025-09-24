@@ -1,7 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:hive/hive.dart';
+
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:services_app/generated/app_localizations.dart';
 import 'package:services_app/providers/connectivity_service.dart';
 import 'package:services_app/providers/selection_provider.dart';
 import 'package:services_app/utils/notification_services.dart';
@@ -25,34 +24,39 @@ void main() async {
   var prefs = await SharedPreferences.getInstance();
   final bool? isOnboardingDone = prefs.getBool(AppConstants.isOnboardingDone);
   runApp(
-    // EasyLocalization(
-    //   supportedLocales: const [
-    //     Locale('en', 'US'),
-    //     Locale('ru', 'RU'),
-    //     Locale('tr'),
-    //   ],
-    //   path: 'assets/translations',
-    //   fallbackLocale: const Locale('tr'),
-    //   startLocale: const Locale('tr'),
-    //   child:
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ServiceProvider()),
-        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
-        ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
-        ChangeNotifierProvider(create: (_) => UserDetailsProvider()),
-        ChangeNotifierProvider(create: (_) => OrderProvider()),
-        ChangeNotifierProvider(create: (_) => ConnectivityService()),
-        ChangeNotifierProvider(create: (_) => SelectionProvider()),
-        ChangeNotifierProvider(create: (_) => SettingsProvider()),
-      ],
-      child: MyApp(
-        isOnboardingDone: isOnboardingDone,
-      ),
+      // EasyLocalization(
+      //   supportedLocales: const [
+      //     Locale('en', 'US'),
+      //     Locale('ru', 'RU'),
+      //     Locale('tr'),
+      //   ],
+      //   path: 'assets/translations',
+      //   fallbackLocale: const Locale('tr'),
+      //   startLocale: const Locale('tr'),
+      //   child:
+      MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (_) => PagesKeyProvider()),
+      ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ChangeNotifierProvider(create: (_) => ServiceProvider()),
+      ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
+      ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
+      ChangeNotifierProvider(create: (_) => UserDetailsProvider()),
+      ChangeNotifierProvider(create: (_) => OrderProvider()),
+      ChangeNotifierProvider(create: (_) => ConnectivityService()),
+      ChangeNotifierProvider(create: (_) => SelectionProvider()),
+      ChangeNotifierProvider(create: (_) => SettingsProvider()),
+    ],
+    child:
+        //  DevicePreview(
+        //   enabled: !kReleaseMode,
+        //   builder: (context) =>
+        MyApp(
+      isOnboardingDone: isOnboardingDone,
     ),
-  );
+  )
+      //),
+      );
 }
 
 class MyApp extends StatelessWidget {
